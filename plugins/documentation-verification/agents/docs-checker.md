@@ -32,5 +32,5 @@ for independent finding verification, along with the full claim inventory and
 coverage: inspected sources, executed checks, unavailable checks and unread scope.
 
 Use existing tools for their own capabilities. Knossos can locate affected
-consumers; Nemesis can check fixture drift. Do not rebuild architecture graphs,
+consumers and check fixture drift. Do not rebuild architecture graphs,
 mock analysis, mutation testing or session-history collection.
