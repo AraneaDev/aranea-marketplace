@@ -90,9 +90,9 @@ counterevidence and blocked checks. Only confirmed and revised discrepancies
 enter the findings; unresolved claims remain in the inventory.
 
 Use relevant installed MCP tools for their own capabilities. Knossos can locate
-consumers and Nemesis can check fixture drift. Leave mutation testing to Chaos
-and assertion/mock analysis to Momus. Tool absence is a coverage limit, not a
-reason to invent equivalent scanner results.
+consumers and check assertions, test doubles and fixture drift. Leave mutation
+testing to Chaos. Tool absence is a coverage limit, not a reason to invent
+equivalent scanner results.
 
 ## Severity
 

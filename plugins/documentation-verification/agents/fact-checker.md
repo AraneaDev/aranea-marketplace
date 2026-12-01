@@ -32,8 +32,8 @@ claim an experiment was run because a command or patch was proposed. Existing
 skill requirements for bypass attempts and High/Medium fix sketches still apply.
 
 Use existing MCP evidence when relevant, recording its scope and limitations.
-Chaos owns mutation testing; Momus owns assertion and mock-fidelity checks;
-Nemesis owns double and fixture drift; Knossos owns graph-based change impact.
+Chaos owns mutation testing; Knossos owns graph-based change impact and test
+fidelity: assertions, mocks, double drift and fixture drift.
 Do not replace measured tool output with invented scores or a fresh imitation
 of those engines. A tool finding is still a claim to verify in context.
 

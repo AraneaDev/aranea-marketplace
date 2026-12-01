@@ -307,25 +307,6 @@
       }
     },
     {
-      "id": "momus-mcp",
-      "kind": "site",
-      "display": {
-        "page": "momus-mcp",
-        "readme": "https://github.com/AraneaDev/Momus-MCP#readme"
-      },
-      "source": {
-        "type": "site-only"
-      },
-      "version": {},
-      "locales": {
-        "nl": "/nl/tools/momus-mcp",
-        "en": "/tools/momus-mcp"
-      },
-      "installation": {
-        "type": "non-installable"
-      }
-    },
-    {
       "id": "nekyia",
       "kind": "site",
       "display": {
