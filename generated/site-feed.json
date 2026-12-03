@@ -179,6 +179,25 @@
       }
     },
     {
+      "id": "daedalus",
+      "kind": "site",
+      "display": {
+        "page": "daedalus",
+        "readme": "https://github.com/AraneaDev/daedalus#readme"
+      },
+      "source": {
+        "type": "site-only"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/tools/daedalus",
+        "en": "/tools/daedalus"
+      },
+      "installation": {
+        "type": "non-installable"
+      }
+    },
+    {
       "id": "decompose",
       "kind": "skill",
       "install": "decompose",

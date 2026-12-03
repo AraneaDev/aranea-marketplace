@@ -76,6 +76,14 @@ entries:
       readme: https://github.com/AraneaDev/Chaos-MCP#readme
       locales: { nl: /nl/tools/chaos-mcp, en: /tools/chaos-mcp }
     installation: { type: non-installable }
+  - id: daedalus
+    kind: site
+    source: { type: site-only }
+    site:
+      page: daedalus
+      readme: https://github.com/AraneaDev/daedalus#readme
+      locales: { nl: /nl/tools/daedalus, en: /tools/daedalus }
+    installation: { type: non-installable }
   - id: knossos
     kind: site
     source: { type: site-only }
