@@ -250,10 +250,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/kanon",
-        "commit": "9c45837d975ad192dedd8649316576f5c7a22a6e"
+        "commit": "e26f1301b330edfbede6fc85841230887a34a374"
       },
       "version": {
-        "pin": "9c45837d975ad192dedd8649316576f5c7a22a6e"
+        "pin": "e26f1301b330edfbede6fc85841230887a34a374"
       },
       "locales": {
         "nl": "/nl/tools/kanon",

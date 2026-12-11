@@ -53,7 +53,7 @@ entries:
   - id: kanon
     kind: plugin
     install: kanon
-    source: { type: github, repository: AraneaDev/kanon, commit: "9c45837d975ad192dedd8649316576f5c7a22a6e" }
+    source: { type: github, repository: AraneaDev/kanon, commit: "e26f1301b330edfbede6fc85841230887a34a374" }
     site: { page: kanon, readme: https://github.com/AraneaDev/kanon#readme }
   - id: minos
     kind: plugin
