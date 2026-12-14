@@ -48,7 +48,7 @@ entries:
   - id: timestamps
     kind: plugin
     install: timestamps
-    source: { type: github, repository: AraneaDev/timestamps, commit: "a8c945941fb84980a273dc3da2bda70bbf314ac2" }
+    source: { type: github, repository: AraneaDev/timestamps, commit: "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0" }
     site: { page: timestamps, readme: https://github.com/AraneaDev/timestamps#readme }
   - id: kanon
     kind: plugin
