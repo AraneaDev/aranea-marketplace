@@ -414,10 +414,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/timestamps",
-        "commit": "a8c945941fb84980a273dc3da2bda70bbf314ac2"
+        "commit": "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0"
       },
       "version": {
-        "pin": "a8c945941fb84980a273dc3da2bda70bbf314ac2"
+        "pin": "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",
