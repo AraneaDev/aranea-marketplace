@@ -104,10 +104,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/cassandra",
-        "commit": "1ba09209a7d578f32d9c2a0eedd26a528fc4106e"
+        "commit": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
       },
       "version": {
-        "pin": "1ba09209a7d578f32d9c2a0eedd26a528fc4106e"
+        "pin": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
