@@ -80,10 +80,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/ariadne",
-        "commit": "a35c0e0b9ac21f5211cb56a307e407d83c926ab5"
+        "commit": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
       },
       "version": {
-        "pin": "a35c0e0b9ac21f5211cb56a307e407d83c926ab5"
+        "pin": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",
@@ -250,10 +250,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/kanon",
-        "commit": "e26f1301b330edfbede6fc85841230887a34a374"
+        "commit": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
       },
       "version": {
-        "pin": "e26f1301b330edfbede6fc85841230887a34a374"
+        "pin": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
@@ -312,10 +312,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/minos",
-        "commit": "c866cabdbd3ca6684abb7761aeed736d69e04c1c"
+        "commit": "9077611eca3a85908b1b9e717bfb2faac4307921"
       },
       "version": {
-        "pin": "c866cabdbd3ca6684abb7761aeed736d69e04c1c"
+        "pin": "9077611eca3a85908b1b9e717bfb2faac4307921"
       },
       "locales": {
         "nl": "/nl/tools/minos",
@@ -414,10 +414,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/timestamps",
-        "commit": "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0"
+        "commit": "8983cfaa62f22a22f731e0de0211f517eda0d5bb"
       },
       "version": {
-        "pin": "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0"
+        "pin": "8983cfaa62f22a22f731e0de0211f517eda0d5bb"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",

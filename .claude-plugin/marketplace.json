@@ -25,7 +25,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/ariadne.git",
-        "sha": "a35c0e0b9ac21f5211cb56a307e407d83c926ab5"
+        "sha": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
       }
     },
     {
@@ -57,7 +57,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/kanon.git",
-        "sha": "e26f1301b330edfbede6fc85841230887a34a374"
+        "sha": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
       }
     },
     {
@@ -65,7 +65,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/minos.git",
-        "sha": "c866cabdbd3ca6684abb7761aeed736d69e04c1c"
+        "sha": "9077611eca3a85908b1b9e717bfb2faac4307921"
       }
     },
     {
@@ -77,7 +77,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/timestamps.git",
-        "sha": "c61ae8cc8ef5b16675f74076293a4dbf35fae0d0"
+        "sha": "8983cfaa62f22a22f731e0de0211f517eda0d5bb"
       }
     }
   ]
