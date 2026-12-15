@@ -37,10 +37,10 @@
       "source": {
         "type": "github",
         "repository": "AraneaDev/alpheus",
-        "commit": "15002aaa0bb4e528f7d25b080cc64018df305ad6"
+        "commit": "1933437cd80bf696104e1041692d6277435518fb"
       },
       "version": {
-        "pin": "15002aaa0bb4e528f7d25b080cc64018df305ad6"
+        "pin": "1933437cd80bf696104e1041692d6277435518fb"
       },
       "locales": {
         "nl": "/nl/tools/alpheus",

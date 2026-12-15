@@ -33,7 +33,7 @@ entries:
   - id: alpheus
     kind: plugin
     install: alpheus
-    source: { type: github, repository: AraneaDev/alpheus, commit: "15002aaa0bb4e528f7d25b080cc64018df305ad6" }
+    source: { type: github, repository: AraneaDev/alpheus, commit: "1933437cd80bf696104e1041692d6277435518fb" }
     site: { page: alpheus, readme: https://github.com/AraneaDev/alpheus#readme }
   - id: ariadne
     kind: plugin
