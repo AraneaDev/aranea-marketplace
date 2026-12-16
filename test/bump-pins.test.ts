@@ -134,3 +134,29 @@ describe('renderSummary', () => {
     expect(summary).not.toContain('ariadne |');
   });
 });
+
+describe('site release tracking', () => {
+  const repository = 'AraneaDev/example';
+  const site: CatalogEntry = {
+    id: 'example', kind: 'site', site: {},
+    source: { type: 'site-only', repository, commit: OLD, tag: 'v0.9.0' },
+  };
+
+  it('updates both fields without a plugin manifest', async () => {
+    route({
+      '/repos/AraneaDev/example/releases/latest': () => json({ tag_name: 'v1.0.0' }),
+      '/repos/AraneaDev/example/commits/v1.0.0': () => json({ sha: NEW }),
+      [`/repos/AraneaDev/example/compare/${OLD}...${NEW}`]: () => json({ status: 'ahead' }),
+    });
+    const result = await findBump(site, 'token');
+    expect(result).toMatchObject({ status: 'bump', tag: 'v1.0.0', to: NEW });
+    const before = `source: { type: site-only, repository: ${repository}, commit: "${OLD}", tag: "v0.9.0" }`;
+    expect(replacePin(before, repository, OLD, NEW, result.tag))
+      .toBe(before.replace(OLD, NEW).replace('v0.9.0', 'v1.0.0'));
+  });
+
+  it('keeps the pin for an unexpected tag', async () => {
+    route({ '/repos/AraneaDev/example/releases/latest': () => json({ tag_name: 'v1.0.0-rc.1' }) });
+    expect(await findBump(site, 'token')).toMatchObject({ status: 'skipped' });
+  });
+});

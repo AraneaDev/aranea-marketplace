@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { Catalog, CatalogEntry, GithubSource, LocalSource, Source, ValidationProblem } from './schema.js';
-import { isRecord } from './schema.js';
+import type { Catalog, CatalogEntry, LocalSource, Source, ValidationProblem } from './schema.js';
+import { isRecord, RELEASE_TAG } from './schema.js';
 
 const SHA = /^[0-9a-f]{40}$/;
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -36,15 +36,21 @@ export function loadCatalog(text: string): Catalog {
       rejectUnknownKeys(sourceValue, ['type', 'path'], `${at}.source`);
       source = { type: 'local', path: requiredString(sourceValue.path, `${at}.source.path`) };
     } else if (sourceType === 'github') {
-      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit'], `${at}.source`);
+      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit', 'tag'], `${at}.source`);
       source = {
         type: 'github',
+        ...(sourceValue.tag === undefined ? {} : { tag: requiredString(sourceValue.tag, `${at}.source.tag`) }),
         repository: requiredString(sourceValue.repository, `${at}.source.repository`).replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''),
         commit: requiredString(sourceValue.commit, `${at}.source.commit`),
       };
     } else if (sourceType === 'site-only') {
-      rejectUnknownKeys(sourceValue, ['type'], `${at}.source`);
-      source = { type: 'site-only' };
+      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit', 'tag'], `${at}.source`);
+      source = Object.keys(sourceValue).length === 1 ? { type: 'site-only' } : {
+        type: 'site-only',
+        repository: requiredString(sourceValue.repository, `${at}.source.repository`),
+        commit: requiredString(sourceValue.commit, `${at}.source.commit`),
+        tag: requiredString(sourceValue.tag, `${at}.source.tag`),
+      };
     } else throw new Error(`${at}.source.type unknown source type: ${sourceType}`);
     const site = isRecord(value.site) ? {
       page: typeof value.site.page === 'string' ? value.site.page : undefined,
@@ -94,7 +100,7 @@ export function validateCatalog(catalog: Catalog, root: string): ValidationProbl
       if (entry.kind === 'plugin' && entry.source.type !== 'github') problems.push(`${entry.id}.kind plugin requires github source`);
     }
     if (entry.source.type === 'local') validateLocal(entry, root, problems);
-    else if (entry.source.type === 'github') validateGithub(entry, problems);
+    else if ('repository' in entry.source) validateGithub(entry, problems);
   }
   return problems;
 }
@@ -118,7 +124,11 @@ function validateLocal(entry: CatalogEntry, root: string, problems: string[]) {
 }
 
 function validateGithub(entry: CatalogEntry, problems: string[]) {
-  const source = entry.source as GithubSource;
+  const source = entry.source;
+  if (!('repository' in source)) return;
+  if (source.tag !== undefined && !RELEASE_TAG.test(source.tag)) {
+    problems.push(`${entry.id}.source.tag must be a stable release tag`);
+  }
   if (!REPOSITORY.test(source.repository)) problems.push(`${entry.id}.source.repository is not a GitHub owner/name: ${source.repository}`);
   if (!SHA.test(source.commit)) problems.push(`${entry.id}.source.commit must be a lowercase 40-character SHA`);
   if (entry.site.readme && !/^https?:\/\//.test(entry.site.readme)) problems.push(`${entry.id}.site.readme must be a URL for GitHub entries`);

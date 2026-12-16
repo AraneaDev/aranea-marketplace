@@ -55,13 +55,16 @@ function locales(entry: CatalogEntry): Record<'en' | 'nl', string> {
 }
 
 function feedEntry(catalog: Catalog, entry: CatalogEntry): SiteFeedEntry {
+  const version = 'commit' in entry.source
+    ? { pin: entry.source.commit, ...(entry.source.tag ? { tag: entry.source.tag } : {}) }
+    : {};
   if (entry.kind === 'site') {
     return {
       id: entry.id,
       kind: entry.kind,
       display: { page: entry.site.page!, readme: entry.site.readme! },
-      source: entry.source,
-      version: {},
+      source: { type: 'site-only' },
+      version,
       locales: locales(entry),
       installation: { type: 'non-installable' },
     };
@@ -72,7 +75,7 @@ function feedEntry(catalog: Catalog, entry: CatalogEntry): SiteFeedEntry {
     install: entry.install!,
     display: { page: entry.site.page!, readme: entry.site.readme! },
     source: entry.source,
-    version: entry.source.type === 'github' ? { pin: entry.source.commit } : {},
+    version,
     locales: locales(entry),
     installation: {
       marketplace: `claude plugin install ${entry.install!}@${catalog.marketplace}`,

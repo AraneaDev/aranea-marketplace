@@ -1,8 +1,8 @@
 name: Bump plugin pins
 
-# Moves each GitHub plugin's pin to its latest published release and merges the
+# Moves each tracked tool's pin to its latest published release and merges the
 # change once `validate` passes. src/bump-pins.ts only proposes a commit that is
-# ahead of the current pin and carries .claude-plugin/plugin.json.
+# ahead of the current pin. Plugins also need .claude-plugin/plugin.json.
 on:
   schedule:
     - cron: '17 */6 * * *'
@@ -74,8 +74,8 @@ jobs:
           token: ${{ steps.app.outputs.token }}
           branch: bump/plugin-pins
           delete-branch: true
-          commit-message: 'chore: bump plugin pins to their latest releases'
-          title: 'chore: bump plugin pins to their latest releases'
+          commit-message: 'chore: update tool versions and release commits'
+          title: 'chore: update tool versions and release commits'
           body-path: ${{ runner.temp }}/bump-summary.md
           add-paths: |
             catalog.yml
