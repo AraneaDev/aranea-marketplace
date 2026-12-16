@@ -86,7 +86,7 @@ entries:
     installation: { type: non-installable }
   - id: knossos
     kind: site
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "dce3611192129d9e606916282d73bc42d6dbd6c8", tag: "v0.67.1" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "dc88ad0520c4c4a68ec74a63c42d58805d0d3d14", tag: "v1.0.0" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
