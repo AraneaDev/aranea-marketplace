@@ -63,8 +63,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "b02bfe2ce7ae1b768b52ca8a4ef496a740a80f20",
-        "tag": "v6.2.0"
+        "pin": "c876395ac265205624b4a5dea450badf83bd03d0",
+        "tag": "v6.2.1"
       },
       "locales": {
         "nl": "/nl/tools/argos",
