@@ -423,8 +423,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "3cf538cc05b0a717f3317c445b5a32106f1fdb74",
-        "tag": "v2.1.0"
+        "pin": "9fcd7cce49647571f853123bcf7ad8b7fe8ef184",
+        "tag": "v2.1.1"
       },
       "locales": {
         "nl": "/nl/tools/theseus",
