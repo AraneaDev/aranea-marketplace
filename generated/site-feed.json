@@ -36,11 +36,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/alpheus",
         "commit": "1933437cd80bf696104e1041692d6277435518fb"
       },
       "version": {
-        "pin": "1933437cd80bf696104e1041692d6277435518fb"
+        "pin": "1933437cd80bf696104e1041692d6277435518fb",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/alpheus",
@@ -60,7 +62,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "b02bfe2ce7ae1b768b52ca8a4ef496a740a80f20",
+        "tag": "v6.2.0"
+      },
       "locales": {
         "nl": "/nl/tools/argos",
         "en": "/tools/argos"
@@ -79,11 +84,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/ariadne",
         "commit": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
       },
       "version": {
-        "pin": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
+        "pin": "3be9f85ae0486687a70dfc1428fe69ef029959fa",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",
@@ -103,11 +110,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/cassandra",
         "commit": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
       },
       "version": {
-        "pin": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
+        "pin": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
@@ -127,7 +136,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "6fc5e352fa1cd57aa47a4e3573380c12c4542034",
+        "tag": "v5.1.5"
+      },
       "locales": {
         "nl": "/nl/tools/chaos-mcp",
         "en": "/tools/chaos-mcp"
@@ -188,7 +200,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "7915a9559a0fb609a26130b13af837e080fe60f1",
+        "tag": "v0.0.53"
+      },
       "locales": {
         "nl": "/nl/tools/daedalus",
         "en": "/tools/daedalus"
@@ -249,11 +264,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/kanon",
         "commit": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
       },
       "version": {
-        "pin": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
+        "pin": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
@@ -273,7 +290,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "dce3611192129d9e606916282d73bc42d6dbd6c8",
+        "tag": "v0.67.1"
+      },
       "locales": {
         "nl": "/nl/tools/knossos",
         "en": "/tools/knossos"
@@ -311,11 +331,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/minos",
         "commit": "9077611eca3a85908b1b9e717bfb2faac4307921"
       },
       "version": {
-        "pin": "9077611eca3a85908b1b9e717bfb2faac4307921"
+        "pin": "9077611eca3a85908b1b9e717bfb2faac4307921",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/minos",
@@ -335,7 +357,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "8548f52e4a26749100737b510812bd9fcc54648d",
+        "tag": "v1.5.1"
+      },
       "locales": {
         "nl": "/nl/tools/nekyia",
         "en": "/tools/nekyia"
@@ -354,7 +379,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "105bd963fecaa325848eb8770beaeb79c5e483dd",
+        "tag": "v1.0.0"
+      },
       "locales": {
         "nl": "/nl/tools/phrourion",
         "en": "/tools/phrourion"
@@ -394,7 +422,10 @@
       "source": {
         "type": "site-only"
       },
-      "version": {},
+      "version": {
+        "pin": "3cf538cc05b0a717f3317c445b5a32106f1fdb74",
+        "tag": "v2.1.0"
+      },
       "locales": {
         "nl": "/nl/tools/theseus",
         "en": "/tools/theseus"
@@ -413,11 +444,13 @@
       },
       "source": {
         "type": "github",
+        "tag": "v1.0.0",
         "repository": "AraneaDev/timestamps",
         "commit": "8983cfaa62f22a22f731e0de0211f517eda0d5bb"
       },
       "version": {
-        "pin": "8983cfaa62f22a22f731e0de0211f517eda0d5bb"
+        "pin": "8983cfaa62f22a22f731e0de0211f517eda0d5bb",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",

@@ -33,36 +33,36 @@ entries:
   - id: alpheus
     kind: plugin
     install: alpheus
-    source: { type: github, repository: AraneaDev/alpheus, commit: "1933437cd80bf696104e1041692d6277435518fb" }
+    source: { type: github, repository: AraneaDev/alpheus, commit: "1933437cd80bf696104e1041692d6277435518fb", tag: "v1.0.0" }
     site: { page: alpheus, readme: https://github.com/AraneaDev/alpheus#readme }
   - id: ariadne
     kind: plugin
     install: ariadne
-    source: { type: github, repository: AraneaDev/ariadne, commit: "3be9f85ae0486687a70dfc1428fe69ef029959fa" }
+    source: { type: github, repository: AraneaDev/ariadne, commit: "3be9f85ae0486687a70dfc1428fe69ef029959fa", tag: "v1.0.0" }
     site: { page: ariadne, readme: https://github.com/AraneaDev/ariadne#readme }
   - id: cassandra
     kind: plugin
     install: cassandra
-    source: { type: github, repository: AraneaDev/cassandra, commit: "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9" }
+    source: { type: github, repository: AraneaDev/cassandra, commit: "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9", tag: "v1.0.0" }
     site: { page: cassandra, readme: https://github.com/AraneaDev/cassandra#readme }
   - id: timestamps
     kind: plugin
     install: timestamps
-    source: { type: github, repository: AraneaDev/timestamps, commit: "8983cfaa62f22a22f731e0de0211f517eda0d5bb" }
+    source: { type: github, repository: AraneaDev/timestamps, commit: "8983cfaa62f22a22f731e0de0211f517eda0d5bb", tag: "v1.0.0" }
     site: { page: timestamps, readme: https://github.com/AraneaDev/timestamps#readme }
   - id: kanon
     kind: plugin
     install: kanon
-    source: { type: github, repository: AraneaDev/kanon, commit: "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f" }
+    source: { type: github, repository: AraneaDev/kanon, commit: "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f", tag: "v1.0.0" }
     site: { page: kanon, readme: https://github.com/AraneaDev/kanon#readme }
   - id: minos
     kind: plugin
     install: minos
-    source: { type: github, repository: AraneaDev/minos, commit: "9077611eca3a85908b1b9e717bfb2faac4307921" }
+    source: { type: github, repository: AraneaDev/minos, commit: "9077611eca3a85908b1b9e717bfb2faac4307921", tag: "v1.0.0" }
     site: { page: minos, readme: https://github.com/AraneaDev/minos#readme }
   - id: argos
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/argos, commit: "b02bfe2ce7ae1b768b52ca8a4ef496a740a80f20", tag: "v6.2.0" }
     site:
       page: argos
       readme: https://github.com/AraneaDev/argos#readme
@@ -70,7 +70,7 @@ entries:
     installation: { type: non-installable }
   - id: chaos-mcp
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/Chaos-MCP, commit: "6fc5e352fa1cd57aa47a4e3573380c12c4542034", tag: "v5.1.5" }
     site:
       page: chaos-mcp
       readme: https://github.com/AraneaDev/Chaos-MCP#readme
@@ -78,7 +78,7 @@ entries:
     installation: { type: non-installable }
   - id: daedalus
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/daedalus, commit: "7915a9559a0fb609a26130b13af837e080fe60f1", tag: "v0.0.53" }
     site:
       page: daedalus
       readme: https://github.com/AraneaDev/daedalus#readme
@@ -86,7 +86,7 @@ entries:
     installation: { type: non-installable }
   - id: knossos
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "dce3611192129d9e606916282d73bc42d6dbd6c8", tag: "v0.67.1" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
@@ -102,7 +102,7 @@ entries:
     installation: { type: non-installable }
   - id: nekyia
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/Nekyia, commit: "8548f52e4a26749100737b510812bd9fcc54648d", tag: "v1.5.1" }
     site:
       page: nekyia
       readme: https://github.com/AraneaDev/Nekyia#readme
@@ -110,7 +110,7 @@ entries:
     installation: { type: non-installable }
   - id: phrourion
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/phrourion, commit: "105bd963fecaa325848eb8770beaeb79c5e483dd", tag: "v1.0.0" }
     site:
       page: phrourion
       readme: https://github.com/AraneaDev/phrourion#readme
@@ -118,7 +118,7 @@ entries:
     installation: { type: non-installable }
   - id: theseus
     kind: site
-    source: { type: site-only }
+    source: { type: site-only, repository: AraneaDev/theseus, commit: "3cf538cc05b0a717f3317c445b5a32106f1fdb74", tag: "v2.1.0" }
     site:
       page: theseus
       readme: https://github.com/AraneaDev/theseus#readme

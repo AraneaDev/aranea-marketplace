@@ -194,3 +194,15 @@ describe('catalog generation', () => {
     }
   });
 });
+
+it('publishes the matching tag and commit for every tracked tool', () => {
+  const catalog = readCatalog(projectRoot);
+  const feed = generateSiteFeed(catalog);
+  for (const { id, source } of catalog.entries) {
+    const version = feed.entries.find(entry => entry.id === id)?.version;
+    if ('commit' in source) {
+      expect(version).toEqual({ tag: source.tag, pin: source.commit });
+      expect(version?.tag).toMatch(/^v?\d+\.\d+\.\d+$/);
+    } else expect(version).toEqual({});
+  }
+});

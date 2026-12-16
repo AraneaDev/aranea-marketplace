@@ -76,7 +76,7 @@ entries:
   });
 
   it.each([
-    ['source', `source: { type: site-only, repository: AraneaDev/Argos-MCP }\n          installation: { type: non-installable }`, /source.*unknown.*repository/],
+    ['source', `source: { type: site-only, unexpected: bad }\n          installation: { type: non-installable }`, /source.*unknown.*unexpected/],
     ['installation', `source: { type: site-only }\n          installation: { type: non-installable, fallback: forbidden }`, /installation.*unknown.*fallback/],
   ])('rejects unknown keys in a site-only %s object', (_name, shape, pattern) => {
     expect(() => loadCatalog(`
@@ -90,6 +90,15 @@ entries:
             locales: { nl: /nl/tools/argos-mcp, en: /tools/argos-mcp }
           ${shape}
     `)).toThrow(pattern);
+  });
+
+  it('requires a complete release for a tracked site', () => {
+    expect(() => loadCatalog(`marketplace: aranea
+entries:
+  - id: example
+    kind: site
+    source: { type: site-only, repository: owner/example, tag: v1.0.0 }
+`)).toThrow(/source.commit/);
   });
 
   it('rejects unknown keys in GitHub source records', () => {

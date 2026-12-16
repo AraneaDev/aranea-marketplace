@@ -28,6 +28,12 @@ Code marketplace manifest, the feed the Aranea site builds its install blocks fr
 install block in each plugin's README. A scheduled workflow moves each plugin's pin to its
 latest release and merges the change once validation passes.
 
+For tools with a GitHub release, `catalog.yml` stores the stable release tag and the
+full Git commit SHA together. The same scheduled update tracks site-only tools with
+a repository, commit and tag. These tools stay out of the Claude install manifest.
+Aranea reads `version.tag` and `version.pin` from `generated/site-feed.json` on
+each build. Entries without release metadata have no version label.
+
 ## Install
 
 ```sh
@@ -74,13 +80,10 @@ a stale copy.
 
 ## Pins follow releases
 
-Every six hours, `Bump plugin pins` looks up the latest published release of each GitHub
-plugin. Drafts and pre-releases do not count. A pin moves only when all of this holds:
-
-- the release commit is ahead of the current pin, so a re-tag or a force-push never moves it
-  backwards or sideways;
-- the commit carries `.claude-plugin/plugin.json` with a version, so Claude Code can install
-  it.
+Every six hours, `Bump plugin pins` checks the latest published release of each tracked
+GitHub tool. It accepts stable tags such as `v1.2.3` or `1.2.3` and only moves a pin
+to a commit ahead of the current one. Plugins must also have a versioned
+`.claude-plugin/plugin.json` at that commit.
 
 Every move goes into one pull request, `bump/plugin-pins`, which merges itself once
 `validate` passes. Nothing in the plugin repositories has to know this happens, and a
@@ -123,7 +126,7 @@ not. Site-only entries have no install command, and no block.
 
 A plugin in its own repository:
 
-1. Add a `kind: plugin` entry with `source: { type: github, repository: …, commit: "…" }`,
+1. Add a `kind: plugin` entry with `source: { type: github, repository: …, commit: "…", tag: "v1.2.3" }`,
    pinned to the commit of a release.
 2. Give it the English route `/tools/<id>` and Dutch route `/nl/tools/<id>`.
 3. Put the install markers in its README, and install the README App on the repository.

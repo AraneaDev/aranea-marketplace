@@ -1,6 +1,7 @@
+export const RELEASE_TAG = /^v?(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}$/;
 export type LocalSource = { type: 'local'; path: string };
-export type GithubSource = { type: 'github'; repository: string; commit: string };
-export type SiteOnlySource = { type: 'site-only' };
+export type GithubSource = { type: 'github'; repository: string; commit: string; tag?: string };
+export type SiteOnlySource = { type: 'site-only' } | { type: 'site-only'; repository: string; commit: string; tag: string };
 export type Source = LocalSource | GithubSource | SiteOnlySource;
 
 export type Locale = 'en' | 'nl';
@@ -44,7 +45,7 @@ export type SiteFeedEntry = {
   install?: string;
   display: { page: string; readme: string };
   source: Source;
-  version: { pin?: string };
+  version: { pin?: string; tag?: string };
   locales: Record<Locale, string>;
   installation: { marketplace: string; fallback?: string } | NonInstallableInstallation;
 };
