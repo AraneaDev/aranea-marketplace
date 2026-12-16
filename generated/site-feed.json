@@ -291,8 +291,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "dce3611192129d9e606916282d73bc42d6dbd6c8",
-        "tag": "v0.67.1"
+        "pin": "dc88ad0520c4c4a68ec74a63c42d58805d0d3d14",
+        "tag": "v1.0.0"
       },
       "locales": {
         "nl": "/nl/tools/knossos",
