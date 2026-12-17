@@ -30,6 +30,11 @@ entries:
     install: decompose
     source: { type: local, path: plugins/decompose }
     site: { page: decompose, readme: plugins/decompose/skills/decompose/SKILL.md }
+  - id: consistency-audit
+    kind: skill
+    install: consistency-audit
+    source: { type: local, path: plugins/consistency-audit }
+    site: { page: consistency-audit, readme: plugins/consistency-audit/skills/consistency-audit/SKILL.md }
   - id: alpheus
     kind: plugin
     install: alpheus
