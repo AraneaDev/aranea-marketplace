@@ -201,8 +201,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "7915a9559a0fb609a26130b13af837e080fe60f1",
-        "tag": "v0.0.53"
+        "pin": "a9c9a7977dfe2ff641896255467639b5410ce1a0",
+        "tag": "v0.0.54"
       },
       "locales": {
         "nl": "/nl/tools/daedalus",

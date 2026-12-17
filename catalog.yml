@@ -78,7 +78,7 @@ entries:
     installation: { type: non-installable }
   - id: daedalus
     kind: site
-    source: { type: site-only, repository: AraneaDev/daedalus, commit: "7915a9559a0fb609a26130b13af837e080fe60f1", tag: "v0.0.53" }
+    source: { type: site-only, repository: AraneaDev/daedalus, commit: "a9c9a7977dfe2ff641896255467639b5410ce1a0", tag: "v0.0.54" }
     site:
       page: daedalus
       readme: https://github.com/AraneaDev/daedalus#readme
