@@ -5,7 +5,8 @@ description: >
   shapes, divergent error handling, naming drift, validation gaps between client and server,
   styling drift, duplicated code, near-identical UI components, and repeated style values that
   should be shared tokens. Fact-checks every finding, proposes how to align or merge it, and
-  changes nothing until you approve it. Uses jscpd when the project has it. Triggers on
+  changes nothing until you approve it. Uses jscpd when the project has it, or through npx
+  after asking. Triggers on
   "consistency check", "consistency audit", "find inconsistencies", "what's inconsistent",
   "alignment check", "deduplicate", "find duplicate code", "duplicate components",
   "unify components", "jscpd".
@@ -130,8 +131,12 @@ the audit works without it.
 
    ```bash
    jscpd --reporters json --output ~/.claude/consistency-audit/<project>/jscpd \
-     --ignore "**/dist/**,**/build/**,**/*.min.*" <source dirs>
+     --ignore "**/dist/**,**/build/**,**/*.min.*,<generated and vendored paths from above>" \
+     <source dirs>
    ```
+
+   A command-line ignore list may replace the one in the project's jscpd config instead of
+   adding to it: include the config's own ignores in the flag.
 
    Flags differ between major versions; check `jscpd --help` for the installed one. If the shell
    cannot write there (a sandbox may block it), write to a temporary directory and name it in the
@@ -361,6 +366,9 @@ does not become a finding without evidence.
 Write the report to `~/.claude/consistency-audit/<project>/plan.md`, where `<project>` is the
 basename of the repository root. Create the directory if needed.
 
+Run tool discovery (Phase 5) before writing it: its tools fill "Quality Tools Discovered" and its
+findings go into the report, so a user who stops after the report still sees them.
+
 ```markdown
 # Consistency Audit
 
@@ -417,6 +425,12 @@ For duplication:
 **Visible delta:** [UI and style only: what looks or behaves differently, per screen]
 
 ---
+
+## Unverified (insufficient evidence)
+
+| Candidate | What is missing | Where to look |
+|-----------|-----------------|---------------|
+| ... | ... | ... |
 
 ## Intentional Differences and Dismissed Candidates
 
@@ -496,6 +510,8 @@ approval, starting from the highest severity.
    - **defer**: marked `[DEFERRED]` (will address later)
    - **edit**: user wants to adjust the proposal before approving, for example a different
      winning variant
+   - **choose an option**: for a `[decision]` finding; the chosen option is recorded in the
+     finding and queued like an approval
 5. Shortcuts: "approve all critical", "skip info", "defer all medium", etc.
 6. After all items triaged, show a final list of what will be implemented before proceeding.
 
