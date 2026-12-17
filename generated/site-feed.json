@@ -191,6 +191,27 @@
       }
     },
     {
+      "id": "consistency-audit",
+      "kind": "skill",
+      "install": "consistency-audit",
+      "display": {
+        "page": "consistency-audit",
+        "readme": "plugins/consistency-audit/skills/consistency-audit/SKILL.md"
+      },
+      "source": {
+        "type": "local",
+        "path": "plugins/consistency-audit"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/skills/consistency-audit",
+        "en": "/skills/consistency-audit"
+      },
+      "installation": {
+        "marketplace": "claude plugin install consistency-audit@aranea"
+      }
+    },
+    {
       "id": "daedalus",
       "kind": "site",
       "display": {

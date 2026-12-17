@@ -45,6 +45,10 @@
       "source": "./plugins/comprehensive-audit"
     },
     {
+      "name": "consistency-audit",
+      "source": "./plugins/consistency-audit"
+    },
+    {
       "name": "decompose",
       "source": "./plugins/decompose"
     },

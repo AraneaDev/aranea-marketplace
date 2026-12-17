@@ -1,0 +1,17 @@
+{
+  "name": "consistency-audit",
+  "version": "0.1.0",
+  "description": "Use when auditing a codebase for internal consistency and duplication: mismatched API response shapes, divergent error handling, naming drift, validation gaps between client and server, styling drift, duplicated code, near-identical UI components, and repeated style values that should be shared tokens. Fact-checks every finding, proposes how to align or merge it, and changes nothing until you approve it. Uses jscpd when the project has it. Triggers on \"consistency check\", \"consistency audit\", \"find inconsistencies\", \"what's inconsistent\", \"alignment check\", \"deduplicate\", \"find duplicate code\", \"duplicate components\", \"unify components\", \"jscpd\".",
+  "author": {
+    "name": "AraneaDev",
+    "url": "https://aranea.dev"
+  },
+  "homepage": "https://aranea.dev/skills/consistency-audit",
+  "license": "MIT",
+  "keywords": [
+    "consistency",
+    "duplication",
+    "refactoring",
+    "design-system"
+  ]
+}
