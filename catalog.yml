@@ -67,7 +67,7 @@ entries:
     site: { page: minos, readme: https://github.com/AraneaDev/minos#readme }
   - id: argos
     kind: site
-    source: { type: site-only, repository: AraneaDev/argos, commit: "518d9b229bc1ad640805bd899d58341c0d65fe36", tag: "v7.2.0" }
+    source: { type: site-only, repository: AraneaDev/argos, commit: "f82aa9ca05a344a849d29f64a8b520847c58da47", tag: "v7.3.0" }
     site:
       page: argos
       readme: https://github.com/AraneaDev/argos#readme
