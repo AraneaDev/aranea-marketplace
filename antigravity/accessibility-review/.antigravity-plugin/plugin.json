@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "accessibility-review",
+  "version": "0.1.0",
+  "description": "Review accessibility along one named user journey, including keyboard navigation, focus, accessible names and state changes. Report findings only."
+}

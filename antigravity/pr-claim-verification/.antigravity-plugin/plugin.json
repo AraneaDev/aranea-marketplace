@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "pr-claim-verification",
+  "version": "0.1.0",
+  "description": "Verify specific statements in a pull request against its actual diff, pinned dependencies and local APIs, regardless of authorship. Use for PR claims, not general review or documentation."
+}

@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "comprehensive-audit",
+  "version": "0.3.0",
+  "description": "Use only on explicit request to investigate one operation across module boundaries, including retries, concurrent updates, error propagation or data integrity. Do not start a whole-codebase audit or scorecard."
+}

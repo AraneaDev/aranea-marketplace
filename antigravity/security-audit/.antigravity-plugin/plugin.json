@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "security-audit",
+  "version": "0.3.0",
+  "description": "Defensive source review of the user's application code, configuration and declared dependencies. Inspect existing controls and provide remediation advice only."
+}

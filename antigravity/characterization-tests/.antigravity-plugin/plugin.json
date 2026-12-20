@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "characterization-tests",
+  "version": "0.1.0",
+  "description": "Capture observed behavior with characterization tests before a refactor or upgrade. Use for legacy code with uncertain contracts, not structural planning or mutation reports."
+}

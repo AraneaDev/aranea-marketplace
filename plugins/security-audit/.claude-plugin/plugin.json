@@ -1,12 +1,17 @@
 {
   "name": "security-audit",
-  "version": "0.2.1",
-  "description": "Use when performing a security audit, vulnerability assessment, or security review of a codebase. Triggers on requests like \"audit security\", \"find vulnerabilities\", \"security review\", \"check for security issues\", \"OWASP check\", \"pentest the code\", or when preparing for a security engagement.",
+  "version": "0.3.0",
+  "description": "Defensive source review of the user's application code, configuration and declared dependencies. Inspect existing controls and provide remediation advice only.",
   "author": {
     "name": "AraneaDev",
     "url": "https://aranea.dev"
   },
   "homepage": "https://aranea.dev/skills/security-audit",
   "license": "MIT",
-  "keywords": []
+  "keywords": [
+    "security",
+    "defensive",
+    "configuration",
+    "dependencies"
+  ]
 }

@@ -9,6 +9,10 @@
   },
   "plugins": [
     {
+      "name": "accessibility-review",
+      "source": "./plugins/accessibility-review"
+    },
+    {
       "name": "agent-config-audit",
       "source": "./plugins/agent-config-audit"
     },
@@ -35,6 +39,10 @@
         "url": "https://github.com/AraneaDev/cassandra.git",
         "sha": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
       }
+    },
+    {
+      "name": "characterization-tests",
+      "source": "./plugins/characterization-tests"
     },
     {
       "name": "codebase-scorecard",
@@ -71,6 +79,14 @@
         "url": "https://github.com/AraneaDev/minos.git",
         "sha": "9077611eca3a85908b1b9e717bfb2faac4307921"
       }
+    },
+    {
+      "name": "mutation-report-review",
+      "source": "./plugins/mutation-report-review"
+    },
+    {
+      "name": "pr-claim-verification",
+      "source": "./plugins/pr-claim-verification"
     },
     {
       "name": "security-audit",

@@ -31,6 +31,5 @@ silently choosing a new product contract. Give the parent discrepancy candidates
 for independent finding verification, along with the full claim inventory and
 coverage: inspected sources, executed checks, unavailable checks and unread scope.
 
-Use existing tools for their own capabilities. Knossos can locate affected
-consumers and check fixture drift. Do not rebuild architecture graphs,
+Use existing tools for their own capabilities. Use direct source inspection when integrations are absent. Do not rebuild architecture graphs,
 mock analysis, mutation testing or session-history collection.

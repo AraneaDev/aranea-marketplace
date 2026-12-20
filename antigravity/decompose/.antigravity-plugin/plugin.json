@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "decompose",
+  "version": "0.3.0",
+  "description": "Plan how to split an oversized class, module or function by responsibility and dependency direction. Use for structural decomposition plans only."
+}

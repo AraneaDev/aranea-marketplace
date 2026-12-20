@@ -1,0 +1,17 @@
+{
+  "name": "characterization-tests",
+  "version": "0.1.0",
+  "description": "Capture observed behavior with characterization tests before a refactor or upgrade. Use for legacy code with uncertain contracts, not structural planning or mutation reports.",
+  "author": {
+    "name": "AraneaDev",
+    "url": "https://aranea.dev"
+  },
+  "homepage": "https://aranea.dev/skills/characterization-tests",
+  "license": "MIT",
+  "keywords": [
+    "legacy",
+    "refactor",
+    "characterization",
+    "tests"
+  ]
+}

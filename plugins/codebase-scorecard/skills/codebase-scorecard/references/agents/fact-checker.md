@@ -12,21 +12,19 @@ means insufficient evidence, not a clean result or a confirmed defect.
 
 Try to disprove each claim. For a defect, find a reachable failure and check
 whether another layer already handles it. For a strength, check enforcement
-and bypasses. For counts, re-derive the numerator, denominator and coverage from
+and documented exceptions. For counts, re-derive the numerator, denominator and coverage from
 raw records. For configuration resolution, rebuild the effective result from
 its sources. For permission narrowing, compare effective before/after reach,
 including precedence and modes, rather than counting removed lines.
 
 You inspect and report. If verification needs execution or a scratch patch,
 return the exact proposed experiment, expected discriminating observations and
-required environment to the parent. The parent runs it in an isolated copy and
+required environment to the parent. If in scope and authorized, the parent runs it in an isolated copy and
 returns raw results; independently inspect those results before deciding. Do not
-claim an experiment was run because a command or patch was proposed. Existing
-skill requirements for bypass attempts and High/Medium fix sketches still apply.
+claim an experiment was run because a command or patch was proposed. Keep security checks limited to defensive source inspection.
 
 Use existing MCP evidence when relevant, recording its scope and limitations.
-Chaos owns mutation testing; Knossos owns graph-based change impact and test
-fidelity: assertions, mocks, double drift and fixture drift.
+When integrations are unavailable, inspect the supplied files directly.
 Do not replace measured tool output with invented scores or a fresh imitation
 of those engines. A tool finding is still a claim to verify in context.
 

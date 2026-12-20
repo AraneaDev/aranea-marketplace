@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "codebase-scorecard",
+  "version": "0.3.0",
+  "description": "Use only when explicitly asked to grade code quality, give a numeric rating or produce a scorecard across all eight dimensions or a selected subset."
+}

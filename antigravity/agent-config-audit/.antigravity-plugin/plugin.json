@@ -1,0 +1,6 @@
+{
+  "logo": "assets/logo.svg",
+  "name": "agent-config-audit",
+  "version": "0.3.0",
+  "description": "Use when auditing what a coding agent is allowed to do (\"audit my Claude Code config\", \"what can this agent actually do\", \"check my permissions\", \"is it safe to open this repo with an agent\", \"why does it never ask me anything anymore\"), across permissions, hooks, MCP servers, subagents, skills and instruction files at every scope. Read-only by default; any change it proposes may only narrow what the agent can reach, and is applied one finding at a time on explicit approval."
+}

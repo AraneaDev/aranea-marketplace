@@ -1,12 +1,17 @@
 {
   "name": "decompose",
-  "version": "0.2.1",
-  "description": "Structural health scan that finds god classes, bloated modules, and failing logic across a codebase using parallel agents, then fact-checks every finding and generates an approvable decomposition plan. Triggers on \"scan for god classes\", \"find god classes\", \"decompose\", \"structural audit\", \"refactor audit\", \"bloated classes\", \"health scan\", \"failing logic\", \"codebase health\".",
+  "version": "0.3.0",
+  "description": "Plan how to split an oversized class, module or function by responsibility and dependency direction. Use for structural decomposition plans only.",
   "author": {
     "name": "AraneaDev",
     "url": "https://aranea.dev"
   },
   "homepage": "https://aranea.dev/skills/decompose",
   "license": "MIT",
-  "keywords": []
+  "keywords": [
+    "refactor",
+    "structure",
+    "coupling",
+    "decomposition"
+  ]
 }

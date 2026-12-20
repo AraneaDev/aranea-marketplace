@@ -1,0 +1,17 @@
+{
+  "name": "accessibility-review",
+  "version": "0.1.0",
+  "description": "Review accessibility along one named user journey, including keyboard navigation, focus, accessible names and state changes. Report findings only.",
+  "author": {
+    "name": "AraneaDev",
+    "url": "https://aranea.dev"
+  },
+  "homepage": "https://aranea.dev/skills/accessibility-review",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "keyboard",
+    "focus",
+    "wcag"
+  ]
+}

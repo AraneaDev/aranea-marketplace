@@ -6,6 +6,27 @@
   "feedUrl": "https://raw.githubusercontent.com/AraneaDev/aranea-marketplace/main/generated/site-feed.json",
   "entries": [
     {
+      "id": "accessibility-review",
+      "kind": "skill",
+      "install": "accessibility-review",
+      "display": {
+        "page": "accessibility-review",
+        "readme": "plugins/accessibility-review/skills/accessibility-review/SKILL.md"
+      },
+      "source": {
+        "type": "local",
+        "path": "plugins/accessibility-review"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/skills/accessibility-review",
+        "en": "/skills/accessibility-review"
+      },
+      "installation": {
+        "marketplace": "claude plugin install accessibility-review@aranea"
+      }
+    },
+    {
       "id": "agent-config-audit",
       "kind": "skill",
       "install": "agent-config-audit",
@@ -146,6 +167,27 @@
       },
       "installation": {
         "type": "non-installable"
+      }
+    },
+    {
+      "id": "characterization-tests",
+      "kind": "skill",
+      "install": "characterization-tests",
+      "display": {
+        "page": "characterization-tests",
+        "readme": "plugins/characterization-tests/skills/characterization-tests/SKILL.md"
+      },
+      "source": {
+        "type": "local",
+        "path": "plugins/characterization-tests"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/skills/characterization-tests",
+        "en": "/skills/characterization-tests"
+      },
+      "installation": {
+        "marketplace": "claude plugin install characterization-tests@aranea"
       }
     },
     {
@@ -369,6 +411,27 @@
       }
     },
     {
+      "id": "mutation-report-review",
+      "kind": "skill",
+      "install": "mutation-report-review",
+      "display": {
+        "page": "mutation-report-review",
+        "readme": "plugins/mutation-report-review/skills/mutation-report-review/SKILL.md"
+      },
+      "source": {
+        "type": "local",
+        "path": "plugins/mutation-report-review"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/skills/mutation-report-review",
+        "en": "/skills/mutation-report-review"
+      },
+      "installation": {
+        "marketplace": "claude plugin install mutation-report-review@aranea"
+      }
+    },
+    {
       "id": "nekyia",
       "kind": "site",
       "display": {
@@ -410,6 +473,27 @@
       },
       "installation": {
         "type": "non-installable"
+      }
+    },
+    {
+      "id": "pr-claim-verification",
+      "kind": "skill",
+      "install": "pr-claim-verification",
+      "display": {
+        "page": "pr-claim-verification",
+        "readme": "plugins/pr-claim-verification/skills/pr-claim-verification/SKILL.md"
+      },
+      "source": {
+        "type": "local",
+        "path": "plugins/pr-claim-verification"
+      },
+      "version": {},
+      "locales": {
+        "nl": "/nl/skills/pr-claim-verification",
+        "en": "/skills/pr-claim-verification"
+      },
+      "installation": {
+        "marketplace": "claude plugin install pr-claim-verification@aranea"
       }
     },
     {

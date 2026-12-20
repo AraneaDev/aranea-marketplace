@@ -35,6 +35,26 @@ entries:
     install: consistency-audit
     source: { type: local, path: plugins/consistency-audit }
     site: { page: consistency-audit, readme: plugins/consistency-audit/skills/consistency-audit/SKILL.md }
+  - id: pr-claim-verification
+    kind: skill
+    install: pr-claim-verification
+    source: { type: local, path: plugins/pr-claim-verification }
+    site: { page: pr-claim-verification, readme: plugins/pr-claim-verification/skills/pr-claim-verification/SKILL.md }
+  - id: characterization-tests
+    kind: skill
+    install: characterization-tests
+    source: { type: local, path: plugins/characterization-tests }
+    site: { page: characterization-tests, readme: plugins/characterization-tests/skills/characterization-tests/SKILL.md }
+  - id: mutation-report-review
+    kind: skill
+    install: mutation-report-review
+    source: { type: local, path: plugins/mutation-report-review }
+    site: { page: mutation-report-review, readme: plugins/mutation-report-review/skills/mutation-report-review/SKILL.md }
+  - id: accessibility-review
+    kind: skill
+    install: accessibility-review
+    source: { type: local, path: plugins/accessibility-review }
+    site: { page: accessibility-review, readme: plugins/accessibility-review/skills/accessibility-review/SKILL.md }
   - id: alpheus
     kind: plugin
     install: alpheus

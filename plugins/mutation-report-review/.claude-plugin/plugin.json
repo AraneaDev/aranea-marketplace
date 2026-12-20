@@ -1,0 +1,17 @@
+{
+  "name": "mutation-report-review",
+  "version": "0.1.0",
+  "description": "Interpret an existing StrykerJS text or JSON report for Vitest. Explain the overall score and propose one focused test improvement without starting a mutation run.",
+  "author": {
+    "name": "AraneaDev",
+    "url": "https://aranea.dev"
+  },
+  "homepage": "https://aranea.dev/skills/mutation-report-review",
+  "license": "MIT",
+  "keywords": [
+    "stryker",
+    "vitest",
+    "mutation",
+    "testing"
+  ]
+}
