@@ -131,13 +131,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.0.0",
+        "tag": "v1.1.0",
         "repository": "AraneaDev/cassandra",
-        "commit": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9"
+        "commit": "0b4e4f010d135938d1e67a432db66229efac5e82"
       },
       "version": {
-        "pin": "87727b7f0f9bf3c3387d08cd1bc003f8f8e27cc9",
-        "tag": "v1.0.0"
+        "pin": "0b4e4f010d135938d1e67a432db66229efac5e82",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
