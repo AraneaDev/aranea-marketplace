@@ -549,13 +549,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.0.1",
+        "tag": "v1.1.0",
         "repository": "AraneaDev/timestamps",
-        "commit": "b5df7dc6f81d39928745f417d652e3fd4b94db3e"
+        "commit": "9292003bda7792cb40921aff2732e93e9efde585"
       },
       "version": {
-        "pin": "b5df7dc6f81d39928745f417d652e3fd4b94db3e",
-        "tag": "v1.0.1"
+        "pin": "9292003bda7792cb40921aff2732e93e9efde585",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",
