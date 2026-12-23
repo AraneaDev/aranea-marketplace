@@ -442,8 +442,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "869b5c13be89c0eef4530ae8daba1f0b21fd1ab9",
-        "tag": "v1.6.0"
+        "pin": "2445c8d8b6960ea321b725611602f819869765d3",
+        "tag": "v1.6.1"
       },
       "locales": {
         "nl": "/nl/tools/nekyia",

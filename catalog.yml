@@ -127,7 +127,7 @@ entries:
     installation: { type: non-installable }
   - id: nekyia
     kind: site
-    source: { type: site-only, repository: AraneaDev/Nekyia, commit: "869b5c13be89c0eef4530ae8daba1f0b21fd1ab9", tag: "v1.6.0" }
+    source: { type: site-only, repository: AraneaDev/Nekyia, commit: "2445c8d8b6960ea321b725611602f819869765d3", tag: "v1.6.1" }
     site:
       page: nekyia
       readme: https://github.com/AraneaDev/Nekyia#readme
