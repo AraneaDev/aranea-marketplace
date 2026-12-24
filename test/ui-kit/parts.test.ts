@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { cells } from '../../ui-kit/cells'
-import { bar, clip, footer, header, panel, tabs, tiles } from '../../ui-kit/parts'
+import { bar, clip, footer, groups, header, panel, tabs, tiles } from '../../ui-kit/parts'
 import type { Row, State } from '../../ui-kit/parts'
 
 const text = <P>(row: Row<P>): string => row.map((s) => s.text).join('')
@@ -125,9 +125,40 @@ describe('footer', () => {
     expect(footer(keys, 40)[0]).toMatchObject({ text: 'tab', tone: 'accent' })
     expect(text(footer(keys, 15))).toBe('tab move')
   })
+
+  it('makes one button of a key that does something in this tool', () => {
+    const row = footer<string>([{ key: 'tab', does: 'move' }, { key: 'b', does: 'back', press: 'back' }], 40)
+    expect(text(row)).toBe('tab move  b back')
+    expect(groups(row).map((g) => [g.segments.map((s) => s.text).join(''), g.press, g.hotkey, g.key])).toEqual([
+      ['tab', undefined, undefined, undefined],
+      [' move', undefined, undefined, undefined],
+      ['  ', undefined, undefined, undefined],
+      ['b back', 'back', 'b', 'key:b'],
+    ])
+  })
+})
+
+describe('groups', () => {
+  it('keeps neighbours with their own address apart, and joins one button in pieces', () => {
+    const row: Row<string> = [{ text: 'a', press: 'x', key: '1' }, { text: 'b', press: 'x', key: '1' }, { text: 'c', press: 'x', key: '2' }, { text: 'd' }]
+    expect(groups(row).map((g) => g.segments.length)).toEqual([2, 1, 1])
+  })
 })
 
 describe('every part', () => {
+  it('survives a pane of next to nothing', () => {
+    for (let width = 0; width < 30; width++) {
+      const rows: Row<string>[] = [
+        header({ mark: '測', name: 'ariadne', context: 'x', status: { state: 'wrong', text: 'broken' } }, width),
+        tabs([{ label: 'Overview', press: 'a' }, { label: 'b', press: 'b' }], 0, width),
+        ...tiles([{ label: 'a', figure: '1', state: 'fine' }, { label: 'b', figure: '2', state: 'fine' }], width),
+        ...panel<string>({ title: 'x', rows: [{ cells: [{ text: 'y' }] }] }, width),
+        ...[bar(1, 2, width - 10)],
+      ]
+      for (const row of rows) expect(size(row), `${width}: ${text(row)}`).toBeLessThanOrEqual(Math.max(1, width))
+    }
+  })
+
   const long = 'サーバー-with-a-really-long-name\nand a line break'
   it('stays within the pane, whatever the width and the text', () => {
     for (let width = 30; width <= 160; width++) {

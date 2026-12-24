@@ -22,9 +22,13 @@ Run `npm run sample:ui-kit` to see it in your own terminal, or add `-- light`, `
 npm run sync:ui-kit -- ../ariadne hooks/kit pane
 ```
 
-Name every output the tool needs: `pane` (also for Ink), `ansi` or `rust`. The folder belongs to the kit, so the sync refuses one that holds other files.
+Name every output the tool needs: `pane` (also for Ink), `ansi` or `rust`. Add `--js` for a tool that Node runs without a bundler, such as Argos. The folder belongs to the kit, so the sync refuses one that holds other files.
 
 The sync also writes `scripts/check-ui-kit.mjs` into the tool. Run it in the tool's CI with the folder as its argument. It fails when a copied file was changed, removed or added there.
+
+## Draw a row
+
+Draw what `groups(row)` returns, one element per group. A group with `press` is a button, and its `hotkey` works only while that button is drawn. Outside the terminal, give each `Text` the `mono` property. Claude Code knows it on `Text` since 2.1.299, and older versions refuse it on `Box`.
 
 ## Pick the colours
 

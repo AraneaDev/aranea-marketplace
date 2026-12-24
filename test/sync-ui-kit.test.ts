@@ -44,6 +44,29 @@ describe('syncUiKit', () => {
   });
 });
 
+describe('syncUiKit into a tool of another kind', () => {
+  it('writes imports with an extension for a tool that Node runs', () => {
+    syncUiKit(repo, 'src/kit', ['ansi'], { imports: 'js' });
+    const text = readFileSync(join(repo, 'src/kit/ansi.ts'), 'utf8');
+    expect(text).toContain("from './paint.js'");
+    expect(text).not.toMatch(/from '\.\/\w+'/u);
+    expect(check('src/kit').status).toBe(0);
+    expect(JSON.parse(readFileSync(join(repo, 'src/kit/kit.json'), 'utf8'))).toMatchObject({ imports: 'js' });
+  });
+
+  it('leaves a file of the tool alone, also when it has the name of one of ours', () => {
+    writeFileSync(join(repo, 'colours.ts'), 'mine');
+    expect(() => syncUiKit(repo, '.', ['pane'])).toThrow(/colours\.ts/u);
+    expect(readFileSync(join(repo, 'colours.ts'), 'utf8')).toBe('mine');
+  });
+
+  it('never writes Windows line endings, whatever the checkout has', () => {
+    syncUiKit(repo, 'src/kit', ['pane'], { read: (file) => readFileSync(new URL(`../ui-kit/${file}`, import.meta.url), 'utf8').replaceAll('\n', '\r\n') });
+    expect(readFileSync(join(repo, 'src/kit/parts.ts'), 'utf8')).not.toContain('\r');
+    expect(check('src/kit').status).toBe(0);
+  });
+});
+
 describe('the check in a tool', () => {
   beforeEach(() => syncUiKit(repo, 'hooks/kit', ['pane']));
 
