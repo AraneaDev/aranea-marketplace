@@ -7,6 +7,8 @@ const WIDE: readonly (readonly [number, number])[] = [
 ]
 
 function cellsOf(char: string): number {
+  // Nearly everything a tool writes is plain ASCII, and a pane measures it on every draw.
+  if (char >= ' ' && char <= '~') return 1
   if (/^[\p{Mn}\p{Me}\p{Cf}\p{Cc}]$/u.test(char)) return 0
   const code = char.codePointAt(0) ?? 0
   return WIDE.some(([from, to]) => code >= from && code <= to) ? 2 : 1
@@ -14,6 +16,7 @@ function cellsOf(char: string): number {
 
 /** How many cells a text takes. */
 export function cells(text: string): number {
+  if (/^[ -~]*$/u.test(text)) return text.length
   let sum = 0
   for (const char of text) sum += cellsOf(char)
   return sum
