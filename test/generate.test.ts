@@ -87,7 +87,7 @@ describe('catalog generation', () => {
   it('publishes all current site-only tool routes without marketplace installation commands', () => {
     const published = readCatalog(projectRoot);
     const feed = generateSiteFeed(published);
-    const ids = ['argos', 'chaos-mcp', 'daedalus', 'knossos', 'mcp-observatory', 'nekyia', 'phrourion', 'theseus'];
+    const ids = ['argos', 'chaos-mcp', 'daedalus', 'knossos', 'mcp-observatory', 'phrourion', 'theseus'];
     const siteEntries = feed.entries.filter((entry) => entry.kind === 'site');
 
     expect(siteEntries.map((entry) => entry.id)).toEqual(ids);
@@ -160,6 +160,25 @@ describe('catalog generation', () => {
       expect(shorthandProblems.join('\n')).toMatch(/source\.source must be url/);
     } finally {
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('installs only the named directory of a repository when an entry has a path', () => {
+    const published = readCatalog(projectRoot);
+    const entry = published.entries.find(({ id }) => id === 'nekyia')!;
+    const manifest = generateMarketplace(published);
+    const plugin = manifest.plugins.find(({ name }) => name === 'nekyia')!;
+    expect(entry.source).toMatchObject({ type: 'github', path: 'skills/nekyia' });
+    expect(plugin.source).toEqual({
+      source: 'git-subdir',
+      url: 'https://github.com/AraneaDev/Nekyia.git',
+      path: 'skills/nekyia',
+      sha: (entry.source as { commit: string }).commit,
+    });
+    expect(validateMarketplaceManifest(manifest, projectRoot)).toEqual([]);
+    for (const path of ['/etc', '../other', 'skills/../..', 'skills//x', '']) {
+      const wrong = { ...manifest, plugins: [{ name: 'nekyia', source: { ...(plugin.source as object), path } }] };
+      expect(validateMarketplaceManifest(wrong, projectRoot)).toEqual([expect.stringContaining('source.path')]);
     }
   });
 

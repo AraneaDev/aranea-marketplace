@@ -433,13 +433,18 @@
     },
     {
       "id": "nekyia",
-      "kind": "site",
+      "kind": "plugin",
+      "install": "nekyia",
       "display": {
         "page": "nekyia",
         "readme": "https://github.com/AraneaDev/Nekyia#readme"
       },
       "source": {
-        "type": "site-only"
+        "type": "github",
+        "path": "skills/nekyia",
+        "tag": "v1.7.0",
+        "repository": "AraneaDev/Nekyia",
+        "commit": "75107aa49fe0318ce39d14daea85b3fbb9458a8e"
       },
       "version": {
         "pin": "75107aa49fe0318ce39d14daea85b3fbb9458a8e",
@@ -450,7 +455,7 @@
         "en": "/tools/nekyia"
       },
       "installation": {
-        "type": "non-installable"
+        "marketplace": "claude plugin install nekyia@aranea"
       }
     },
     {

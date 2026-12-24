@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { findBump, renderSummary, replacePin } from '../src/bump-pins.js';
+import { loadCatalog } from '../src/catalog.js';
 import type { CatalogEntry } from '../src/schema.js';
 
 const OLD = '1111111111111111111111111111111111111111';
@@ -47,6 +49,15 @@ describe('replacePin', () => {
     const updated = replacePin(catalog, 'AraneaDev/alpheus', OLD, NEW);
     expect(updated).toBe(catalog.replace(`AraneaDev/alpheus, commit: "${OLD}"`, `AraneaDev/alpheus, commit: "${NEW}"`));
     expect(updated).toContain(`AraneaDev/ariadne, commit: "${OLD}"`);
+  });
+
+  it('can move the pin of every tracked entry in the real catalog', () => {
+    const text = readFileSync(new URL('../catalog.yml', import.meta.url), 'utf8');
+    const tracked = loadCatalog(text).entries.flatMap(({ source }) => 'repository' in source ? [source] : []);
+    expect(tracked.length).toBeGreaterThan(0);
+    for (const { repository, commit } of tracked) {
+      expect(replacePin(text, repository, commit, NEW, 'v9.9.9')).toContain(`repository: ${repository}, commit: "${NEW}"`);
+    }
   });
 
   it('refuses when the pin it was told to replace is not there', () => {

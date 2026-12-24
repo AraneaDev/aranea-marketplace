@@ -128,6 +128,8 @@ A plugin in its own repository:
 
 1. Add a `kind: plugin` entry with `source: { type: github, repository: …, commit: "…", tag: "v1.2.3" }`,
    pinned to the commit of a release.
+   When the plugin is one directory of the repository, put `path: <directory>` before
+   `repository`. Only that directory is installed, without the repository's dependencies.
 2. Give it the English route `/tools/<id>` and Dutch route `/nl/tools/<id>`.
 3. Put the install markers in its README, and install the README App on the repository.
 

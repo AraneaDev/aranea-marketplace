@@ -20,5 +20,11 @@
     "source": "url",
     "urlPattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\.git$",
     "shaPattern": "^[0-9a-f]{40}$"
+  },
+  "githubDirectorySource": {
+    "required": ["source", "url", "path", "sha"],
+    "properties": ["source", "url", "path", "sha"],
+    "source": "git-subdir",
+    "pathPattern": "^(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+)*$"
   }
 }

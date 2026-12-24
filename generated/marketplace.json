@@ -85,6 +85,15 @@
       "source": "./plugins/mutation-report-review"
     },
     {
+      "name": "nekyia",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AraneaDev/Nekyia.git",
+        "path": "skills/nekyia",
+        "sha": "75107aa49fe0318ce39d14daea85b3fbb9458a8e"
+      }
+    },
+    {
       "name": "pr-claim-verification",
       "source": "./plugins/pr-claim-verification"
     },
