@@ -26,6 +26,16 @@ Name every output the tool needs: `pane` (also for Ink), `ansi` or `rust`. Add `
 
 The sync also writes `scripts/check-ui-kit.mjs` into the tool. Run it in the tool's CI with the folder as its argument. It fails when a copied file was changed, removed or added there.
 
+## Set a screen
+
+Build the pane as `head`, `body` and `foot`, and give it to `stand` with the height of the pane. The keys then end up on the last row. When `isTall` is true the body has to scroll: put it in a `Box` with `overflowY="scroll"`, which Claude Code knows since 2.1.337.
+
+Ask `isRoomy` whether there is space, and pass the answer to `tiles`, `panel`, `table` and `roomIn`. Roomy is the look: air around every title and text, two cells between tiles and a margin of two (`indent`). The tight form is for a low or narrow pane.
+
+Use `panel` for text and short lists, and `table` for a list with columns.
+
+Inside tmux Claude Code draws in 256 colours, whatever `COLORTERM` says. Treat `TMUX` without `CLAUDE_CODE_TMUX_TRUECOLOR` as depth `256`.
+
 ## Draw a row
 
 Draw what `groups(row)` returns, one element per group. A group with `press` is a button, and its `hotkey` works only while that button is drawn. Outside the terminal, give each `Text` the `mono` property. Claude Code knows it on `Text` since 2.1.299, and older versions refuse it on `Box`.

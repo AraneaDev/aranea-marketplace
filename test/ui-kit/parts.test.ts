@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { cells } from '../../ui-kit/cells'
-import { bar, clip, footer, groups, header, panel, tabs, tiles } from '../../ui-kit/parts'
+import { bar, clip, footer, groups, header, indent, isRoomy, panel, roomIn, stand, table, tabs, tiles } from '../../ui-kit/parts'
 import type { Row, State } from '../../ui-kit/parts'
 
 const text = <P>(row: Row<P>): string => row.map((s) => s.text).join('')
@@ -96,7 +96,8 @@ describe('panel', () => {
     const [, first, second] = panel({ title: 'x', rows }, 50) as [Row<string>, Row<string>, Row<string>]
     expect(first[0]).toMatchObject({ text: '▎', tone: 'accent', fill: 'selected' })
     expect(first.every((s) => s.fill === 'selected')).toBe(true)
-    expect(first.find((s) => s.press === 'browser')).toMatchObject({ bold: true })
+    // Claude Code swaps the two colours of a focused button, which makes a mint chip of this and a white block of anything else.
+    expect(first.find((s) => s.press === 'browser')).toMatchObject({ bold: true, tone: 'accent' })
     expect(first.find((s) => s.text.includes('unused'))).toMatchObject({ tone: 'quietSelected' })
     expect(second[0]).toMatchObject({ text: ' ', fill: 'panel' })
   })
@@ -121,20 +122,101 @@ describe('bar', () => {
 describe('footer', () => {
   it('names each key, and leaves out what does not fit whole', () => {
     const keys = [{ key: 'tab', does: 'move' }, { key: 'enter', does: 'open' }]
-    expect(text(footer(keys, 40))).toBe('tab move  enter open')
+    expect(text(footer(keys, 40))).toBe('tab move   enter open')
     expect(footer(keys, 40)[0]).toMatchObject({ text: 'tab', tone: 'accent' })
     expect(text(footer(keys, 15))).toBe('tab move')
   })
 
   it('makes one button of a key that does something in this tool', () => {
     const row = footer<string>([{ key: 'tab', does: 'move' }, { key: 'b', does: 'back', press: 'back' }], 40)
-    expect(text(row)).toBe('tab move  b back')
+    expect(text(row)).toBe('tab move   b back')
     expect(groups(row).map((g) => [g.segments.map((s) => s.text).join(''), g.press, g.hotkey, g.key])).toEqual([
       ['tab', undefined, undefined, undefined],
       [' move', undefined, undefined, undefined],
-      ['  ', undefined, undefined, undefined],
+      ['   ', undefined, undefined, undefined],
       ['b back', 'back', 'b', 'key:b'],
     ])
+  })
+})
+
+describe('a roomy pane', () => {
+  const roomy = true
+  const blank = (row: Row<string>): boolean => text(row).replaceAll('▎', '').trim() === ''
+
+  it('is one with height and width to spare', () => {
+    expect(isRoomy(115, 92)).toBe(true)
+    expect(isRoomy(59, 92)).toBe(false)
+    expect(isRoomy(115, 31)).toBe(false)
+  })
+
+  it('has tiles with air above and below, the remark on its own line and two cells between', () => {
+    const drawn = tiles([
+      { label: 'Servers', figure: '12', remark: 'configured', state: 'neutral' },
+      { label: 'Failing', figure: '0', state: 'fine' },
+    ], 80, { roomy })
+    expect(drawn.map((row) => blank(row))).toEqual([true, false, true, false, false, true])
+    expect(text(drawn[1]!)).toMatch(/^▎  SERVERS/)
+    expect(text(drawn[3]!)).toMatch(/^▎  12 /)
+    expect(text(drawn[4]!)).toMatch(/^▎  configured/)
+    for (const row of drawn) {
+      expect(size(row)).toBe(80)
+      expect(row.filter((s) => s.fill === undefined).map((s) => s.text)).toEqual(['  '])
+    }
+  })
+
+  it('has panels with air round the title and the rows', () => {
+    const drawn = panel<string>({ title: 'What', rows: [{ cells: [{ text: 'a' }] }, { cells: [{ text: 'b' }], selected: true }] }, 40, { roomy })
+    expect(drawn.map((row) => blank(row))).toEqual([true, false, true, false, false, true])
+    expect(text(drawn[1]!)).toMatch(/^ {3}WHAT/)
+    expect(text(drawn[4]!)).toMatch(/^▎ {2}b/)
+    expect(roomIn(40, { roomy })).toBe(34)
+    for (const row of drawn) expect(size(row)).toBe(40)
+  })
+})
+
+describe('table', () => {
+  const rows = ['a', 'b', 'c'].map((name) => ({ cells: [{ text: name }] }))
+  const heads: Row = [{ text: '  TOOLS  CALLS' }]
+
+  it('names its columns at the right, and stripes every other row on the bare ground', () => {
+    const drawn = table({ title: 'Deferred', note: 'names only', heads, rows }, 60)
+    expect(text(drawn[0]!)).toMatch(/^ {2}DEFERRED {2}names only {20,}TOOLS {2}CALLS $/)
+    expect(drawn[0]!.filter((s) => s.text.includes('CALLS')).map((s) => s.tone)).toEqual(['second'])
+    expect(drawn.slice(1).map((row) => row[0]!.fill)).toEqual([undefined, 'stripe', undefined])
+    for (const row of drawn) expect(size(row)).toBe(60)
+    expect(table({ title: 'Deferred', heads, rows }, 60, { roomy: true })).toHaveLength(5)
+  })
+
+  it('gives up the note first and the column names next, never the title', () => {
+    expect(text(table({ title: 'Deferred', note: 'names only', heads, rows }, 32)[0]!)).not.toContain('names')
+    const [narrow] = table({ title: 'Sent with it all', heads, rows }, 24)
+    expect(text(narrow!)).toContain('SENT WITH IT ALL')
+    expect(text(narrow!)).not.toContain('CALLS')
+  })
+})
+
+describe('stand', () => {
+  const line = (t: string): Row => [{ text: t }]
+  const screen = { head: [line('head')], body: [line('a'), line('b')], foot: [line('keys')] }
+  const all = (s: { head: Row[]; body: Row[]; foot: Row[] }): string[] => [...s.head, ...s.body, ...s.foot].map((r) => text(r))
+
+  it('puts the keys on the last row', () => {
+    const { isTall, ...at } = stand(screen, 10)
+    expect(isTall).toBe(false)
+    expect(all(at)).toHaveLength(10)
+    expect(all(at).at(-1)).toBe('keys')
+  })
+
+  it('says so when the middle has to scroll, and leaves it alone', () => {
+    expect(stand(screen, 4)).toMatchObject({ isTall: false, body: screen.body })
+    expect(stand(screen, 3)).toMatchObject({ isTall: true, body: screen.body })
+    expect(stand(screen, null)).toMatchObject({ isTall: false, body: screen.body })
+  })
+
+  it('keeps a margin that is not pressed or filled', () => {
+    const [row] = indent([[{ text: 'x', fill: 'panel' }]], 2)
+    expect(row![0]).toEqual({ text: '  ' })
+    expect(text(row!)).toBe('  x')
   })
 })
 

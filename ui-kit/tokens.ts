@@ -13,6 +13,7 @@ export const TOKENS = {
       "wrong": "#ff6b80",
       "panel": "#191d26",
       "selected": "#16352d",
+      "stripe": "#15181d",
       "line": "#333b43",
       "added": "#12301f",
       "removed": "#3a1a20"
@@ -28,6 +29,7 @@ export const TOKENS = {
       "wrong": "#ab2b3f",
       "panel": "#f1f4f6",
       "selected": "#d9f2e6",
+      "stripe": "#f8fafb",
       "line": "#c5cfd5",
       "added": "#dff5e8",
       "removed": "#fbe3e6"
@@ -43,6 +45,7 @@ export const TOKENS = {
       "wrong": "#ff6b80",
       "panel": "#1c1c1c",
       "selected": "#16352d",
+      "stripe": "#15181d",
       "line": "#333b43",
       "added": "#12301f",
       "removed": "#3a1a20"
@@ -58,6 +61,7 @@ export const TOKENS = {
       "wrong": "redBright",
       "panel": null,
       "selected": null,
+      "stripe": null,
       "line": "gray",
       "added": null,
       "removed": null
@@ -73,6 +77,7 @@ export const TOKENS = {
       "wrong": "error",
       "panel": "userMessageBackground",
       "selected": "userMessageBackground",
+      "stripe": null,
       "line": "subtle",
       "added": "diffAdded",
       "removed": "diffRemoved"
