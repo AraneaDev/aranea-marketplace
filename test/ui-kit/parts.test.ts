@@ -123,18 +123,31 @@ describe('footer', () => {
   it('names each key, and leaves out what does not fit whole', () => {
     const keys = [{ key: 'tab', does: 'move' }, { key: 'enter', does: 'open' }]
     expect(text(footer(keys, 40))).toBe('tab move   enter open')
-    expect(footer(keys, 40)[0]).toMatchObject({ text: 'tab', tone: 'accent' })
+    expect(footer(keys, 40)[0]).toMatchObject({ text: 'tab ', tone: 'accent' })
     expect(text(footer(keys, 15))).toBe('tab move')
+  })
+
+  it('writes a shortcut as Claude Code does, and leaves that part of the button to it', () => {
+    const keys = [{ key: 'b', does: 'back', press: 'back' }, { key: 'tab', does: 'move' }]
+    const row = footer(keys, 40)
+    // One way of writing within a row, and as wide as what ends up on the screen.
+    expect(text(row)).toBe('b: back   tab: move')
+    expect(groups(row).map((g) => [g.segments.map((s) => s.text).join(''), g.hotkey])).toEqual([['back', 'b'], ['   ', undefined], ['tab: ', undefined], ['move', undefined]])
+  })
+
+  it('puts the accent on the button the keyboard is on', () => {
+    const keys = [{ key: 'b', does: 'back', press: 'back' }, { key: 'n', does: 'next', press: 'next' }]
+    expect(footer(keys, 40, 'key:n').filter((s) => s.press !== undefined).map((s) => s.tone)).toEqual(['accent', 'quiet', 'accent', 'accent'])
   })
 
   it('makes one button of a key that does something in this tool', () => {
     const row = footer<string>([{ key: 'tab', does: 'move' }, { key: 'b', does: 'back', press: 'back' }], 40)
-    expect(text(row)).toBe('tab move   b back')
+    expect(text(row)).toBe('tab: move   b: back')
     expect(groups(row).map((g) => [g.segments.map((s) => s.text).join(''), g.press, g.hotkey, g.key])).toEqual([
-      ['tab', undefined, undefined, undefined],
-      [' move', undefined, undefined, undefined],
+      ['tab: ', undefined, undefined, undefined],
+      ['move', undefined, undefined, undefined],
       ['   ', undefined, undefined, undefined],
-      ['b back', 'back', 'b', 'key:b'],
+      ['back', 'back', 'b', 'key:b'],
     ])
   })
 })
