@@ -79,13 +79,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.0.0",
+        "tag": "v1.1.0",
         "repository": "AraneaDev/ariadne",
-        "commit": "3be9f85ae0486687a70dfc1428fe69ef029959fa"
+        "commit": "d8747c991710aaca748c3877cf67f07853839c80"
       },
       "version": {
-        "pin": "3be9f85ae0486687a70dfc1428fe69ef029959fa",
-        "tag": "v1.0.0"
+        "pin": "d8747c991710aaca748c3877cf67f07853839c80",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",

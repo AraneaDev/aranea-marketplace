@@ -58,7 +58,7 @@ entries:
   - id: ariadne
     kind: plugin
     install: ariadne
-    source: { type: github, repository: AraneaDev/ariadne, commit: "3be9f85ae0486687a70dfc1428fe69ef029959fa", tag: "v1.0.0" }
+    source: { type: github, repository: AraneaDev/ariadne, commit: "d8747c991710aaca748c3877cf67f07853839c80", tag: "v1.1.0" }
     site: { page: ariadne, readme: https://github.com/AraneaDev/ariadne#readme }
   - id: cassandra
     kind: plugin
