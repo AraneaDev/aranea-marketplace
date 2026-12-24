@@ -14,6 +14,8 @@ The house style of the AraneaDev tools, for their panes in Claude Code and for t
 2. Run `npm run generate`, `npm run typecheck` and `npm test`.
 3. Copy it into each tool that uses it.
 
+Run `npm run sample:ui-kit` to see it in your own terminal, or add `-- light`, `-- dark256` or `-- basic` for another set.
+
 ## Copy it into a tool
 
 ```bash
