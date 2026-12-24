@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { cells } from '../../ui-kit/cells'
-import { bar, clip, footer, groups, header, indent, isRoomy, panel, roomIn, stand, table, tabs, tiles } from '../../ui-kit/parts'
+import { bar, clip, columns, footer, groups, header, indent, isRoomy, panel, roomIn, stand, table, tabs, tiles } from '../../ui-kit/parts'
 import type { Row, State } from '../../ui-kit/parts'
 
 const text = <P>(row: Row<P>): string => row.map((s) => s.text).join('')
@@ -195,6 +195,23 @@ describe('table', () => {
   })
 })
 
+describe('columns', () => {
+  const defs = [{ name: 'By', width: 10 }, { name: 'Changes', width: 9 }]
+
+  it('lines names and values up at the right', () => {
+    const at = columns(defs, 40)
+    expect(text(at.heads)).toBe('        BY  CHANGES')
+    expect(text(at.cells([{ text: 'auto', tone: 'look' }, { text: '12' }]))).toBe('      auto       12')
+    expect(at.cells([{ text: 'auto', tone: 'look' }, { text: '12' }]).map((s) => s.tone)).toEqual(['look', 'quiet'])
+    expect(at.width).toBe(19)
+  })
+
+  it('gives up the last ones first', () => {
+    expect(text(columns(defs, 18).heads).trim()).toBe('BY')
+    expect(columns(defs, 5)).toMatchObject({ width: 0, heads: [] })
+  })
+})
+
 describe('stand', () => {
   const line = (t: string): Row => [{ text: t }]
   const screen = { head: [line('head')], body: [line('a'), line('b')], foot: [line('keys')] }
@@ -211,6 +228,15 @@ describe('stand', () => {
     expect(stand(screen, 4)).toMatchObject({ isTall: false, body: screen.body })
     expect(stand(screen, 3)).toMatchObject({ isTall: true, body: screen.body })
     expect(stand(screen, null)).toMatchObject({ isTall: false, body: screen.body })
+  })
+
+  it('counts what is higher than one line, such as a diff', () => {
+    const block = { lines: 5 }
+    const tall = { head: [], body: [line('a'), block], foot: [line('keys')] }
+    const rows = (r: Row | typeof block): number => ('lines' in r ? r.lines : 1)
+    expect(stand(tall, 7, rows)).toMatchObject({ isTall: false, body: tall.body })
+    expect(stand(tall, 6, rows).isTall).toBe(true)
+    expect(stand(tall, 9, rows).body).toHaveLength(4)
   })
 
   it('keeps a margin that is not pressed or filled', () => {

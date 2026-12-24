@@ -22,7 +22,7 @@ Run `npm run sample:ui-kit` to see it in your own terminal, or add `-- light`, `
 npm run sync:ui-kit -- ../ariadne hooks/kit pane
 ```
 
-Name every output the tool needs: `pane` (also for Ink), `ansi` or `rust`. Add `--js` for a tool that Node runs without a bundler, such as Argos. The folder belongs to the kit, so the sync refuses one that holds other files.
+Name every output the tool needs: `pane` for Claude Code, `ink`, `ansi` or `rust`. Add `--js` for a tool that Node runs without a bundler, such as Argos. The folder belongs to the kit, so the sync refuses one that holds other files.
 
 The sync also writes `scripts/check-ui-kit.mjs` into the tool. Run it in the tool's CI with the folder as its argument. It fails when a copied file was changed, removed or added there.
 
@@ -34,7 +34,7 @@ Ask `isRoomy` whether there is space, and pass the answer to `tiles`, `panel`, `
 
 Use `panel` for text and short lists, and `table` for a list with columns.
 
-Inside tmux Claude Code draws in 256 colours, whatever `COLORTERM` says. Treat `TMUX` without `CLAUDE_CODE_TMUX_TRUECOLOR` as depth `256`.
+A pane gets all of this from `readLook($)`, read when it opens, and `frameOf(surface, props, narrowest)`, called when it draws. `readLook` also knows that Claude Code draws in 256 colours inside tmux, whatever `COLORTERM` says.
 
 ## Draw a row
 
