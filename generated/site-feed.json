@@ -301,13 +301,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.0.0",
+        "tag": "v1.1.0",
         "repository": "AraneaDev/kanon",
-        "commit": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f"
+        "commit": "8638dba041745f6b7aab02197b15ef8d77e7699f"
       },
       "version": {
-        "pin": "7fec0496b96b1b8cd09cbbe5777ccc2c9f2a605f",
-        "tag": "v1.0.0"
+        "pin": "8638dba041745f6b7aab02197b15ef8d77e7699f",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
