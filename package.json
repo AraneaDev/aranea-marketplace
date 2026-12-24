@@ -9,6 +9,7 @@
     "generate": "tsx src/catalog.ts --generate && npm run generate:ui-kit",
     "generate:ui-kit": "tsx ui-kit/tools/generate.ts",
     "sync:ui-kit": "tsx src/sync-ui-kit.ts",
+    "sample:ui-kit": "tsx ui-kit/tools/sample.ts",
     "validate:manifest": "tsx src/validate-generated.ts"
   },
   "devDependencies": {
