@@ -126,13 +126,10 @@ entries:
       locales: { nl: /nl/tools/mcp-observatory, en: /tools/mcp-observatory }
     installation: { type: non-installable }
   - id: nekyia
-    kind: site
-    source: { type: site-only, repository: AraneaDev/Nekyia, commit: "75107aa49fe0318ce39d14daea85b3fbb9458a8e", tag: "v1.7.0" }
-    site:
-      page: nekyia
-      readme: https://github.com/AraneaDev/Nekyia#readme
-      locales: { nl: /nl/tools/nekyia, en: /tools/nekyia }
-    installation: { type: non-installable }
+    kind: plugin
+    install: nekyia
+    source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "75107aa49fe0318ce39d14daea85b3fbb9458a8e", tag: "v1.7.0" }
+    site: { page: nekyia, readme: https://github.com/AraneaDev/Nekyia#readme }
   - id: phrourion
     kind: site
     source: { type: site-only, repository: AraneaDev/phrourion, commit: "105bd963fecaa325848eb8770beaeb79c5e483dd", tag: "v1.0.0" }

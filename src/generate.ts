@@ -22,6 +22,7 @@ type MarketplaceContract = {
   pluginProperties: string[];
   localSource: { pathPattern: string; metadataPath: string; metadataRequired: string[]; skillPath: string };
   githubSource: { required: string[]; properties: string[]; source: string; urlPattern: string; shaPattern: string };
+  githubDirectorySource: { required: string[]; properties: string[]; source: string; pathPattern: string };
 };
 
 const contract = (): MarketplaceContract => JSON.parse(
@@ -39,7 +40,11 @@ export function generateMarketplace(catalog: Catalog): MarketplaceManifest {
     plugins: ordered(catalog).filter((entry) => entry.kind !== 'site').map((entry) => {
       let source: MarketplaceSource;
       if (entry.source.type === 'local') source = `./${entry.source.path}`;
-      else if (entry.source.type === 'github') source = { source: 'url', url: `https://github.com/${entry.source.repository}.git`, sha: entry.source.commit };
+      else if (entry.source.type === 'github') {
+        const { repository, path, commit: sha } = entry.source;
+        const url = `https://github.com/${repository}.git`;
+        source = path === undefined ? { source: 'url', url, sha } : { source: 'git-subdir', url, path, sha };
+      }
       else throw new Error(`site-only entry ${entry.id} cannot appear in the marketplace manifest`);
       return { name: entry.install!, source };
     }),
@@ -150,9 +155,12 @@ export function validateMarketplaceManifest(manifest: unknown, root: string): st
       }
     } else if (source && typeof source === 'object' && !Array.isArray(source)) {
       const github = source as Record<string, unknown>;
-      for (const field of specification.githubSource.required) if (!(field in github)) problems.push(`${location}.source.${field} is required`);
-      for (const field of Object.keys(github)) if (!specification.githubSource.properties.includes(field)) problems.push(`${location}.source has unexpected property ${field}`);
-      if (github.source !== specification.githubSource.source) problems.push(`${location}.source.source must be ${specification.githubSource.source}`);
+      const directory = github.source === specification.githubDirectorySource.source;
+      const shape = directory ? specification.githubDirectorySource : specification.githubSource;
+      for (const field of shape.required) if (!(field in github)) problems.push(`${location}.source.${field} is required`);
+      for (const field of Object.keys(github)) if (!shape.properties.includes(field)) problems.push(`${location}.source has unexpected property ${field}`);
+      if (github.source !== shape.source) problems.push(`${location}.source.source must be ${shape.source}`);
+      if (directory && (typeof github.path !== 'string' || !new RegExp(specification.githubDirectorySource.pathPattern).test(github.path))) problems.push(`${location}.source.path must be a directory inside the repository`);
       if (typeof github.url !== 'string' || !new RegExp(specification.githubSource.urlPattern).test(github.url)) problems.push(`${location}.source.url must be an HTTPS GitHub URL`);
       if (typeof github.sha !== 'string' || !new RegExp(specification.githubSource.shaPattern).test(github.sha)) problems.push(`${location}.source.sha must be a lowercase 40-character SHA`);
     } else problems.push(`${location}.source must be a local path or GitHub source`);

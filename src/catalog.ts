@@ -36,9 +36,10 @@ export function loadCatalog(text: string): Catalog {
       rejectUnknownKeys(sourceValue, ['type', 'path'], `${at}.source`);
       source = { type: 'local', path: requiredString(sourceValue.path, `${at}.source.path`) };
     } else if (sourceType === 'github') {
-      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit', 'tag'], `${at}.source`);
+      rejectUnknownKeys(sourceValue, ['type', 'repository', 'path', 'commit', 'tag'], `${at}.source`);
       source = {
         type: 'github',
+        ...(sourceValue.path === undefined ? {} : { path: requiredString(sourceValue.path, `${at}.source.path`) }),
         ...(sourceValue.tag === undefined ? {} : { tag: requiredString(sourceValue.tag, `${at}.source.tag`) }),
         repository: requiredString(sourceValue.repository, `${at}.source.repository`).replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''),
         commit: requiredString(sourceValue.commit, `${at}.source.commit`),
