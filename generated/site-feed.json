@@ -442,13 +442,13 @@
       "source": {
         "type": "github",
         "path": "skills/nekyia",
-        "tag": "v1.7.0",
+        "tag": "v1.7.1",
         "repository": "AraneaDev/Nekyia",
-        "commit": "75107aa49fe0318ce39d14daea85b3fbb9458a8e"
+        "commit": "92825f0ee314b746acadad73df746e645421e2f4"
       },
       "version": {
-        "pin": "75107aa49fe0318ce39d14daea85b3fbb9458a8e",
-        "tag": "v1.7.0"
+        "pin": "92825f0ee314b746acadad73df746e645421e2f4",
+        "tag": "v1.7.1"
       },
       "locales": {
         "nl": "/nl/tools/nekyia",

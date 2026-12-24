@@ -128,7 +128,7 @@ entries:
   - id: nekyia
     kind: plugin
     install: nekyia
-    source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "75107aa49fe0318ce39d14daea85b3fbb9458a8e", tag: "v1.7.0" }
+    source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "92825f0ee314b746acadad73df746e645421e2f4", tag: "v1.7.1" }
     site: { page: nekyia, readme: https://github.com/AraneaDev/Nekyia#readme }
   - id: phrourion
     kind: site
