@@ -15,7 +15,7 @@ describe('syncUiKit', () => {
   it('copies what a pane needs, marked as a copy, and the check passes', () => {
     syncUiKit(repo, 'hooks/kit', ['pane']);
     expect(readdirSync(join(repo, 'hooks/kit')).sort()).toEqual(['cells.ts', 'colours.ts', 'kit.json', 'look.ts', 'paint.ts', 'parts.ts', 'tokens.ts']);
-    expect(readFileSync(join(repo, 'hooks/kit/parts.ts'), 'utf8')).toMatch(/^\/\/ AraneaDev UI kit 0\.1\.0.*do not edit/iu);
+    expect(readFileSync(join(repo, 'hooks/kit/parts.ts'), 'utf8')).toMatch(/^\/\/ AraneaDev UI kit \d+\.\d+\.\d+.*do not edit/iu);
     expect(check()).toMatchObject({ status: 0 });
   });
 

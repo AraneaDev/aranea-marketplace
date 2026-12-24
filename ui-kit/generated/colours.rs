@@ -96,6 +96,7 @@ pub mod marks {
     pub const ARIADNE: &str = "測";
     pub const CASSANDRA: &str = "警";
     pub const KANON: &str = "規";
+    pub const KNOSSOS: &str = "宮";
     pub const MINOS: &str = "記";
     pub const NEKYIA: &str = "憶";
     pub const TIMESTAMPS: &str = "時";
