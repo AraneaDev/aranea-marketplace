@@ -75,4 +75,4 @@ jobs:
         if: needs.docs-scope.outputs.docs_only != 'true'
       - name: Check generated artifacts are committed
         if: needs.docs-scope.outputs.docs_only != 'true'
-        run: git diff --exit-code -- generated .claude-plugin/marketplace.json
+        run: git diff --exit-code -- generated .claude-plugin/marketplace.json ui-kit

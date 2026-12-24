@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+
+/**
+ * Writes the files that are made from tokens.json. A plugin's hooks module can
+ * import TypeScript but no JSON, so the kit reads the tokens as a module.
+ */
+const tokens = JSON.parse(readFileSync(new URL('../tokens.json', import.meta.url), 'utf8')) as object
+writeFileSync(
+  new URL('../tokens.ts', import.meta.url),
+  `// Made from tokens.json by \`npm run generate:ui-kit\`. Change that file instead.\nexport const TOKENS = ${JSON.stringify(tokens, null, 2)} as const\n`,
+)
