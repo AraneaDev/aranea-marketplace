@@ -1,7 +1,6 @@
 {
   "accessibility-review": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install accessibility-review@aranea\n```\n<!-- aranea-install:end -->",
   "agent-config-audit": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install agent-config-audit@aranea\n```\n<!-- aranea-install:end -->",
-  "alpheus": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install alpheus@aranea\n```\n<!-- aranea-install:end -->",
   "ariadne": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install ariadne@aranea\n```\n<!-- aranea-install:end -->",
   "cassandra": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install cassandra@aranea\n```\n<!-- aranea-install:end -->",
   "characterization-tests": "<!-- aranea-install:start -->\nInstall from the Aranea marketplace:\n\n```sh\nclaude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace\nclaude plugin install characterization-tests@aranea\n```\n<!-- aranea-install:end -->",

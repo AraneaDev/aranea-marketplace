@@ -55,11 +55,6 @@ entries:
     install: accessibility-review
     source: { type: local, path: plugins/accessibility-review }
     site: { page: accessibility-review, readme: plugins/accessibility-review/skills/accessibility-review/SKILL.md }
-  - id: alpheus
-    kind: plugin
-    install: alpheus
-    source: { type: github, repository: AraneaDev/alpheus, commit: "1933437cd80bf696104e1041692d6277435518fb", tag: "v1.0.0" }
-    site: { page: alpheus, readme: https://github.com/AraneaDev/alpheus#readme }
   - id: ariadne
     kind: plugin
     install: ariadne

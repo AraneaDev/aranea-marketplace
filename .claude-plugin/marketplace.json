@@ -17,14 +17,6 @@
       "source": "./plugins/agent-config-audit"
     },
     {
-      "name": "alpheus",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/AraneaDev/alpheus.git",
-        "sha": "1933437cd80bf696104e1041692d6277435518fb"
-      }
-    },
-    {
       "name": "ariadne",
       "source": {
         "source": "url",
