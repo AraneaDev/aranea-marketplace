@@ -135,7 +135,7 @@ entries:
     installation: { type: non-installable }
   - id: theseus
     kind: site
-    source: { type: site-only, repository: AraneaDev/theseus, commit: "9fcd7cce49647571f853123bcf7ad8b7fe8ef184", tag: "v2.1.1" }
+    source: { type: site-only, repository: AraneaDev/theseus, commit: "16bdabe9e80e3fe86849f083e3363a40c09d1571", tag: "v2.2.0" }
     site:
       page: theseus
       readme: https://github.com/AraneaDev/theseus#readme
