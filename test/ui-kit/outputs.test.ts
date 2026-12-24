@@ -26,7 +26,8 @@ describe('paint', () => {
     expect(paint({ text: 'x', tone: 'accent' }, 'claude')).toEqual({ color: 'suggestion' })
     expect(paint({ text: 'x', tone: 'text', fill: 'panel' }, 'basic')).toEqual({})
     expect(paint({ text: 'x', tone: 'accent' }, 'basic')).toEqual({ color: 'greenBright' })
-    expect(paint({ text: 'x' }, 'dark')).toEqual({})
+    expect(paint({ text: 'x' }, 'dark')).toEqual({ color: '#edf3f6' })
+    expect(paint({ text: '  ' }, 'dark')).toEqual({})
   })
 
   it('gives text on a fill of ours a colour of ours', () => {
@@ -39,12 +40,12 @@ describe('ansi', () => {
     expect(ansi([{ text: 'x', tone: 'accent', fill: 'panel', bold: true }], 'dark')).toBe('\u001b[1;38;2;59;255;158;48;2;25;29;38mx\u001b[0m')
     expect(ansi([{ text: 'x', tone: 'accent', fill: 'panel' }], 'dark256')).toMatch(/^\u001b\[38;5;\d+;48;5;234mx\u001b\[0m$/u)
     expect(ansi([{ text: 'x', tone: 'accent' }], 'basic')).toBe('\u001b[92mx\u001b[0m')
-    expect(ansi([{ text: 'x' }], 'dark')).toBe('x')
+    expect(ansi([{ text: ' ' }], 'dark')).toBe(' ')
   })
 
   it('is plain without colour, and never passes on what the text brought', () => {
     expect(ansi([{ text: 'x', tone: 'accent', bold: true }], 'dark', { noColor: true })).toBe('x')
-    expect(ansi([{ text: 'a\u001b[2Jb' }], 'dark')).toBe('a[2Jb')
+    expect(ansi([{ text: 'a\u001b[2Jb' }], 'dark')).toBe('\u001b[38;2;237;243;246ma[2Jb\u001b[0m')
   })
 })
 
