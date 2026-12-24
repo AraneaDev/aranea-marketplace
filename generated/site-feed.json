@@ -469,8 +469,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "105bd963fecaa325848eb8770beaeb79c5e483dd",
-        "tag": "v1.0.0"
+        "pin": "d663a5bc0f6b626069a82b644af372296195d825",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/phrourion",

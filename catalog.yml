@@ -132,7 +132,7 @@ entries:
     site: { page: nekyia, readme: https://github.com/AraneaDev/Nekyia#readme }
   - id: phrourion
     kind: site
-    source: { type: site-only, repository: AraneaDev/phrourion, commit: "105bd963fecaa325848eb8770beaeb79c5e483dd", tag: "v1.0.0" }
+    source: { type: site-only, repository: AraneaDev/phrourion, commit: "d663a5bc0f6b626069a82b644af372296195d825", tag: "v1.1.0" }
     site:
       page: phrourion
       readme: https://github.com/AraneaDev/phrourion#readme
