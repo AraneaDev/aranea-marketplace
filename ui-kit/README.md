@@ -34,7 +34,11 @@ Ask `isRoomy` whether there is space, and pass the answer to `tiles`, `panel`, `
 
 Use `panel` for text and short lists, and `table` for a list with columns.
 
-A pane gets all of this from `readLook($)`, read when it opens, and `frameOf(surface, props, narrowest)`, called when it draws. `readLook` also knows that Claude Code draws in 256 colours inside tmux, whatever `COLORTERM` says.
+A pane gets all of this from `readLook(lookPort($))`, read when it opens, and `frameOf(surface, props, narrowest)`, called when it draws. `readLook` also knows that Claude Code draws in 256 colours inside tmux, whatever `COLORTERM` says.
+
+Never pass `$` itself to `readLook`. Older versions of Claude Code follow `$` only into functions in the same file, and refuse to load a pane that hands it to an import. Write `lookPort($)` in the file that registers the pane and return an object with the calls `LookPort` asks for. Spell every environment name out, in a `switch`. `hooks/register.tsx` in Kanon has an example.
+
+When the tool is published to npm or installed by copying, check that the kit folder is in the package too. The tool's own tests run from the checkout and do not notice when it is missing.
 
 ## Draw a row
 
