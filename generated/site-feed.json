@@ -48,32 +48,6 @@
       }
     },
     {
-      "id": "alpheus",
-      "kind": "plugin",
-      "install": "alpheus",
-      "display": {
-        "page": "alpheus",
-        "readme": "https://github.com/AraneaDev/alpheus#readme"
-      },
-      "source": {
-        "type": "github",
-        "tag": "v1.0.0",
-        "repository": "AraneaDev/alpheus",
-        "commit": "1933437cd80bf696104e1041692d6277435518fb"
-      },
-      "version": {
-        "pin": "1933437cd80bf696104e1041692d6277435518fb",
-        "tag": "v1.0.0"
-      },
-      "locales": {
-        "nl": "/nl/tools/alpheus",
-        "en": "/tools/alpheus"
-      },
-      "installation": {
-        "marketplace": "claude plugin install alpheus@aranea"
-      }
-    },
-    {
       "id": "argos",
       "kind": "site",
       "display": {
