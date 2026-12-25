@@ -27,6 +27,7 @@ brand:
 | `folder` | Where the pages are, when that is not `docs`. |
 | `platforms` | The systems the tests run on. |
 | `workflow` | The workflow of the CI badge, when that is not `ci.yml`. |
+| `branch` | The default branch, when that is not `main`. |
 | `observatory` | `true` adds the badge of MCP Observatory. |
 | `npm` | `true` when npm shows the README too. Images then get full addresses. |
 

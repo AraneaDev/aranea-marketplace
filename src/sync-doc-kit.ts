@@ -79,7 +79,7 @@ export function syncDocKit(repo: string, brand: RepositoryBrand, catalog: Catalo
     image('website/kit/lost-light.svg', 'lost', lost('light'));
     const others = brandsIn(catalog).filter((one) => one.repository !== brand.repository && one.page.includes('/tools/'))
       .map(({ name, promise, page }) => ({ name, promise, page })).sort((a, b) => a.name.localeCompare(b.name));
-    write('website/kit/site.json', `${JSON.stringify({ name: named.name, promise: named.promise, docs: brand.docs, page: brand.page, repository: `https://github.com/${brand.repository}`, folder, others }, null, 2)}\n`);
+    write('website/kit/site.json', `${JSON.stringify({ name: named.name, promise: named.promise, docs: brand.docs, page: brand.page, repository: `https://github.com/${brand.repository}`, ...(brand.branch === undefined ? {} : { branch: brand.branch }), folder, others }, null, 2)}\n`);
   }
 
   mkdirSync(at('scripts'), { recursive: true });
