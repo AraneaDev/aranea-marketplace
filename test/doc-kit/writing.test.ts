@@ -78,6 +78,7 @@ describe('the writing check', () => {
     ['a quotation', 'Ask "what did we decide?" in the session.\n\n> We decided — together.'],
     ['a quotation that goes on without a mark', '> The user said:\nwe use our data'],
     ['a list after a dash cell', '| `a` | — |\n| — | `b` |'],
+    ['a heading with its text right below it', '## Read this\nAgain, use the default settings.'],
     ['a table cell without a value', '| Name | Default |\n| --- | --- |\n| `a` | — |'],
     ['the country', 'Orders from the US are counted.'],
     ['a plain negation', 'Failed runs do not stop the scan; they are counted. It is not a server. Check the lines and not only the branches.'],
