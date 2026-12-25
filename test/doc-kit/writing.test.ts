@@ -91,6 +91,14 @@ describe('the writing check', () => {
     expect(says('Text.\n\n<!--\n```sh\n-->\n\nWe use this.\n\n```sh\necho ok\n```').stderr).toContain('docs/guide.md:9: "We"')
   })
 
+  it('reads the pages of a folder that is written another way', () => {
+    const site = JSON.parse(readFileSync(at('website/kit/site.json'), 'utf8'))
+    for (const folder of ['docs/', './docs']) {
+      writeFileSync(at('website/kit/site.json'), JSON.stringify({ ...site, folder }))
+      expect(says('We use this.').stderr).toContain('docs/guide.md:3: "We"')
+    }
+  })
+
   it('names the line where a wrapped phrase starts', () => {
     expect(says('First line.\nThis is worth\n  noting.').stderr).toContain('docs/guide.md:4: "worth noting"')
   })

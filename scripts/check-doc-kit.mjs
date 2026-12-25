@@ -58,7 +58,8 @@ function readWriting(file) {
 
 /** The pages of the site: the index and every page that it lists. */
 function pages() {
-  const folder = existsSync('website/kit/site.json') ? JSON.parse(readFileSync('website/kit/site.json', 'utf8')).folder : 'docs'
+  const named = existsSync('website/kit/site.json') ? JSON.parse(readFileSync('website/kit/site.json', 'utf8')).folder : 'docs'
+  const folder = posix.join(named, '.').replace(/\/$/, '')
   const index = posix.join(folder, 'README.md')
   if (!existsSync(index)) return []
   const listed = [...text(index).matchAll(/\]\(([^)#:\s]+\.md)(?:#[^)]*)?\)/g)].map(([, page]) => posix.join(folder, page))
