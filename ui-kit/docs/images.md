@@ -37,6 +37,17 @@ Text is drawn as shapes, so it looks the same without the font. A file is at mos
 
 A screen is drawn on the cell grid of the kit, like the pictures in this manual. It shows one thing the reader is about to do. Cut away what the text does not mention. [Parts](./parts.md) lists what you can draw with.
 
+An SVG uses the monospaced font the reader has, and those differ in width. Text that merely follows on slides out of its card. Sync the `svg` output and let it place every character:
+
+```ts
+import { joined, placed, rectSvg } from './kit/svg'
+
+const grounds = joined(cells).map(rectSvg) // touching grounds become one, without a seam
+const text = `<text x="${placed('SUBAGENT', 40, 7.8)}" y="36">SUBAGENT</text>`
+```
+
+Look at the result in two fonts, and at the size the page shows it.
+
 ## Diagrams
 
 Use a diagram for how things relate, and a list for steps. Panels have the edges of the kit, threads join them, and the image is 880 wide. Label a thread when its direction alone does not explain it.

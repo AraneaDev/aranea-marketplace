@@ -22,6 +22,7 @@ The folder belongs to the kit. The sync refuses one that holds other files.
 | `pane` | a pane in Claude Code | colours, parts, `paint` and `readLook` |
 | `ink` | an app built with Ink | colours, parts and `paint` |
 | `ansi` | a plain terminal | colours, parts, `paint` and `ansi` |
+| `svg` | a script that draws a terminal as an SVG | `joined`, `placed` and the cells |
 | `colours` | a TypeScript app with its own layout | the colours and the choice between them |
 | `rust` | a ratatui app | `colours.rs` |
 

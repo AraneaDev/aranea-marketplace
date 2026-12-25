@@ -2,6 +2,7 @@ import { cells } from '../cells'
 import type { ColourSet } from '../colours'
 import { paint } from '../paint'
 import type { Row } from '../parts'
+import { joined, placed, rectSvg, type Rect } from '../svg'
 
 /** One terminal cell, and the ground a terminal of each kind has behind the kit. */
 const CELL = { width: 10, height: 22 }
@@ -17,7 +18,7 @@ const SHAPES: Readonly<Record<string, { y: number; height: number; width?: numbe
 }
 
 const escape = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-const rect = (x: number, y: number, width: number, height: number, fill: string): string => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}"/>`
+const rect = (x: number, y: number, width: number, height: number, fill: string): Rect => ({ x, y, width, height, fill })
 
 /**
  * Rows of the kit as an SVG, on the grid a terminal would draw them on.
@@ -28,6 +29,8 @@ const rect = (x: number, y: number, width: number, height: number, fill: string)
 export function picture(rows: readonly Row<unknown>[], set: keyof typeof GROUND, title: string): string {
   const wide = Math.max(0, ...rows.map((row) => row.reduce((sum, s) => sum + cells(s.text), 0)))
   const [width, height] = [wide * CELL.width + 2 * MARGIN.x, rows.length * CELL.height + 2 * MARGIN.y]
+  const grounds: Rect[] = []
+  const shapes: Rect[] = []
   const drawn: string[] = []
   for (const [line, row] of rows.entries()) {
     const y = MARGIN.y + line * CELL.height
@@ -35,14 +38,14 @@ export function picture(rows: readonly Row<unknown>[], set: keyof typeof GROUND,
     for (const segment of row) {
       const { color = GROUND[set], backgroundColor, bold } = paint(segment, set)
       const size = cells(segment.text) * CELL.width
-      if (backgroundColor !== undefined) drawn.push(rect(x, y, size, CELL.height, backgroundColor))
+      if (backgroundColor !== undefined) grounds.push(rect(x, y, size, CELL.height, backgroundColor))
       const text = segment.text.trim()
       const shape = SHAPES[text[0] ?? '']
       if (shape !== undefined && [...text].every((c) => c === text[0])) {
-        drawn.push(rect(x, y + shape.y, shape.width ?? size, shape.height, color))
+        shapes.push(rect(x, y + shape.y, shape.width ?? size, shape.height, color))
       } else if (text !== '') {
         const from = x + (segment.text.length - segment.text.trimStart().length) * CELL.width
-        drawn.push(`<text x="${from}" y="${y + 16}" textLength="${cells(text) * CELL.width}" fill="${color}"${bold ? ' font-weight="700"' : ''}>${escape(text)}</text>`)
+        drawn.push(`<text x="${placed(text, from, CELL.width)}" y="${y + 16}" fill="${color}"${bold ? ' font-weight="700"' : ''}>${escape(text)}</text>`)
       }
       x += size
     }
@@ -52,6 +55,7 @@ export function picture(rows: readonly Row<unknown>[], set: keyof typeof GROUND,
     `<title>${escape(title)}</title>`,
     `<rect width="${width}" height="${height}" rx="8" fill="${GROUND[set]}"/>`,
     `<g font-family="${FONTS}" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">`,
+    ...[...joined(grounds), ...joined(shapes)].map(rectSvg),
     ...drawn,
     '</g>',
     '</svg>',

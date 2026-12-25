@@ -2,57 +2,33 @@
 <title>A table with striped rows, bars and two columns at the right</title>
 <rect width="880" height="176" rx="8" fill="#08090b"/>
 <g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
-<text x="50" y="38" textLength="50" fill="#b8a8ff" font-weight="700">FILES</text>
-<text x="120" y="38" textLength="70" fill="#8b96a6">4 of 22</text>
-<text x="700" y="38" textLength="50" fill="#b8a8ff" font-weight="700">SHARE</text>
-<text x="780" y="38" textLength="50" fill="#b8a8ff" font-weight="700">LINES</text>
-<rect x="20" y="66" width="10" height="22" fill="#16352d"/>
+<rect x="20" y="66" width="840" height="22" fill="#16352d"/>
+<rect x="20" y="88" width="840" height="22" fill="#15181d"/>
+<rect x="20" y="132" width="840" height="22" fill="#15181d"/>
 <rect x="20" y="66" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="30" y="66" width="20" height="22" fill="#16352d"/>
-<rect x="50" y="66" width="160" height="22" fill="#16352d"/>
-<text x="50" y="82" textLength="90" fill="#edf3f6" font-weight="700">orders.ts</text>
-<rect x="210" y="66" width="280" height="22" fill="#16352d"/>
 <rect x="210" y="75.5" width="280" height="3" fill="#3bff9e"/>
-<rect x="490" y="66" width="20" height="22" fill="#16352d"/>
 <rect x="490" y="76.5" width="20" height="1" fill="#333b43"/>
-<rect x="510" y="66" width="160" height="22" fill="#16352d"/>
-<rect x="670" y="66" width="80" height="22" fill="#16352d"/>
-<text x="720" y="82" textLength="30" fill="#a3b8b0">92%</text>
-<rect x="750" y="66" width="80" height="22" fill="#16352d"/>
-<text x="800" y="82" textLength="30" fill="#a3b8b0">368</text>
-<rect x="830" y="66" width="30" height="22" fill="#16352d"/>
-<rect x="20" y="88" width="10" height="22" fill="#15181d"/>
-<rect x="30" y="88" width="20" height="22" fill="#15181d"/>
-<rect x="50" y="88" width="160" height="22" fill="#15181d"/>
-<text x="50" y="104" textLength="100" fill="#edf3f6">invoice.ts</text>
-<rect x="210" y="88" width="240" height="22" fill="#15181d"/>
 <rect x="210" y="97.5" width="240" height="3" fill="#3bff9e"/>
-<rect x="450" y="88" width="60" height="22" fill="#15181d"/>
 <rect x="450" y="98.5" width="60" height="1" fill="#333b43"/>
-<rect x="510" y="88" width="160" height="22" fill="#15181d"/>
-<rect x="670" y="88" width="80" height="22" fill="#15181d"/>
-<text x="720" y="104" textLength="30" fill="#8b96a6">81%</text>
-<rect x="750" y="88" width="80" height="22" fill="#15181d"/>
-<text x="800" y="104" textLength="30" fill="#8b96a6">324</text>
-<rect x="830" y="88" width="30" height="22" fill="#15181d"/>
-<text x="50" y="126" textLength="90" fill="#edf3f6">report.ts</text>
 <rect x="210" y="119.5" width="140" height="3" fill="#e5c07b"/>
 <rect x="350" y="120.5" width="160" height="1" fill="#333b43"/>
-<text x="720" y="126" textLength="30" fill="#8b96a6">46%</text>
-<text x="800" y="126" textLength="30" fill="#8b96a6">184</text>
-<rect x="20" y="132" width="10" height="22" fill="#15181d"/>
-<rect x="30" y="132" width="20" height="22" fill="#15181d"/>
-<rect x="50" y="132" width="160" height="22" fill="#15181d"/>
-<text x="50" y="148" textLength="90" fill="#edf3f6">legacy.ts</text>
-<rect x="210" y="132" width="40" height="22" fill="#15181d"/>
 <rect x="210" y="141.5" width="40" height="3" fill="#ff6b80"/>
-<rect x="250" y="132" width="260" height="22" fill="#15181d"/>
 <rect x="250" y="142.5" width="260" height="1" fill="#333b43"/>
-<rect x="510" y="132" width="160" height="22" fill="#15181d"/>
-<rect x="670" y="132" width="80" height="22" fill="#15181d"/>
-<text x="720" y="148" textLength="30" fill="#8b96a6">12%</text>
-<rect x="750" y="132" width="80" height="22" fill="#15181d"/>
-<text x="810" y="148" textLength="20" fill="#8b96a6">48</text>
-<rect x="830" y="132" width="30" height="22" fill="#15181d"/>
+<text x="50 60 70 80 90" y="38" fill="#b8a8ff" font-weight="700">FILES</text>
+<text x="120 130 140 150 160 170 180" y="38" fill="#8b96a6">4 of 22</text>
+<text x="700 710 720 730 740" y="38" fill="#b8a8ff" font-weight="700">SHARE</text>
+<text x="780 790 800 810 820" y="38" fill="#b8a8ff" font-weight="700">LINES</text>
+<text x="50 60 70 80 90 100 110 120 130" y="82" fill="#edf3f6" font-weight="700">orders.ts</text>
+<text x="720 730 740" y="82" fill="#a3b8b0">92%</text>
+<text x="800 810 820" y="82" fill="#a3b8b0">368</text>
+<text x="50 60 70 80 90 100 110 120 130 140" y="104" fill="#edf3f6">invoice.ts</text>
+<text x="720 730 740" y="104" fill="#8b96a6">81%</text>
+<text x="800 810 820" y="104" fill="#8b96a6">324</text>
+<text x="50 60 70 80 90 100 110 120 130" y="126" fill="#edf3f6">report.ts</text>
+<text x="720 730 740" y="126" fill="#8b96a6">46%</text>
+<text x="800 810 820" y="126" fill="#8b96a6">184</text>
+<text x="50 60 70 80 90 100 110 120 130" y="148" fill="#edf3f6">legacy.ts</text>
+<text x="720 730 740" y="148" fill="#8b96a6">12%</text>
+<text x="810 820" y="148" fill="#8b96a6">48</text>
 </g>
 </svg>

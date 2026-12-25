@@ -2,76 +2,76 @@
 <title>Every role with its light colour and what it is for</title>
 <rect width="790" height="396" rx="8" fill="#ffffff"/>
 <g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
-<text x="40" y="38" textLength="20" fill="#08090b" font-weight="700">Aa</text>
-<text x="100" y="38" textLength="40" fill="#08090b">text</text>
-<text x="260" y="38" textLength="70" fill="#5a6572">#08090b</text>
-<text x="370" y="38" textLength="40" fill="#5a6572">text</text>
-<text x="40" y="60" textLength="20" fill="#5a6572" font-weight="700">Aa</text>
-<text x="100" y="60" textLength="50" fill="#08090b">quiet</text>
-<text x="260" y="60" textLength="70" fill="#5a6572">#5a6572</text>
-<text x="370" y="60" textLength="230" fill="#5a6572">text that may be missed</text>
-<text x="40" y="82" textLength="20" fill="#5a6572" font-weight="700">Aa</text>
-<text x="100" y="82" textLength="130" fill="#08090b">quietSelected</text>
-<text x="260" y="82" textLength="70" fill="#5a6572">#5a6572</text>
-<text x="370" y="82" textLength="290" fill="#5a6572">the same, on the selected row</text>
-<text x="40" y="104" textLength="20" fill="#00744a" font-weight="700">Aa</text>
-<text x="100" y="104" textLength="60" fill="#08090b">accent</text>
-<text x="260" y="104" textLength="70" fill="#5a6572">#00744a</text>
-<text x="370" y="104" textLength="370" fill="#5a6572">the open tab, keys, the selected edge</text>
-<text x="40" y="126" textLength="20" fill="#5b3fe0" font-weight="700">Aa</text>
-<text x="100" y="126" textLength="60" fill="#08090b">second</text>
-<text x="260" y="126" textLength="70" fill="#5a6572">#5b3fe0</text>
-<text x="370" y="126" textLength="270" fill="#5a6572">titles and names of columns</text>
-<text x="40" y="148" textLength="20" fill="#00744a" font-weight="700">Aa</text>
-<text x="100" y="148" textLength="40" fill="#08090b">good</text>
-<text x="260" y="148" textLength="70" fill="#5a6572">#00744a</text>
-<text x="370" y="148" textLength="40" fill="#5a6572">fine</text>
-<text x="40" y="170" textLength="20" fill="#8a5a00" font-weight="700">Aa</text>
-<text x="100" y="170" textLength="40" fill="#08090b">look</text>
-<text x="260" y="170" textLength="70" fill="#5a6572">#8a5a00</text>
-<text x="370" y="170" textLength="120" fill="#5a6572">needs a look</text>
-<text x="40" y="192" textLength="20" fill="#ab2b3f" font-weight="700">Aa</text>
-<text x="100" y="192" textLength="50" fill="#08090b">wrong</text>
-<text x="260" y="192" textLength="70" fill="#5a6572">#ab2b3f</text>
-<text x="370" y="192" textLength="50" fill="#5a6572">wrong</text>
 <rect x="20" y="198" width="60" height="22" fill="#f1f4f6"/>
-<text x="40" y="214" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="214" textLength="50" fill="#08090b">panel</text>
-<text x="260" y="214" textLength="70" fill="#5a6572">#f1f4f6</text>
-<text x="370" y="214" textLength="300" fill="#5a6572">the ground of tiles and panels</text>
 <rect x="20" y="220" width="60" height="22" fill="#d9f2e6"/>
-<text x="40" y="236" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="236" textLength="80" fill="#08090b">selected</text>
-<text x="260" y="236" textLength="70" fill="#5a6572">#d9f2e6</text>
-<text x="370" y="236" textLength="300" fill="#5a6572">the selected row, the open tab</text>
 <rect x="20" y="242" width="60" height="22" fill="#e6ebef"/>
-<text x="40" y="258" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="258" textLength="60" fill="#08090b">raised</text>
-<text x="260" y="258" textLength="70" fill="#5a6572">#e6ebef</text>
-<text x="370" y="258" textLength="210" fill="#5a6572">a layer above a panel</text>
 <rect x="20" y="264" width="60" height="22" fill="#e9eef1"/>
-<text x="40" y="280" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="280" textLength="60" fill="#08090b">sunken</text>
-<text x="260" y="280" textLength="70" fill="#5a6572">#e9eef1</text>
-<text x="370" y="280" textLength="300" fill="#5a6572">a field or code inside a panel</text>
 <rect x="20" y="286" width="60" height="22" fill="#f8fafb"/>
-<text x="40" y="302" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="302" textLength="60" fill="#08090b">stripe</text>
-<text x="260" y="302" textLength="70" fill="#5a6572">#f8fafb</text>
-<text x="370" y="302" textLength="260" fill="#5a6572">every other row of a table</text>
-<rect x="20" y="318.5" width="60" height="1" fill="#c5cfd5"/>
-<text x="100" y="324" textLength="40" fill="#08090b">line</text>
-<text x="260" y="324" textLength="70" fill="#5a6572">#c5cfd5</text>
-<text x="370" y="324" textLength="310" fill="#5a6572">edges and what is left of a bar</text>
 <rect x="20" y="330" width="60" height="22" fill="#dff5e8"/>
-<text x="40" y="346" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="346" textLength="50" fill="#08090b">added</text>
-<text x="260" y="346" textLength="70" fill="#5a6572">#dff5e8</text>
-<text x="370" y="346" textLength="190" fill="#5a6572">a line that came in</text>
 <rect x="20" y="352" width="60" height="22" fill="#fbe3e6"/>
-<text x="40" y="368" textLength="20" fill="#08090b">Aa</text>
-<text x="100" y="368" textLength="70" fill="#08090b">removed</text>
-<text x="260" y="368" textLength="70" fill="#5a6572">#fbe3e6</text>
-<text x="370" y="368" textLength="200" fill="#5a6572">a line that went out</text>
+<rect x="20" y="318.5" width="60" height="1" fill="#c5cfd5"/>
+<text x="40 50" y="38" fill="#08090b" font-weight="700">Aa</text>
+<text x="100 110 120 130" y="38" fill="#08090b">text</text>
+<text x="260 270 280 290 300 310 320" y="38" fill="#5a6572">#08090b</text>
+<text x="370 380 390 400" y="38" fill="#5a6572">text</text>
+<text x="40 50" y="60" fill="#5a6572" font-weight="700">Aa</text>
+<text x="100 110 120 130 140" y="60" fill="#08090b">quiet</text>
+<text x="260 270 280 290 300 310 320" y="60" fill="#5a6572">#5a6572</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590" y="60" fill="#5a6572">text that may be missed</text>
+<text x="40 50" y="82" fill="#5a6572" font-weight="700">Aa</text>
+<text x="100 110 120 130 140 150 160 170 180 190 200 210 220" y="82" fill="#08090b">quietSelected</text>
+<text x="260 270 280 290 300 310 320" y="82" fill="#5a6572">#5a6572</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650" y="82" fill="#5a6572">the same, on the selected row</text>
+<text x="40 50" y="104" fill="#00744a" font-weight="700">Aa</text>
+<text x="100 110 120 130 140 150" y="104" fill="#08090b">accent</text>
+<text x="260 270 280 290 300 310 320" y="104" fill="#5a6572">#00744a</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670 680 690 700 710 720 730" y="104" fill="#5a6572">the open tab, keys, the selected edge</text>
+<text x="40 50" y="126" fill="#5b3fe0" font-weight="700">Aa</text>
+<text x="100 110 120 130 140 150" y="126" fill="#08090b">second</text>
+<text x="260 270 280 290 300 310 320" y="126" fill="#5a6572">#5b3fe0</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630" y="126" fill="#5a6572">titles and names of columns</text>
+<text x="40 50" y="148" fill="#00744a" font-weight="700">Aa</text>
+<text x="100 110 120 130" y="148" fill="#08090b">good</text>
+<text x="260 270 280 290 300 310 320" y="148" fill="#5a6572">#00744a</text>
+<text x="370 380 390 400" y="148" fill="#5a6572">fine</text>
+<text x="40 50" y="170" fill="#8a5a00" font-weight="700">Aa</text>
+<text x="100 110 120 130" y="170" fill="#08090b">look</text>
+<text x="260 270 280 290 300 310 320" y="170" fill="#5a6572">#8a5a00</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480" y="170" fill="#5a6572">needs a look</text>
+<text x="40 50" y="192" fill="#ab2b3f" font-weight="700">Aa</text>
+<text x="100 110 120 130 140" y="192" fill="#08090b">wrong</text>
+<text x="260 270 280 290 300 310 320" y="192" fill="#5a6572">#ab2b3f</text>
+<text x="370 380 390 400 410" y="192" fill="#5a6572">wrong</text>
+<text x="40 50" y="214" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140" y="214" fill="#08090b">panel</text>
+<text x="260 270 280 290 300 310 320" y="214" fill="#5a6572">#f1f4f6</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660" y="214" fill="#5a6572">the ground of tiles and panels</text>
+<text x="40 50" y="236" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140 150 160 170" y="236" fill="#08090b">selected</text>
+<text x="260 270 280 290 300 310 320" y="236" fill="#5a6572">#d9f2e6</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660" y="236" fill="#5a6572">the selected row, the open tab</text>
+<text x="40 50" y="258" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140 150" y="258" fill="#08090b">raised</text>
+<text x="260 270 280 290 300 310 320" y="258" fill="#5a6572">#e6ebef</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570" y="258" fill="#5a6572">a layer above a panel</text>
+<text x="40 50" y="280" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140 150" y="280" fill="#08090b">sunken</text>
+<text x="260 270 280 290 300 310 320" y="280" fill="#5a6572">#e9eef1</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660" y="280" fill="#5a6572">a field or code inside a panel</text>
+<text x="40 50" y="302" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140 150" y="302" fill="#08090b">stripe</text>
+<text x="260 270 280 290 300 310 320" y="302" fill="#5a6572">#f8fafb</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620" y="302" fill="#5a6572">every other row of a table</text>
+<text x="100 110 120 130" y="324" fill="#08090b">line</text>
+<text x="260 270 280 290 300 310 320" y="324" fill="#5a6572">#c5cfd5</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670" y="324" fill="#5a6572">edges and what is left of a bar</text>
+<text x="40 50" y="346" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140" y="346" fill="#08090b">added</text>
+<text x="260 270 280 290 300 310 320" y="346" fill="#5a6572">#dff5e8</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550" y="346" fill="#5a6572">a line that came in</text>
+<text x="40 50" y="368" fill="#08090b">Aa</text>
+<text x="100 110 120 130 140 150 160" y="368" fill="#08090b">removed</text>
+<text x="260 270 280 290 300 310 320" y="368" fill="#5a6572">#fbe3e6</text>
+<text x="370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560" y="368" fill="#5a6572">a line that went out</text>
 </g>
 </svg>
