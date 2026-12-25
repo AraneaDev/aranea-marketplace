@@ -10,6 +10,7 @@ The kit lives in [`ui-kit`](../README.md) in the marketplace repository.
 | `colours.ts` | chooses a set of colours |
 | `paint.ts` | turns a segment into element properties |
 | `ansi.ts` | turns a row into a line for a plain terminal |
+| `svg.ts` | puts a terminal's cells in an SVG |
 | `look.ts` | asks Claude Code what a pane needs to know |
 
 ## Make a change

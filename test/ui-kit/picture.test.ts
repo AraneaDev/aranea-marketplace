@@ -4,13 +4,13 @@ import { COLOURS } from '../../ui-kit/colours'
 import { picture } from '../../ui-kit/tools/picture'
 
 const CELL = 10
-const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"[^>]*textLength="([\d.]+)"[^>]*>([^<]*)<\/text>/gu)].map(([, x, size, text]) => ({ x: Number(x), size: Number(size), text }))
+const texts = (svg: string) => [...svg.matchAll(/<text x="([\d. ]+)"[^>]*>([^<]*)<\/text>/gu)].map(([, x, text]) => ({ x: x!.split(' ').map(Number), text }))
 
 describe('a picture of the kit', () => {
   it('puts text on the terminal grid, a mark on two cells', () => {
     const [mark, name] = texts(picture([[{ text: '眼' }, { text: 'ab' }]], 'dark', 'A header'))
-    expect(mark).toMatchObject({ size: 2 * CELL, text: '眼' })
-    expect(name).toMatchObject({ x: mark!.x + 2 * CELL, size: 2 * CELL, text: 'ab' })
+    expect(mark).toMatchObject({ text: '眼' })
+    expect(name).toMatchObject({ x: [mark!.x[0]! + 2 * CELL, mark!.x[0]! + 3 * CELL], text: 'ab' })
   })
 
   it('takes the colours of the set it is asked for', () => {

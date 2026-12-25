@@ -33,6 +33,14 @@ describe('syncUiKit', () => {
     expect(check('src/kit').status).toBe(0);
   });
 
+  it('gives a tool that draws its panes as images the cells to draw them on', () => {
+    syncUiKit(repo, 'hooks/kit', ['pane', 'svg']);
+    expect(readdirSync(join(repo, 'hooks/kit'))).toContain('svg.ts');
+    syncUiKit(repo, 'scripts/kit', ['svg']);
+    expect(readdirSync(join(repo, 'scripts/kit')).sort()).toEqual(['cells.ts', 'kit.json', 'svg.ts']);
+    expect(check('scripts/kit').status).toBe(0);
+  });
+
   it('changes nothing the second time, and takes away what is no longer needed', () => {
     syncUiKit(repo, 'hooks/kit', ['pane', 'ansi']);
     syncUiKit(repo, 'hooks/kit', ['pane']);

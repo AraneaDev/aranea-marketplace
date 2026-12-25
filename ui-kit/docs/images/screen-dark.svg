@@ -2,179 +2,67 @@
 <title>A sample screen in the dark colours: header, tabs, four tiles, a table and the keys on the last row</title>
 <rect width="880" height="572" rx="8" fill="#08090b"/>
 <g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
-<text x="20" y="38" textLength="20" fill="#3bff9e">憶</text>
-<text x="60" y="38" textLength="60" fill="#edf3f6" font-weight="700">sample</text>
-<text x="140" y="38" textLength="170" fill="#8b96a6">a made-up project</text>
-<text x="700" y="38" textLength="160" fill="#e5c07b">▲ 1 needs a look</text>
 <rect x="20" y="66" width="100" height="22" fill="#16352d"/>
-<text x="30" y="82" textLength="80" fill="#3bff9e" font-weight="700">Overview</text>
-<text x="140" y="82" textLength="70" fill="#8b96a6">History</text>
-<text x="240" y="82" textLength="80" fill="#8b96a6">Settings</text>
-<rect x="20" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="110" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="110" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="110" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="110" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="110" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="110" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="110" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="110" width="160" height="22" fill="#191d26"/>
-<rect x="20" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="132" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="132" width="170" height="22" fill="#191d26"/>
-<text x="50" y="148" textLength="70" fill="#8b96a6">CHECKED</text>
-<rect x="240" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="132" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="132" width="170" height="22" fill="#191d26"/>
-<text x="270" y="148" textLength="40" fill="#8b96a6">FINE</text>
-<rect x="460" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="132" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="132" width="160" height="22" fill="#191d26"/>
-<text x="490" y="148" textLength="100" fill="#8b96a6">TO LOOK AT</text>
-<rect x="670" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="132" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="132" width="160" height="22" fill="#191d26"/>
-<text x="700" y="148" textLength="50" fill="#8b96a6">WRONG</text>
-<rect x="20" y="154" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="154" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="154" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="154" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="154" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="154" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="154" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="154" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="154" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="154" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="154" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="154" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="154" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="154" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="154" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="154" width="160" height="22" fill="#191d26"/>
-<rect x="20" y="176" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="176" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="176" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="176" width="170" height="22" fill="#191d26"/>
-<text x="50" y="192" textLength="20" fill="#edf3f6" font-weight="700">22</text>
-<rect x="240" y="176" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="176" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="176" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="176" width="170" height="22" fill="#191d26"/>
-<text x="270" y="192" textLength="20" fill="#edf3f6" font-weight="700">18</text>
-<rect x="460" y="176" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="176" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="176" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="176" width="160" height="22" fill="#191d26"/>
-<text x="490" y="192" textLength="10" fill="#edf3f6" font-weight="700">3</text>
-<rect x="670" y="176" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="176" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="176" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="176" width="160" height="22" fill="#191d26"/>
-<text x="700" y="192" textLength="10" fill="#edf3f6" font-weight="700">1</text>
-<rect x="20" y="198" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="198" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="198" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="198" width="170" height="22" fill="#191d26"/>
-<text x="50" y="214" textLength="50" fill="#8b96a6">files</text>
-<rect x="240" y="198" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="198" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="198" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="198" width="170" height="22" fill="#191d26"/>
-<text x="270" y="214" textLength="110" fill="#8b96a6">as expected</text>
-<rect x="460" y="198" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="198" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="198" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="198" width="160" height="22" fill="#191d26"/>
-<text x="490" y="214" textLength="110" fill="#8b96a6">since today</text>
-<rect x="670" y="198" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="198" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="198" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="198" width="160" height="22" fill="#191d26"/>
-<text x="700" y="214" textLength="110" fill="#8b96a6">needs a fix</text>
-<rect x="20" y="220" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="220" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="220" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="220" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="220" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="220" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="220" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="220" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="220" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="220" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="220" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="220" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="220" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="220" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="220" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="220" width="160" height="22" fill="#191d26"/>
-<text x="50" y="280" textLength="50" fill="#b8a8ff" font-weight="700">FILES</text>
-<text x="120" y="280" textLength="70" fill="#8b96a6">4 of 22</text>
-<text x="700" y="280" textLength="50" fill="#b8a8ff" font-weight="700">SHARE</text>
-<text x="780" y="280" textLength="50" fill="#b8a8ff" font-weight="700">LINES</text>
-<rect x="20" y="308" width="10" height="22" fill="#16352d"/>
+<rect x="20" y="110" width="200" height="132" fill="#191d26"/>
+<rect x="240" y="110" width="200" height="132" fill="#191d26"/>
+<rect x="460" y="110" width="190" height="132" fill="#191d26"/>
+<rect x="670" y="110" width="190" height="132" fill="#191d26"/>
+<rect x="20" y="308" width="840" height="22" fill="#16352d"/>
+<rect x="20" y="330" width="840" height="22" fill="#15181d"/>
+<rect x="20" y="374" width="840" height="22" fill="#15181d"/>
+<rect x="20" y="110" width="2.5" height="132" fill="#b8a8ff"/>
+<rect x="240" y="110" width="2.5" height="132" fill="#3bff9e"/>
+<rect x="460" y="110" width="2.5" height="132" fill="#e5c07b"/>
+<rect x="670" y="110" width="2.5" height="132" fill="#ff6b80"/>
 <rect x="20" y="308" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="30" y="308" width="20" height="22" fill="#16352d"/>
-<rect x="50" y="308" width="160" height="22" fill="#16352d"/>
-<text x="50" y="324" textLength="90" fill="#edf3f6" font-weight="700">orders.ts</text>
-<rect x="210" y="308" width="280" height="22" fill="#16352d"/>
 <rect x="210" y="317.5" width="280" height="3" fill="#3bff9e"/>
-<rect x="490" y="308" width="20" height="22" fill="#16352d"/>
 <rect x="490" y="318.5" width="20" height="1" fill="#333b43"/>
-<rect x="510" y="308" width="160" height="22" fill="#16352d"/>
-<rect x="670" y="308" width="80" height="22" fill="#16352d"/>
-<text x="720" y="324" textLength="30" fill="#a3b8b0">92%</text>
-<rect x="750" y="308" width="80" height="22" fill="#16352d"/>
-<text x="800" y="324" textLength="30" fill="#a3b8b0">368</text>
-<rect x="830" y="308" width="30" height="22" fill="#16352d"/>
-<rect x="20" y="330" width="10" height="22" fill="#15181d"/>
-<rect x="30" y="330" width="20" height="22" fill="#15181d"/>
-<rect x="50" y="330" width="160" height="22" fill="#15181d"/>
-<text x="50" y="346" textLength="100" fill="#edf3f6">invoice.ts</text>
-<rect x="210" y="330" width="240" height="22" fill="#15181d"/>
 <rect x="210" y="339.5" width="240" height="3" fill="#3bff9e"/>
-<rect x="450" y="330" width="60" height="22" fill="#15181d"/>
 <rect x="450" y="340.5" width="60" height="1" fill="#333b43"/>
-<rect x="510" y="330" width="160" height="22" fill="#15181d"/>
-<rect x="670" y="330" width="80" height="22" fill="#15181d"/>
-<text x="720" y="346" textLength="30" fill="#8b96a6">81%</text>
-<rect x="750" y="330" width="80" height="22" fill="#15181d"/>
-<text x="800" y="346" textLength="30" fill="#8b96a6">324</text>
-<rect x="830" y="330" width="30" height="22" fill="#15181d"/>
-<text x="50" y="368" textLength="90" fill="#edf3f6">report.ts</text>
 <rect x="210" y="361.5" width="140" height="3" fill="#e5c07b"/>
 <rect x="350" y="362.5" width="160" height="1" fill="#333b43"/>
-<text x="720" y="368" textLength="30" fill="#8b96a6">46%</text>
-<text x="800" y="368" textLength="30" fill="#8b96a6">184</text>
-<rect x="20" y="374" width="10" height="22" fill="#15181d"/>
-<rect x="30" y="374" width="20" height="22" fill="#15181d"/>
-<rect x="50" y="374" width="160" height="22" fill="#15181d"/>
-<text x="50" y="390" textLength="90" fill="#edf3f6">legacy.ts</text>
-<rect x="210" y="374" width="40" height="22" fill="#15181d"/>
 <rect x="210" y="383.5" width="40" height="3" fill="#ff6b80"/>
-<rect x="250" y="374" width="260" height="22" fill="#15181d"/>
 <rect x="250" y="384.5" width="260" height="1" fill="#333b43"/>
-<rect x="510" y="374" width="160" height="22" fill="#15181d"/>
-<rect x="670" y="374" width="80" height="22" fill="#15181d"/>
-<text x="720" y="390" textLength="30" fill="#8b96a6">12%</text>
-<rect x="750" y="374" width="80" height="22" fill="#15181d"/>
-<text x="810" y="390" textLength="20" fill="#8b96a6">48</text>
-<rect x="830" y="374" width="30" height="22" fill="#15181d"/>
-<text x="20" y="544" textLength="20" fill="#3bff9e">↑↓</text>
-<text x="50" y="544" textLength="40" fill="#8b96a6">move</text>
-<text x="120" y="544" textLength="50" fill="#3bff9e">enter</text>
-<text x="180" y="544" textLength="40" fill="#8b96a6">open</text>
-<text x="250" y="544" textLength="10" fill="#3bff9e">q</text>
-<text x="270" y="544" textLength="40" fill="#8b96a6">quit</text>
+<text x="20" y="38" fill="#3bff9e">憶</text>
+<text x="60 70 80 90 100 110" y="38" fill="#edf3f6" font-weight="700">sample</text>
+<text x="140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300" y="38" fill="#8b96a6">a made-up project</text>
+<text x="700 710 720 730 740 750 760 770 780 790 800 810 820 830 840 850" y="38" fill="#e5c07b">▲ 1 needs a look</text>
+<text x="30 40 50 60 70 80 90 100" y="82" fill="#3bff9e" font-weight="700">Overview</text>
+<text x="140 150 160 170 180 190 200" y="82" fill="#8b96a6">History</text>
+<text x="240 250 260 270 280 290 300 310" y="82" fill="#8b96a6">Settings</text>
+<text x="50 60 70 80 90 100 110" y="148" fill="#8b96a6">CHECKED</text>
+<text x="270 280 290 300" y="148" fill="#8b96a6">FINE</text>
+<text x="490 500 510 520 530 540 550 560 570 580" y="148" fill="#8b96a6">TO LOOK AT</text>
+<text x="700 710 720 730 740" y="148" fill="#8b96a6">WRONG</text>
+<text x="50 60" y="192" fill="#edf3f6" font-weight="700">22</text>
+<text x="270 280" y="192" fill="#edf3f6" font-weight="700">18</text>
+<text x="490" y="192" fill="#edf3f6" font-weight="700">3</text>
+<text x="700" y="192" fill="#edf3f6" font-weight="700">1</text>
+<text x="50 60 70 80 90" y="214" fill="#8b96a6">files</text>
+<text x="270 280 290 300 310 320 330 340 350 360 370" y="214" fill="#8b96a6">as expected</text>
+<text x="490 500 510 520 530 540 550 560 570 580 590" y="214" fill="#8b96a6">since today</text>
+<text x="700 710 720 730 740 750 760 770 780 790 800" y="214" fill="#8b96a6">needs a fix</text>
+<text x="50 60 70 80 90" y="280" fill="#b8a8ff" font-weight="700">FILES</text>
+<text x="120 130 140 150 160 170 180" y="280" fill="#8b96a6">4 of 22</text>
+<text x="700 710 720 730 740" y="280" fill="#b8a8ff" font-weight="700">SHARE</text>
+<text x="780 790 800 810 820" y="280" fill="#b8a8ff" font-weight="700">LINES</text>
+<text x="50 60 70 80 90 100 110 120 130" y="324" fill="#edf3f6" font-weight="700">orders.ts</text>
+<text x="720 730 740" y="324" fill="#a3b8b0">92%</text>
+<text x="800 810 820" y="324" fill="#a3b8b0">368</text>
+<text x="50 60 70 80 90 100 110 120 130 140" y="346" fill="#edf3f6">invoice.ts</text>
+<text x="720 730 740" y="346" fill="#8b96a6">81%</text>
+<text x="800 810 820" y="346" fill="#8b96a6">324</text>
+<text x="50 60 70 80 90 100 110 120 130" y="368" fill="#edf3f6">report.ts</text>
+<text x="720 730 740" y="368" fill="#8b96a6">46%</text>
+<text x="800 810 820" y="368" fill="#8b96a6">184</text>
+<text x="50 60 70 80 90 100 110 120 130" y="390" fill="#edf3f6">legacy.ts</text>
+<text x="720 730 740" y="390" fill="#8b96a6">12%</text>
+<text x="810 820" y="390" fill="#8b96a6">48</text>
+<text x="20 30" y="544" fill="#3bff9e">↑↓</text>
+<text x="50 60 70 80" y="544" fill="#8b96a6">move</text>
+<text x="120 130 140 150 160" y="544" fill="#3bff9e">enter</text>
+<text x="180 190 200 210" y="544" fill="#8b96a6">open</text>
+<text x="250" y="544" fill="#3bff9e">q</text>
+<text x="270 280 290 300" y="544" fill="#8b96a6">quit</text>
 </g>
 </svg>

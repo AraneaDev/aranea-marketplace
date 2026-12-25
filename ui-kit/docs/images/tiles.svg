@@ -2,113 +2,25 @@
 <title>Four roomy tiles, one in each state</title>
 <rect width="880" height="176" rx="8" fill="#08090b"/>
 <g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
-<rect x="20" y="22" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="22" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="22" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="22" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="22" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="22" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="22" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="22" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="22" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="22" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="22" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="22" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="22" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="22" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="22" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="22" width="160" height="22" fill="#191d26"/>
-<rect x="20" y="44" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="44" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="44" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="44" width="170" height="22" fill="#191d26"/>
-<text x="50" y="60" textLength="70" fill="#8b96a6">CHECKED</text>
-<rect x="240" y="44" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="44" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="44" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="44" width="170" height="22" fill="#191d26"/>
-<text x="270" y="60" textLength="40" fill="#8b96a6">FINE</text>
-<rect x="460" y="44" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="44" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="44" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="44" width="160" height="22" fill="#191d26"/>
-<text x="490" y="60" textLength="100" fill="#8b96a6">TO LOOK AT</text>
-<rect x="670" y="44" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="44" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="44" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="44" width="160" height="22" fill="#191d26"/>
-<text x="700" y="60" textLength="50" fill="#8b96a6">WRONG</text>
-<rect x="20" y="66" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="66" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="66" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="66" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="66" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="66" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="66" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="66" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="66" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="66" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="66" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="66" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="66" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="66" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="66" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="66" width="160" height="22" fill="#191d26"/>
-<rect x="20" y="88" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="88" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="88" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="88" width="170" height="22" fill="#191d26"/>
-<text x="50" y="104" textLength="20" fill="#edf3f6" font-weight="700">22</text>
-<rect x="240" y="88" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="88" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="88" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="88" width="170" height="22" fill="#191d26"/>
-<text x="270" y="104" textLength="20" fill="#edf3f6" font-weight="700">18</text>
-<rect x="460" y="88" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="88" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="88" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="88" width="160" height="22" fill="#191d26"/>
-<text x="490" y="104" textLength="10" fill="#edf3f6" font-weight="700">3</text>
-<rect x="670" y="88" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="88" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="88" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="88" width="160" height="22" fill="#191d26"/>
-<text x="700" y="104" textLength="10" fill="#edf3f6" font-weight="700">1</text>
-<rect x="20" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="110" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="110" width="170" height="22" fill="#191d26"/>
-<text x="50" y="126" textLength="50" fill="#8b96a6">files</text>
-<rect x="240" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="110" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="110" width="170" height="22" fill="#191d26"/>
-<text x="270" y="126" textLength="110" fill="#8b96a6">as expected</text>
-<rect x="460" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="110" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="110" width="160" height="22" fill="#191d26"/>
-<text x="490" y="126" textLength="110" fill="#8b96a6">since today</text>
-<rect x="670" y="110" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="110" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="110" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="110" width="160" height="22" fill="#191d26"/>
-<text x="700" y="126" textLength="110" fill="#8b96a6">needs a fix</text>
-<rect x="20" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="20" y="132" width="2.5" height="22" fill="#b8a8ff"/>
-<rect x="30" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="50" y="132" width="170" height="22" fill="#191d26"/>
-<rect x="240" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="240" y="132" width="2.5" height="22" fill="#3bff9e"/>
-<rect x="250" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="270" y="132" width="170" height="22" fill="#191d26"/>
-<rect x="460" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="460" y="132" width="2.5" height="22" fill="#e5c07b"/>
-<rect x="470" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="490" y="132" width="160" height="22" fill="#191d26"/>
-<rect x="670" y="132" width="10" height="22" fill="#191d26"/>
-<rect x="670" y="132" width="2.5" height="22" fill="#ff6b80"/>
-<rect x="680" y="132" width="20" height="22" fill="#191d26"/>
-<rect x="700" y="132" width="160" height="22" fill="#191d26"/>
+<rect x="20" y="22" width="200" height="132" fill="#191d26"/>
+<rect x="240" y="22" width="200" height="132" fill="#191d26"/>
+<rect x="460" y="22" width="190" height="132" fill="#191d26"/>
+<rect x="670" y="22" width="190" height="132" fill="#191d26"/>
+<rect x="20" y="22" width="2.5" height="132" fill="#b8a8ff"/>
+<rect x="240" y="22" width="2.5" height="132" fill="#3bff9e"/>
+<rect x="460" y="22" width="2.5" height="132" fill="#e5c07b"/>
+<rect x="670" y="22" width="2.5" height="132" fill="#ff6b80"/>
+<text x="50 60 70 80 90 100 110" y="60" fill="#8b96a6">CHECKED</text>
+<text x="270 280 290 300" y="60" fill="#8b96a6">FINE</text>
+<text x="490 500 510 520 530 540 550 560 570 580" y="60" fill="#8b96a6">TO LOOK AT</text>
+<text x="700 710 720 730 740" y="60" fill="#8b96a6">WRONG</text>
+<text x="50 60" y="104" fill="#edf3f6" font-weight="700">22</text>
+<text x="270 280" y="104" fill="#edf3f6" font-weight="700">18</text>
+<text x="490" y="104" fill="#edf3f6" font-weight="700">3</text>
+<text x="700" y="104" fill="#edf3f6" font-weight="700">1</text>
+<text x="50 60 70 80 90" y="126" fill="#8b96a6">files</text>
+<text x="270 280 290 300 310 320 330 340 350 360 370" y="126" fill="#8b96a6">as expected</text>
+<text x="490 500 510 520 530 540 550 560 570 580 590" y="126" fill="#8b96a6">since today</text>
+<text x="700 710 720 730 740 750 760 770 780 790 800" y="126" fill="#8b96a6">needs a fix</text>
 </g>
 </svg>
