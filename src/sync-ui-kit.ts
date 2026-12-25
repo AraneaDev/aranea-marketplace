@@ -10,6 +10,7 @@ const PARTS = ['tokens.ts', 'colours.ts', 'cells.ts', 'parts.ts', 'paint.ts'];
 const OUTPUTS = {
   pane: [...PARTS, 'look.ts'],
   ink: PARTS,
+  colours: ['tokens.ts', 'colours.ts'],
   ansi: [...PARTS, 'ansi.ts'],
   rust: ['generated/colours.rs'],
 } as const;
@@ -72,7 +73,7 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
   const args = process.argv.slice(2);
   const [repo, folder, ...outputs] = args.filter((arg) => arg !== '--js');
   if (repo === undefined || folder === undefined || outputs.length === 0) {
-    console.error('Usage: npm run sync:ui-kit -- <repository> <folder> <pane|ink|ansi|rust>... [--js]');
+    console.error('Usage: npm run sync:ui-kit -- <repository> <folder> <pane|ink|colours|ansi|rust>... [--js]');
     process.exit(1);
   }
   syncUiKit(repo, folder, outputs as Output[], { imports: args.includes('--js') ? 'js' : 'plain' });

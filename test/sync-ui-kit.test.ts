@@ -27,6 +27,12 @@ describe('syncUiKit', () => {
     expect(check('src/tui').status).toBe(0);
   });
 
+  it('gives an app with a layout of its own only the colours', () => {
+    syncUiKit(repo, 'src/kit', ['colours'], { imports: 'js' });
+    expect(readdirSync(join(repo, 'src/kit')).sort()).toEqual(['colours.ts', 'kit.json', 'tokens.ts']);
+    expect(check('src/kit').status).toBe(0);
+  });
+
   it('changes nothing the second time, and takes away what is no longer needed', () => {
     syncUiKit(repo, 'hooks/kit', ['pane', 'ansi']);
     syncUiKit(repo, 'hooks/kit', ['pane']);

@@ -75,3 +75,23 @@ describe('the Rust colours', () => {
     expect(file).not.toContain('suggestion')
   })
 })
+
+describe('the Rust colours for a terminal with 256', () => {
+  const set = /DARK256: Colours = Colours \{([^}]*)\}/u.exec(rust(tokens))?.[1] ?? ''
+
+  it('are numbers of that palette, which such a terminal can show', () => {
+    const values = set.trim().split('\n')
+    expect(values).toHaveLength(Object.keys(tokens.colours.dark).length)
+    for (const value of values) expect(value).toMatch(/: Color::Indexed\(\d{2,3}\),$/u)
+  })
+
+  it('keep the fills apart from each other', () => {
+    const fills = ['panel', 'stripe', 'raised', 'sunken', 'selected'].map((role) => new RegExp(` ${role}: (.*),`, 'u').exec(set)?.[1])
+    expect(new Set(fills).size).toBe(fills.length)
+  })
+
+  it('miss no role', () => {
+    const more = { ...tokens, colours: { dark: { ...tokens.colours.dark, glow: '#ffffff' }, dark256: { ...tokens.colours.dark256, glow: '#ffffff' } } }
+    expect(() => rust(more)).toThrow('glow')
+  })
+})

@@ -1,6 +1,6 @@
 // Made from tokens.json by `npm run generate:ui-kit`. Change that file instead.
 export const TOKENS = {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "colours": {
     "dark": {
       "text": "#edf3f6",
@@ -13,6 +13,8 @@ export const TOKENS = {
       "wrong": "#ff6b80",
       "panel": "#191d26",
       "selected": "#16352d",
+      "raised": "#222a35",
+      "sunken": "#10141a",
       "stripe": "#15181d",
       "line": "#333b43",
       "added": "#12301f",
@@ -29,6 +31,8 @@ export const TOKENS = {
       "wrong": "#ab2b3f",
       "panel": "#f1f4f6",
       "selected": "#d9f2e6",
+      "raised": "#e6ebef",
+      "sunken": "#e9eef1",
       "stripe": "#f8fafb",
       "line": "#c5cfd5",
       "added": "#dff5e8",
@@ -45,6 +49,8 @@ export const TOKENS = {
       "wrong": "#ff6b80",
       "panel": "#1c1c1c",
       "selected": "#16352d",
+      "raised": "#262626",
+      "sunken": "#121212",
       "stripe": "#15181d",
       "line": "#333b43",
       "added": "#12301f",
@@ -61,6 +67,8 @@ export const TOKENS = {
       "wrong": "redBright",
       "panel": null,
       "selected": null,
+      "raised": null,
+      "sunken": null,
       "stripe": null,
       "line": "gray",
       "added": null,
@@ -77,6 +85,8 @@ export const TOKENS = {
       "wrong": "error",
       "panel": "userMessageBackground",
       "selected": "userMessageBackground",
+      "raised": "userMessageBackground",
+      "sunken": null,
       "stripe": null,
       "line": "subtle",
       "added": "diffAdded",
@@ -91,6 +101,7 @@ export const TOKENS = {
     "knossos": "宮",
     "minos": "記",
     "nekyia": "憶",
+    "theseus": "試",
     "timestamps": "時"
   },
   "signs": {
