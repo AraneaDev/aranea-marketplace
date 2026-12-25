@@ -328,8 +328,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "43b3cf9b943f3d7a6b44ae2250b8c6672649bbb0",
-        "tag": "v2.0.0"
+        "pin": "0e694438b4f3cbd380f5425590e92d55d5ac1a54",
+        "tag": "v2.1.1"
       },
       "locales": {
         "nl": "/nl/tools/knossos",
@@ -443,8 +443,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "58c4e02cd878d4deaba1dab20d5adff51577b1de",
-        "tag": "v1.1.2"
+        "pin": "32f017d7ff7698092df38da89a2608f4e17dbd59",
+        "tag": "v1.2.0"
       },
       "locales": {
         "nl": "/nl/tools/phrourion",
