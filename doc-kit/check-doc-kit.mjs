@@ -3,6 +3,8 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 
+// Named here, because not every tool's linter knows the globals of Node.
+const { console, process } = globalThis
 const wrong = []
 const sum = content => createHash('sha256').update(content).digest('hex')
 // Git may have checked a text file out with Windows line endings.

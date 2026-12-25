@@ -4,7 +4,7 @@ import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 
-import { describePage, llms, markdownOf } from './pages.mjs'
+import { describePage, llms, markdownOf, readIndex } from './pages.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const read = file => readFileSync(file, 'utf8')
@@ -27,21 +27,12 @@ function pagesIn(docs) {
   }
 }
 
-/** The index on GitHub doubles as the sidebar. A page that is not in it stops the build. */
-function sidebarOf(docs, pages) {
-  const sections = []
-  const listed = new Set(['README.md', 'index.md'])
-  for (const line of read(resolve(docs, 'README.md')).split(/\r?\n/)) {
-    const section = /^## (.+)/.exec(line)
-    if (section) sections.push({ text: section[1], items: [] })
-    const item = /^- \[([^\]]+)\]\((?:\.\/)?([^#)]+)\.md\)/.exec(line)
-    if (!item || item[2].startsWith('../')) continue
-    if (sections.length === 0) throw new Error(`Put ${item[2]}.md below a "## " heading in ${site.folder}/README.md`)
-    listed.add(item[2] + '.md')
-    sections.at(-1).items.push({ text: item[1], link: '/' + item[2] })
-  }
+/** The index of the pages. A page that is not in it stops the build. */
+function indexOf(docs, pages) {
+  const sections = readIndex(read(resolve(docs, 'README.md')))
+  const listed = new Set(['README.md', 'index.md', ...sections.flatMap(({ items }) => items.map(({ page }) => page + '.md'))])
   for (const page of pages) if (!listed.has(page)) throw new Error(`Add ${page} to ${site.folder}/README.md`)
-  return sections.filter(section => section.items.length > 0)
+  return sections
 }
 
 /** Keeps relative links working on GitHub, and sends the ones to a file outside the pages there. */
@@ -74,7 +65,10 @@ const repositoryLinks = docs => md => {
 export function defineDocs({ nav = [], markdown, vite = {}, config = {} } = {}) {
   const docs = resolve(root, site.folder)
   const { pages, ignored } = pagesIn(docs)
-  const sidebar = sidebarOf(docs, pages)
+  const index = indexOf(docs, pages)
+  const sidebar = index.map(({ title, items }) => ({ text: title, items: items.map(({ text, page }) => ({ text, link: '/' + page })) }))
+  const about = new Map(index.flatMap(({ items }) => items.map(({ page, description }) => [page + '.md', description])))
+  const describe = (page, own) => own ?? about.get(page) ?? describePage(read(resolve(docs, page)))
   const logo = 'data:image/svg+xml,' + encodeURIComponent(read(new URL('mark.svg', import.meta.url)))
   const card = site.docs + '/og-image.png'
   const cardAlt = `${site.name}: ${site.promise}`
@@ -108,7 +102,7 @@ export function defineDocs({ nav = [], markdown, vite = {}, config = {} } = {}) 
     ...config,
     transformPageData(page, context) {
       if (page.isNotFound || page.relativePath === '404.md') return config.transformPageData?.(page, context)
-      page.description = page.frontmatter.description ?? describePage(read(resolve(docs, page.filePath))) ?? site.promise
+      page.description = describe(page.filePath, page.frontmatter.description) ?? site.promise
       page.frontmatter.head = [
         ...page.frontmatter.head ?? [],
         ['link', { rel: 'canonical', href: addressOf(page.relativePath) }],
@@ -125,9 +119,8 @@ export function defineDocs({ nav = [], markdown, vite = {}, config = {} } = {}) 
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, markdownOf(read(resolve(docs, page)), page, site))
       }
-      writeFileSync(resolve(context.outDir, 'llms.txt'), llms(site, sidebar.map(({ text, items }) => ({
-        title: text,
-        items: items.map(item => ({ text: item.text, page: item.link.slice(1), description: describePage(read(resolve(docs, item.link.slice(1) + '.md'))) })),
+      writeFileSync(resolve(context.outDir, 'llms.txt'), llms(site, index.map(({ title, items }) => ({
+        title, items: items.map(item => ({ ...item, description: describe(item.page + '.md') })),
       }))))
       await config.buildEnd?.(context)
     },
@@ -162,7 +155,7 @@ export function defineDocs({ nav = [], markdown, vite = {}, config = {} } = {}) 
       nav: [
         ...nav,
         { text: 'All pages', link: '/all-pages' },
-        { text: 'Tool page', link: site.page },
+        { text: site.page.endsWith('/tools') ? 'Tools on Aranea' : 'Tool page', link: site.page },
         ...(released ? [{ text: 'v' + released, link: `${site.repository}/releases` }] : []),
       ],
     },

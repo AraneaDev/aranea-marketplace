@@ -22,7 +22,8 @@ export function describePage(source) {
   const own = setting(settings, 'description') ?? setting(settings, 'tagline')
   if (own) return own
   const blocks = body.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n\s*\r?\n/)
-  const first = blocks.filter(block => !/^\s*(#|[-*+] |\d+\. |\||>|:::|<)/.test(block)).map(plain).find(text => text !== '')
+  const first = blocks.filter(block => !/^\s*(#|[-*+] |\d+\. |\||>|:::|<)/.test(block))
+    .map(block => plain(block).replace(/(?:^|(?<=[.!?]) )[^.!?]*:$/, '')).find(text => text !== '')
   if (first === undefined || first.length <= 160) return first
   return first.slice(0, 159).replace(/\s+\S*$/, '') + '…'
 }
@@ -57,4 +58,18 @@ export function markdownOf(source, page, { docs, repository, folder }) {
 export function llms({ name, promise, docs }, sections) {
   const list = ({ title, items }) => `## ${title}\n\n${items.map(({ text, page, description }) => `- [${text}](${docs}/${page}.md)${description ? ': ' + description : ''}`).join('\n')}\n`
   return `# ${name}\n\n> ${promise}\n\n${sections.map(list).join('\n')}`
+}
+
+/** The sections of the index on GitHub, which doubles as the sidebar: `- [Title](page.md): what it is about`. */
+export function readIndex(source) {
+  const sections = []
+  for (const line of source.split(/\r?\n/)) {
+    const section = /^## (.+)/.exec(line)
+    if (section) sections.push({ title: section[1], items: [] })
+    const item = /^- \[([^\]]+)\]\((?:\.\/)?([^#)]+)\.md\)(?::\s+(.+))?/.exec(line)
+    if (!item || item[2].startsWith('../')) continue
+    if (sections.length === 0) throw new Error(`Put ${item[2]}.md below a "## " heading in the index.`)
+    sections.at(-1).items.push({ text: item[1], page: item[2], description: item[3] && plain(item[3]) })
+  }
+  return sections.filter(section => section.items.length > 0)
 }

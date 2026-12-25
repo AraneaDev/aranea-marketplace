@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 // @ts-expect-error The site kit is plain JavaScript, because a site has no TypeScript.
-import { describePage, llms, markdownOf } from '../../doc-kit/site/pages.mjs'
+import { describePage, llms, markdownOf, readIndex } from '../../doc-kit/site/pages.mjs'
 
 const site = { name: 'Minos', promise: 'See the edits that disappeared from the diff.', docs: 'https://minos.aranea.dev', repository: 'https://github.com/AraneaDev/minos', folder: 'docs' }
 
@@ -15,6 +15,11 @@ describe('the description of a page', () => {
     expect(long.length).toBeLessThanOrEqual(160)
     expect(long).toMatch(/word…$/u)
     expect(describePage('# A\n\n- one\n- two\n\n```\ncode\n```')).toBeUndefined()
+  })
+
+  it('does not stop at a colon that announces a list', () => {
+    expect(describePage('# A\n\nIt needs Bun. Run this:\n\n```sh\nx\n```')).toBe('It needs Bun.')
+    expect(describePage('# A\n\nThree shapes:\n\n- one\n\nA later edit can undo an earlier one.')).toBe('A later edit can undo an earlier one.')
   })
 
   it('takes the words of the author when a page has them', () => {
@@ -47,5 +52,14 @@ describe('llms.txt', () => {
   it('names the tool and links the Markdown of every page', () => {
     const text = llms(site, [{ title: 'Get started', items: [{ text: 'Install Minos', page: 'install', description: 'Needs Bun.' }, { text: 'Commands', page: 'commands' }] }])
     expect(text).toBe('# Minos\n\n> See the edits that disappeared from the diff.\n\n## Get started\n\n- [Install Minos](https://minos.aranea.dev/install.md): Needs Bun.\n- [Commands](https://minos.aranea.dev/commands.md)\n')
+  })
+})
+
+describe('the index', () => {
+  it('gives the sections, the pages and what they are about', () => {
+    expect(readIndex('# Minos\n\n## Start\n\n- [Install Minos](install.md): needs Bun\n- [Guide](./guides/a.md)\n- [Code](../src/a.md)\n\n## Empty\n')).toEqual([
+      { title: 'Start', items: [{ text: 'Install Minos', page: 'install', description: 'needs Bun' }, { text: 'Guide', page: 'guides/a', description: undefined }] },
+    ])
+    expect(() => readIndex('- [A](a.md)')).toThrow(/a\.md/u)
   })
 })

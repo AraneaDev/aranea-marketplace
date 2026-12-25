@@ -31,7 +31,7 @@ function badges(brand: RepositoryBrand): string[] {
 /** The banner as the title of the page, the links and the badges. */
 export function top(brand: RepositoryBrand): string {
   const base = brand.npm ? `https://raw.githubusercontent.com/${brand.repository}/main/` : ''
-  const links = ['[Install](#install)', ...(brand.docs ? [`[Documentation](${brand.docs})`] : []), `[Tool page](${brand.page})`]
+  const links = ['[Install](#install)', ...(brand.docs ? [`[Documentation](${brand.docs})`] : []), `[${brand.page.endsWith('/tools') ? 'All tools' : 'Tool page'}](${brand.page})`]
   return [
     '<div align="center">', '',
     '<h1><picture>',

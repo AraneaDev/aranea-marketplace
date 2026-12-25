@@ -43,6 +43,9 @@ jobs:
       - name: Check documentation changes for whitespace errors
         if: steps.classify.outputs.docs_only == 'true'
         run: git diff --check HEAD^1 HEAD
+      - name: Check the made parts of the README
+        if: steps.classify.outputs.docs_only == 'true'
+        run: node scripts/check-doc-kit.mjs
 
   validate:
     needs: docs-scope
@@ -76,3 +79,9 @@ jobs:
       - name: Check generated artifacts are committed
         if: needs.docs-scope.outputs.docs_only != 'true'
         run: git diff --exit-code -- generated .claude-plugin/marketplace.json ui-kit
+      - name: Check that the doc-kit's copy in this repository is up to date
+        if: needs.docs-scope.outputs.docs_only != 'true'
+        run: |
+          npm run sync:doc-kit -- . AraneaDev/aranea-marketplace
+          npm run check:doc-kit
+          git diff --exit-code
