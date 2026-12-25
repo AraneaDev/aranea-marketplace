@@ -60,6 +60,8 @@ describe('the index', () => {
     expect(readIndex('# Minos\n\n## Start\n\n- [Install Minos](install.md): needs Bun\n- [Guide](./guides/a.md)\n- [Code](../src/a.md)\n\n## Empty\n')).toEqual([
       { title: 'Start', items: [{ text: 'Install Minos', page: 'install', description: 'needs Bun' }, { text: 'Guide', page: 'guides/a', description: undefined }] },
     ])
+    // A description may run on over indented lines, and stops at the next paragraph.
+    expect(readIndex('## A\n\n- [B](b.md): what do I\n  need, and where?\n\nText.\n')[0].items[0].description).toBe('what do I need, and where?')
     expect(() => readIndex('- [A](a.md)')).toThrow(/a\.md/u)
   })
 })

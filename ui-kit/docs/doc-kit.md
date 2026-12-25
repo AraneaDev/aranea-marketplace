@@ -95,6 +95,7 @@ export { default } from '../../kit/theme.mjs'
 
 | Option | What it does |
 | --- | --- |
+| `exclude` | Files and folders below the pages that stay off the site |
 | `nav` | Entries in the menu before "All pages" |
 | `markdown` | A function that receives the Markdown parser |
 | `vite` | Extra Vite settings |
