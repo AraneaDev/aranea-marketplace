@@ -41,6 +41,8 @@ The last number is the narrowest width you want to draw. `height` is null when t
 
 Pass `width` and `{ roomy }` to the [parts](./parts.md), `height` to `stand`, and give the rows their margin with `indent(rows, margin)`.
 
+When a panel or table holds nothing to press, name the type of your actions, as in `panel<Action>({ … }, width)`. TypeScript can't work it out there.
+
 ## Draw the rows
 
 Draw what `groups(row)` returns, one element per group. A group with `press` is a button, and its `hotkey` works only while that button is drawn.
