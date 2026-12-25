@@ -58,12 +58,12 @@ entries:
   - id: ariadne
     kind: plugin
     install: ariadne
-    source: { type: github, repository: AraneaDev/ariadne, commit: "d8747c991710aaca748c3877cf67f07853839c80", tag: "v1.1.0" }
+    source: { type: github, repository: AraneaDev/ariadne, commit: "28381ab564e3749ac585bfbc655d646b67aaf76e", tag: "v1.2.0" }
     site: { page: ariadne, readme: https://github.com/AraneaDev/ariadne#readme }
   - id: cassandra
     kind: plugin
     install: cassandra
-    source: { type: github, repository: AraneaDev/cassandra, commit: "0b4e4f010d135938d1e67a432db66229efac5e82", tag: "v1.1.0" }
+    source: { type: github, repository: AraneaDev/cassandra, commit: "88d9ec80438ed8b0e039bb416384a5e1054fab3c", tag: "v1.2.0" }
     site: { page: cassandra, readme: https://github.com/AraneaDev/cassandra#readme }
   - id: timestamps
     kind: plugin
@@ -73,16 +73,16 @@ entries:
   - id: kanon
     kind: plugin
     install: kanon
-    source: { type: github, repository: AraneaDev/kanon, commit: "8638dba041745f6b7aab02197b15ef8d77e7699f", tag: "v1.1.0" }
+    source: { type: github, repository: AraneaDev/kanon, commit: "c01a4bbbef9783e195327084abbb53bcc561eb0d", tag: "v1.2.0" }
     site: { page: kanon, readme: https://github.com/AraneaDev/kanon#readme }
   - id: minos
     kind: plugin
     install: minos
-    source: { type: github, repository: AraneaDev/minos, commit: "9077611eca3a85908b1b9e717bfb2faac4307921", tag: "v1.0.0" }
+    source: { type: github, repository: AraneaDev/minos, commit: "ce9e9407bf8a0acff0b2d61465d7000564ba84d0", tag: "v1.1.0" }
     site: { page: minos, readme: https://github.com/AraneaDev/minos#readme }
   - id: argos
     kind: site
-    source: { type: site-only, repository: AraneaDev/argos, commit: "f82aa9ca05a344a849d29f64a8b520847c58da47", tag: "v7.3.0" }
+    source: { type: site-only, repository: AraneaDev/argos, commit: "7b34a1243c8cfc1f9ad787a8e86ddf8882c5f33f", tag: "v7.4.0" }
     site:
       page: argos
       readme: https://github.com/AraneaDev/argos#readme

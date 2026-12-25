@@ -58,8 +58,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "f82aa9ca05a344a849d29f64a8b520847c58da47",
-        "tag": "v7.3.0"
+        "pin": "7b34a1243c8cfc1f9ad787a8e86ddf8882c5f33f",
+        "tag": "v7.4.0"
       },
       "locales": {
         "nl": "/nl/tools/argos",
@@ -79,13 +79,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.1.0",
+        "tag": "v1.2.0",
         "repository": "AraneaDev/ariadne",
-        "commit": "d8747c991710aaca748c3877cf67f07853839c80"
+        "commit": "28381ab564e3749ac585bfbc655d646b67aaf76e"
       },
       "version": {
-        "pin": "d8747c991710aaca748c3877cf67f07853839c80",
-        "tag": "v1.1.0"
+        "pin": "28381ab564e3749ac585bfbc655d646b67aaf76e",
+        "tag": "v1.2.0"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",
@@ -105,13 +105,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.1.0",
+        "tag": "v1.2.0",
         "repository": "AraneaDev/cassandra",
-        "commit": "0b4e4f010d135938d1e67a432db66229efac5e82"
+        "commit": "88d9ec80438ed8b0e039bb416384a5e1054fab3c"
       },
       "version": {
-        "pin": "0b4e4f010d135938d1e67a432db66229efac5e82",
-        "tag": "v1.1.0"
+        "pin": "88d9ec80438ed8b0e039bb416384a5e1054fab3c",
+        "tag": "v1.2.0"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
@@ -301,13 +301,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.1.0",
+        "tag": "v1.2.0",
         "repository": "AraneaDev/kanon",
-        "commit": "8638dba041745f6b7aab02197b15ef8d77e7699f"
+        "commit": "c01a4bbbef9783e195327084abbb53bcc561eb0d"
       },
       "version": {
-        "pin": "8638dba041745f6b7aab02197b15ef8d77e7699f",
-        "tag": "v1.1.0"
+        "pin": "c01a4bbbef9783e195327084abbb53bcc561eb0d",
+        "tag": "v1.2.0"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
@@ -368,13 +368,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.0.0",
+        "tag": "v1.1.0",
         "repository": "AraneaDev/minos",
-        "commit": "9077611eca3a85908b1b9e717bfb2faac4307921"
+        "commit": "ce9e9407bf8a0acff0b2d61465d7000564ba84d0"
       },
       "version": {
-        "pin": "9077611eca3a85908b1b9e717bfb2faac4307921",
-        "tag": "v1.0.0"
+        "pin": "ce9e9407bf8a0acff0b2d61465d7000564ba84d0",
+        "tag": "v1.1.0"
       },
       "locales": {
         "nl": "/nl/tools/minos",
