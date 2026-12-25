@@ -8,6 +8,22 @@ const NAMED: Readonly<Record<string, string>> = {
   gray: 'DarkGray', redBright: 'LightRed', greenBright: 'LightGreen', yellow: 'Yellow', magentaBright: 'LightMagenta',
 }
 
+/**
+ * The dark set in numbers of the 256-colour palette. Ratatui sends a colour as
+ * it is given, so a hex value would reach a terminal that cannot show it. Picked
+ * by hand: the nearest match of a dark blue-grey is a bright teal.
+ */
+const INDEXED: Readonly<Record<string, number>> = {
+  text: 255, quiet: 245, quietSelected: 250, accent: 85, second: 147, good: 85, look: 180, wrong: 204,
+  panel: 235, selected: 23, raised: 236, sunken: 233, stripe: 234, line: 238, added: 22, removed: 52,
+}
+
+function indexed(role: string): string {
+  const number = INDEXED[role]
+  if (number === undefined) throw new Error(`No number of the 256-colour palette for ${role}`)
+  return `Color::Indexed(${number})`
+}
+
 const snake = (name: string): string => name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)
 
 function colour(value: string | null): string {
@@ -39,7 +55,7 @@ export function rust(tokens: Tokens): string {
     ...sets.flatMap(([name, set]) => [
       '',
       `pub const ${name.toUpperCase()}: Colours = Colours {`,
-      ...roles.map((role) => `    ${snake(role)}: ${colour(set[role] ?? null)},`),
+      ...roles.map((role) => `    ${snake(role)}: ${name === 'dark256' ? indexed(role) : colour(set[role] ?? null)},`),
       '};',
     ]),
     '',

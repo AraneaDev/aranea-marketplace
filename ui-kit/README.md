@@ -22,7 +22,7 @@ Run `npm run sample:ui-kit` to see it in your own terminal, or add `-- light`, `
 npm run sync:ui-kit -- ../ariadne hooks/kit pane
 ```
 
-Name every output the tool needs: `pane` for Claude Code, `ink`, `ansi` or `rust`. Add `--js` for a tool that Node runs without a bundler, such as Argos. The folder belongs to the kit, so the sync refuses one that holds other files.
+Name every output the tool needs: `pane` for Claude Code, `ink`, `ansi` or `rust`, or `colours` for an app that keeps its own layout, such as Nekyia. Add `--js` for a tool that Node runs without a bundler, such as Argos. The folder belongs to the kit, so the sync refuses one that holds other files.
 
 The sync also writes `scripts/check-ui-kit.mjs` into the tool. Run it in the tool's CI with the folder as its argument. It fails when a copied file was changed, removed or added there.
 

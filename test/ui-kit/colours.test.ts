@@ -37,6 +37,9 @@ describe('the colour table', () => {
     for (const tone of [...words, 'quietSelected'] as Tone[]) {
       expect(contrast(set[tone], set.selected), `${tone} on selected`).toBeGreaterThanOrEqual(4.5)
     }
+    for (const fill of ['raised', 'sunken'] as Tone[]) {
+      for (const tone of [...words, 'quiet'] as Tone[]) expect(contrast(set[tone], set[fill]), `${tone} on ${fill}`).toBeGreaterThanOrEqual(4.5)
+    }
     for (const fill of ['added', 'removed'] as Tone[]) {
       for (const tone of ['text', 'good', 'wrong'] as Tone[]) expect(contrast(set[tone], set[fill]), `${tone} on ${fill}`).toBeGreaterThanOrEqual(4.5)
     }
