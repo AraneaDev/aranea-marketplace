@@ -68,7 +68,7 @@ entries:
   - id: timestamps
     kind: plugin
     install: timestamps
-    source: { type: github, repository: AraneaDev/timestamps, commit: "bbc108b81fdafc987452e343edd0486301499405", tag: "v1.1.2" }
+    source: { type: github, repository: AraneaDev/timestamps, commit: "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e", tag: "v1.2.0" }
     site: { page: timestamps, readme: https://github.com/AraneaDev/timestamps#readme }
   - id: kanon
     kind: plugin
@@ -106,7 +106,7 @@ entries:
     installation: { type: non-installable }
   - id: knossos
     kind: site
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "dc88ad0520c4c4a68ec74a63c42d58805d0d3d14", tag: "v1.0.0" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "43b3cf9b943f3d7a6b44ae2250b8c6672649bbb0", tag: "v2.0.0" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
@@ -135,7 +135,7 @@ entries:
     installation: { type: non-installable }
   - id: theseus
     kind: site
-    source: { type: site-only, repository: AraneaDev/theseus, commit: "16bdabe9e80e3fe86849f083e3363a40c09d1571", tag: "v2.2.0" }
+    source: { type: site-only, repository: AraneaDev/theseus, commit: "74332e5fd8cb1faaff930e7beb4d6009b0473dd5", tag: "v2.2.1" }
     site:
       page: theseus
       readme: https://github.com/AraneaDev/theseus#readme

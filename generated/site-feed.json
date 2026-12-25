@@ -328,8 +328,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "dc88ad0520c4c4a68ec74a63c42d58805d0d3d14",
-        "tag": "v1.0.0"
+        "pin": "43b3cf9b943f3d7a6b44ae2250b8c6672649bbb0",
+        "tag": "v2.0.0"
       },
       "locales": {
         "nl": "/nl/tools/knossos",
@@ -507,8 +507,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "16bdabe9e80e3fe86849f083e3363a40c09d1571",
-        "tag": "v2.2.0"
+        "pin": "74332e5fd8cb1faaff930e7beb4d6009b0473dd5",
+        "tag": "v2.2.1"
       },
       "locales": {
         "nl": "/nl/tools/theseus",
@@ -528,13 +528,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.1.2",
+        "tag": "v1.2.0",
         "repository": "AraneaDev/timestamps",
-        "commit": "bbc108b81fdafc987452e343edd0486301499405"
+        "commit": "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e"
       },
       "version": {
-        "pin": "bbc108b81fdafc987452e343edd0486301499405",
-        "tag": "v1.1.2"
+        "pin": "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e",
+        "tag": "v1.2.0"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",
