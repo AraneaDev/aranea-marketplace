@@ -1,6 +1,6 @@
 # README, banner and documentation site
 
-Every AraneaDev repository opens with the same kind of banner, the same links and the same badges. Every documentation site has the same menu, start page and footer. The doc-kit in `aranea-marketplace/doc-kit` makes those parts, and you write the rest.
+Every AraneaDev repository opens with the same kind of banner, the same links and the same badges. Every documentation site has the same menu, start page and footer. The doc-kit in `aranea-marketplace/doc-kit` makes those parts, and you write the rest by the [rules for writing](writing.md).
 
 ![The banner of the Aranea marketplace: a spider on its thread in a web, with the name and the promise](./media/banner.svg)
 
@@ -63,7 +63,7 @@ npm run sync:doc-kit -- ../minos
 
 This writes the banner in dark and light, fills the markers, and adds `scripts/check-doc-kit.mjs`. A repository with a `website/` folder also gets `website/kit/`, with the theme and the art of the site, and the card that a shared link shows. Running it again changes nothing.
 
-Let the tool's CI run the check. It fails when a made part was edited by hand or when a section is missing:
+Let the tool's CI run the check. It fails when a made part was edited by hand, when a section is missing, or when a text breaks a [rule for writing](writing.md#what-the-check-does):
 
 ```sh
 node scripts/check-doc-kit.mjs

@@ -91,7 +91,8 @@ rest, and leaves the text you write by hand alone.
 npm run sync:doc-kit -- ../my-tool
 ```
 
-The manual has the [README and site](https://ui-kit.aranea.dev/doc-kit.html) and the
+The manual has the [README and site](https://ui-kit.aranea.dev/doc-kit.html), the
+[rules for writing](https://ui-kit.aranea.dev/writing.html) and the
 [rules for images](https://ui-kit.aranea.dev/images.html).
 
 ## What is generated

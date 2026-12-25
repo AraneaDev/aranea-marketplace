@@ -14,6 +14,7 @@
 ## Tell people about it
 
 - [README, banner and documentation site](doc-kit.md): the parts of a repository that are made, and the parts you write
+- [Rules for writing](writing.md): the voice of a README and a page, and the phrases that give a machine away
 - [Rules for images](images.md): what brand art, screens and diagrams look like, and how that is checked
 
 ## Maintain it
