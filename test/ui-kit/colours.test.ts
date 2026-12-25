@@ -19,8 +19,10 @@ function contrast(a: string, b: string): number {
 }
 
 describe('the colour table', () => {
-  it('is the one in tokens.json', () => {
-    expect(TOKENS).toEqual(source)
+  it('is the one in tokens.json, without the colours of brand art', () => {
+    const { art, ...tokens } = source
+    expect(art).toBeDefined()
+    expect(TOKENS).toEqual(tokens)
   })
 
   it('names the same roles in every set', () => {
