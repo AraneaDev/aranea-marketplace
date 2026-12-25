@@ -22,6 +22,7 @@ brand:
 | `name` | The name in the banner. A long name is drawn smaller. |
 | `promise` | One line on what the tool does for you. A long one gets two lines, and one that would be too small on a phone is refused. |
 | `mark` | The tool's own mark, as a path in its repository. The banner is written beside it. |
+| `banner` | The folder for the banner, when the mark lives with files that ship. |
 | `docs` | The address of the documentation site, if there is one. |
 | `folder` | Where the pages are, when that is not `docs`. |
 | `platforms` | The systems the tests run on. |

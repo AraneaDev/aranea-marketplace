@@ -173,6 +173,7 @@ entries:
       name: Knossos
       promise: "Know what depends on your code."
       mark: web/public/icon.svg
+      banner: docs/images
       docs: https://knossos.aranea.dev
       workflow: quality.yml
       observatory: true

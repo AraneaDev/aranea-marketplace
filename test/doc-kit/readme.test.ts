@@ -18,6 +18,12 @@ describe('the top of a README', () => {
     expect(made.match(/^\[!\[/gmu)).toHaveLength(5)
   })
 
+  it('takes the banner from its own folder when the mark lives in the app', () => {
+    const made = top({ ...minos, mark: 'web/public/icon.svg', banner: 'docs/images' })
+    expect(made).toContain('src="docs/images/banner.svg"')
+    expect(made).toContain('srcset="docs/images/banner-light.svg"')
+  })
+
   it('leaves out what a tool does not have, and uses full addresses for one that is on npm', () => {
     const made = top({ ...minos, docs: undefined, platforms: undefined, npm: true })
     expect(made).not.toContain('Documentation')
