@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { Catalog, CatalogEntry, LocalSource, Source, ValidationProblem } from './schema.js';
+import type { Brand, Catalog, CatalogEntry, LocalSource, Source, ValidationProblem } from './schema.js';
 import { isRecord, RELEASE_TAG } from './schema.js';
 
 const SHA = /^[0-9a-f]{40}$/;
@@ -15,6 +15,23 @@ function requiredString(value: unknown, field: string): string {
 function rejectUnknownKeys(value: Record<string, unknown>, allowed: string[], field: string): void {
   const unknown = Object.keys(value).find((key) => !allowed.includes(key));
   if (unknown) throw new Error(`${field} unknown key: ${unknown}`);
+}
+
+function loadBrand(value: unknown, page: string | undefined, field: string): Brand {
+  if (!isRecord(value)) throw new Error(`${field} must be an object`);
+  rejectUnknownKeys(value, ['name', 'promise', 'mark', 'page', 'docs', 'folder', 'platforms', 'workflow', 'observatory', 'npm', 'released', 'repository', 'site'], field);
+  const optional = (key: 'docs' | 'folder' | 'platforms' | 'workflow'): Partial<Brand> => (value[key] === undefined ? {} : { [key]: requiredString(value[key], `${field}.${key}`) });
+  return {
+    name: requiredString(value.name, `${field}.name`),
+    promise: requiredString(value.promise, `${field}.promise`),
+    mark: requiredString(value.mark, `${field}.mark`),
+    page: requiredString(value.page ?? page, `${field}.page`),
+    ...optional('docs'), ...optional('folder'), ...optional('platforms'), ...optional('workflow'),
+    ...(value.observatory === true ? { observatory: true } : {}),
+    ...(isRecord(value.site) ? { site: { name: requiredString(value.site.name, `${field}.site.name`), promise: requiredString(value.site.promise, `${field}.site.promise`) } } : {}),
+    ...(value.npm === true ? { npm: true } : {}),
+    ...(value.released === false ? { released: false } : {}),
+  };
 }
 
 export function loadCatalog(text: string): Catalog {
@@ -69,9 +86,15 @@ export function loadCatalog(text: string): Catalog {
           : {}
       : undefined;
     const install = typeof value.install === 'string' ? value.install : undefined;
-    return { id: requiredString(value.id, `${at}.id`), kind, install, source, site, installation };
+    const brand = value.brand === undefined ? {} : { brand: loadBrand(value.brand, site.page && `https://aranea.dev/tools/${site.page}`, `${at}.brand`) };
+    return { id: requiredString(value.id, `${at}.id`), kind, install, source, site, installation, ...brand };
   });
-  return { marketplace, entries };
+  if (raw.brands !== undefined && !Array.isArray(raw.brands)) throw new Error('brands must be an array');
+  const brands = (raw.brands ?? []).map((value: unknown, index: number) => ({
+    ...loadBrand(value, undefined, `brands[${index}]`),
+    repository: requiredString(isRecord(value) ? value.repository : undefined, `brands[${index}].repository`),
+  }));
+  return { marketplace, brands, entries };
 }
 
 export function validateCatalog(catalog: Catalog, root: string): ValidationProblem[] {
