@@ -160,6 +160,7 @@ entries:
       promise: "A workspace for each Git branch."
       mark: docs/public/mark.svg
       docs: https://daedalus.aranea.dev
+      branch: master
       platforms: "Linux | macOS | Windows"
     source: { type: site-only, repository: AraneaDev/daedalus, commit: "a9c9a7977dfe2ff641896255467639b5410ce1a0", tag: "v0.0.54" }
     site:

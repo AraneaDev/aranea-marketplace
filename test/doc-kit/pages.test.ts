@@ -29,6 +29,12 @@ describe('the description of a page', () => {
 })
 
 describe('the Markdown of a page', () => {
+  it('follows the default branch of the repository', () => {
+    const text = markdownOf('# A\n\n[Code](../../src/a.ts)\n\n![P](images/p.svg)', 'guides/a.md', { ...site, branch: 'master' })
+    expect(text).toContain('https://github.com/AraneaDev/minos/blob/master/src/a.ts')
+    expect(text).toContain('https://raw.githubusercontent.com/AraneaDev/minos/master/docs/guides/images/p.svg')
+  })
+
   it('has links that work outside the site', () => {
     const text = markdownOf('# A\n\n[Undone](./undone.md#kinds) [Read me](../README.md) [Out](https://x.dev) [Here](#a)\n\n![P](images/p.svg)', 'guides/a.md', site)
     expect(text).toContain('[Undone](https://minos.aranea.dev/guides/undone.md#kinds)')

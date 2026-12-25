@@ -30,6 +30,13 @@ describe('the top of a README', () => {
     expect(made.match(/^\[!\[/gmu)).toHaveLength(3)
     expect(made).toContain('src="https://raw.githubusercontent.com/AraneaDev/minos/main/docs/media/banner.svg"')
   })
+
+  it('follows the default branch of the repository', () => {
+    const made = top({ ...minos, branch: 'master', npm: true })
+    expect(made).toContain('ci.yml?branch=master&label=CI')
+    expect(made).toContain('AraneaDev/minos/master/docs/media/banner.svg')
+    expect(made).not.toContain('main')
+  })
 })
 
 describe('the bottom of a README', () => {

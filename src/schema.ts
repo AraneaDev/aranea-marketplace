@@ -35,6 +35,8 @@ export type Brand = {
   platforms?: string;
   /** The workflow of the CI badge, when that is not `ci.yml`. */
   workflow?: string;
+  /** The default branch, when that is not `main`. */
+  branch?: string;
   /** False for a repository without releases. */
   released?: boolean;
   /** Whether MCP Observatory follows it. */

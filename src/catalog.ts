@@ -19,14 +19,14 @@ function rejectUnknownKeys(value: Record<string, unknown>, allowed: string[], fi
 
 function loadBrand(value: unknown, page: string | undefined, field: string): Brand {
   if (!isRecord(value)) throw new Error(`${field} must be an object`);
-  rejectUnknownKeys(value, ['name', 'promise', 'mark', 'banner', 'page', 'docs', 'folder', 'platforms', 'workflow', 'observatory', 'npm', 'released', 'repository', 'site'], field);
-  const optional = (key: 'banner' | 'docs' | 'folder' | 'platforms' | 'workflow'): Partial<Brand> => (value[key] === undefined ? {} : { [key]: requiredString(value[key], `${field}.${key}`) });
+  rejectUnknownKeys(value, ['name', 'promise', 'mark', 'banner', 'page', 'docs', 'folder', 'platforms', 'workflow', 'branch', 'observatory', 'npm', 'released', 'repository', 'site'], field);
+  const optional = (key: 'banner' | 'docs' | 'folder' | 'platforms' | 'workflow' | 'branch'): Partial<Brand> => (value[key] === undefined ? {} : { [key]: requiredString(value[key], `${field}.${key}`) });
   return {
     name: requiredString(value.name, `${field}.name`),
     promise: requiredString(value.promise, `${field}.promise`),
     mark: requiredString(value.mark, `${field}.mark`),
     page: requiredString(value.page ?? page, `${field}.page`),
-    ...optional('banner'), ...optional('docs'), ...optional('folder'), ...optional('platforms'), ...optional('workflow'),
+    ...optional('banner'), ...optional('docs'), ...optional('folder'), ...optional('platforms'), ...optional('workflow'), ...optional('branch'),
     ...(value.observatory === true ? { observatory: true } : {}),
     ...(isRecord(value.site) ? { site: { name: requiredString(value.site.name, `${field}.site.name`), promise: requiredString(value.site.promise, `${field}.site.promise`) } } : {}),
     ...(value.npm === true ? { npm: true } : {}),

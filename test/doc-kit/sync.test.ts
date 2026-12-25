@@ -56,6 +56,14 @@ describe('syncDocKit', () => {
     expect(check()).toMatchObject({ status: 0, stderr: '' })
   })
 
+  it('tells the site its branch only when that is not main', () => {
+    const branch = () => JSON.parse(readFileSync(at('website/kit/site.json'), 'utf8')).branch
+    expect(branch()).toBeUndefined()
+    syncDocKit(repo, { ...minos, branch: 'master' }, catalog)
+    expect(branch()).toBe('master')
+    expect(readFileSync(at('README.md'), 'utf8')).toContain('?branch=master')
+  })
+
   it('changes nothing the second time', () => {
     const files = ['README.md', 'docs/media/banner.svg', 'docs/public/og-image.png', '.github/doc-kit.json']
     const before = files.map((f) => readFileSync(at(f)))

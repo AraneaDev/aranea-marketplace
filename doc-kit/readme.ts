@@ -16,12 +16,12 @@ const attribute = (text: string): string => text.replaceAll('&', '&amp;').replac
 
 /** The badges, in the order in which somebody decides to install: is it out, does it work, does it run here, may I use it. */
 function badges(brand: RepositoryBrand): string[] {
-  const { repository, platforms, workflow = 'ci.yml', observatory } = brand
+  const { repository, platforms, workflow = 'ci.yml', branch = 'main', observatory } = brand
   const shield = 'https://img.shields.io'
   const look = 'labelColor=191d26'
   return [
     ...(brand.released === false ? [] : [badge('Release', `${shield}/github/v/release/${repository}?label=release&${look}&color=00744a`, `https://github.com/${repository}/releases`)]),
-    badge('CI', `${shield}/github/actions/workflow/status/${repository}/${workflow}?branch=main&label=CI&${look}`, `https://github.com/${repository}/actions/workflows/${workflow}`),
+    badge('CI', `${shield}/github/actions/workflow/status/${repository}/${workflow}?branch=${branch}&label=CI&${look}`, `https://github.com/${repository}/actions/workflows/${workflow}`),
     ...(platforms === undefined ? [] : [badge(`Tested on ${platforms.replaceAll(' | ', ', ')}`, `${shield}/badge/tested%20on-${encodeURIComponent(platforms)}-5b3fe0?${look}`, `https://github.com/${repository}/actions/workflows/${workflow}`)]),
     badge('License', `${shield}/github/license/${repository}?label=license&${look}&color=5b3fe0`, 'LICENSE'),
     ...(observatory ? [badge('MCP Observatory', `https://mcpobservatory.com/servers/github:${repository}/badge.svg`, `https://mcpobservatory.com/servers/github:${repository}`)] : []),
@@ -30,7 +30,7 @@ function badges(brand: RepositoryBrand): string[] {
 
 /** The banner as the title of the page, the links and the badges. */
 export function top(brand: RepositoryBrand): string {
-  const base = brand.npm ? `https://raw.githubusercontent.com/${brand.repository}/main/` : ''
+  const base = brand.npm ? `https://raw.githubusercontent.com/${brand.repository}/${brand.branch ?? 'main'}/` : ''
   const links = ['[Install](#install)', ...(brand.docs ? [`[Documentation](${brand.docs})`] : []), `[${brand.page.endsWith('/tools') ? 'All tools' : 'Tool page'}](${brand.page})`]
   return [
     '<div align="center">', '',
