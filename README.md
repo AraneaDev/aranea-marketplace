@@ -1,21 +1,20 @@
+<!-- aranea-top:start -->
 <div align="center">
 
-<img src=".github/banner.svg" alt="The Aranea spider hanging on its thread in the middle of a web" width="100%">
+<h1><picture>
+  <source media="(prefers-color-scheme: light)" srcset="ui-kit/docs/media/banner-light.svg">
+  <img src="ui-kit/docs/media/banner.svg" alt="Aranea marketplace: The web every Aranea plugin hangs from." width="100%">
+</picture></h1>
 
-# Aranea marketplace
+[Install](#install) · [Documentation](https://ui-kit.aranea.dev) · [All tools](https://aranea.dev/tools)
 
-**The web every Aranea plugin hangs from.**
-**One catalog, from which the install manifest, the site and every install block are spun.**
-
-[![Validate](https://img.shields.io/github/actions/workflow/status/AraneaDev/aranea-marketplace/validate.yml?label=validate)](https://github.com/AraneaDev/aranea-marketplace/actions/workflows/validate.yml)
-[![Pin bump](https://img.shields.io/github/actions/workflow/status/AraneaDev/aranea-marketplace/bump-pins.yml?label=pin%20bump)](https://github.com/AraneaDev/aranea-marketplace/actions/workflows/bump-pins.yml)
-[![Site](https://img.shields.io/badge/site-aranea.dev-0b7285)](https://aranea.dev/tools)
-[![UI kit](https://img.shields.io/badge/manual-UI%20kit-3bff9e)](https://ui-kit.aranea.dev)
-[![License](https://img.shields.io/github/license/AraneaDev/aranea-marketplace?label=license&color=yellow)](./LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/AraneaDev/aranea-marketplace?label=last%20commit)](https://github.com/AraneaDev/aranea-marketplace/commits/main)
-[![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
+[![CI](https://img.shields.io/github/actions/workflow/status/AraneaDev/aranea-marketplace/validate.yml?branch=main&label=CI&labelColor=191d26)](https://github.com/AraneaDev/aranea-marketplace/actions/workflows/validate.yml)
+[![License](https://img.shields.io/github/license/AraneaDev/aranea-marketplace?label=license&labelColor=191d26&color=5b3fe0)](LICENSE)
 
 </div>
+<!-- aranea-top:end -->
+
+One catalog, from which the install manifest, the site and every install block are spun.
 
 > **Aranea** is Latin for a spider, and for the web it spins. A web is one
 > thread laid down once and held under tension everywhere it is anchored: pull
@@ -81,6 +80,19 @@ The manual is at [ui-kit.aranea.dev](https://ui-kit.aranea.dev). To put the kit 
 ```sh
 npm run sync:ui-kit -- ../my-tool src/kit pane
 ```
+
+## Doc-kit
+
+The banner above, the badges, the links at the end and the documentation sites come from
+[`doc-kit/`](doc-kit). A tool's name, promise and mark stand in `catalog.yml`; the kit draws the
+rest, and leaves the text you write by hand alone.
+
+```sh
+npm run sync:doc-kit -- ../my-tool
+```
+
+The manual has the [README and site](https://ui-kit.aranea.dev/doc-kit.html) and the
+[rules for images](https://ui-kit.aranea.dev/images.html).
 
 ## What is generated
 
@@ -184,15 +196,6 @@ npm run sample:ui-kit      # the UI kit in your own terminal
 Generated files are never edited by hand. Change `catalog.yml`, the plugin sources or the UI
 kit's `tokens.json` and regenerate.
 
-## License
-
-MIT. Each plugin carries its own license in its own repository.
-
----
-
-Built by [Tim Schipper](https://tim-schipper.nl/en) and released as open source under
-[aranea.dev](https://aranea.dev).
-
 ## Preparing bundled skill updates
 
 The Aranea site repository holds the canonical skill instructions and shared
@@ -223,3 +226,15 @@ The [skills catalogue](https://aranea.dev/skills) provides individual ZIP files
 and installation commands. Run `agy plugin validate <directory> --strict` after
 exporting. The site builds its [agy marketplace manifest](https://aranea.dev/plugins/antigravity/marketplace.json)
 from the same sources as the downloadable archives.
+
+Each plugin carries its own license in its own repository.
+
+<!-- aranea-end:start -->
+
+---
+
+[Documentation](https://ui-kit.aranea.dev) · [License](LICENSE)
+
+See the other [Aranea tools](https://aranea.dev/tools).
+
+<!-- aranea-end:end -->

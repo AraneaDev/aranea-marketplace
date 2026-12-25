@@ -1,4 +1,26 @@
 marketplace: aranea
+# Repositories with a banner and a README of the doc-kit that are not an entry below.
+# The brand of a tool that is one stands at its entry.
+brands:
+  - name: Aranea marketplace
+    promise: "The web every Aranea plugin hangs from."
+    mark: ui-kit/docs/media/mark.svg
+    repository: AraneaDev/aranea-marketplace
+    page: https://aranea.dev/tools
+    docs: https://ui-kit.aranea.dev
+    folder: ui-kit/docs
+    site:
+      name: Aranea UI kit
+      promise: "One look for every AraneaDev tool."
+    workflow: validate.yml
+    released: false
+  - name: Alpheus
+    promise: "Catch debug leftovers before you commit."
+    mark: docs/media/mark.svg
+    repository: AraneaDev/alpheus
+    page: https://aranea.dev/tools/alpheus
+    docs: https://alpheus.aranea.dev
+    platforms: "Linux | macOS"
 entries:
   - id: documentation-verification
     kind: skill
@@ -57,31 +79,68 @@ entries:
     site: { page: accessibility-review, readme: plugins/accessibility-review/skills/accessibility-review/SKILL.md }
   - id: ariadne
     kind: plugin
+    brand:
+      name: Ariadne
+      promise: "Which MCP servers do you actually use?"
+      mark: docs/media/mark.svg
+      docs: https://ariadne.aranea.dev
+      platforms: "Linux | macOS"
+      observatory: true
     install: ariadne
     source: { type: github, repository: AraneaDev/ariadne, commit: "28381ab564e3749ac585bfbc655d646b67aaf76e", tag: "v1.2.0" }
     site: { page: ariadne, readme: https://github.com/AraneaDev/ariadne#readme }
   - id: cassandra
     kind: plugin
+    brand:
+      name: Cassandra
+      promise: "See why a Claude Code tool call failed."
+      mark: docs/media/mark.svg
+      docs: https://cassandra.aranea.dev
+      platforms: "Linux | macOS"
     install: cassandra
     source: { type: github, repository: AraneaDev/cassandra, commit: "88d9ec80438ed8b0e039bb416384a5e1054fab3c", tag: "v1.2.0" }
     site: { page: cassandra, readme: https://github.com/AraneaDev/cassandra#readme }
   - id: timestamps
     kind: plugin
+    brand:
+      name: Timestamps
+      promise: "Find the command that kept you waiting."
+      mark: docs/public/mark.svg
+      docs: https://timestamps.aranea.dev
+      platforms: "Linux | macOS | Windows"
     install: timestamps
     source: { type: github, repository: AraneaDev/timestamps, commit: "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e", tag: "v1.2.0" }
     site: { page: timestamps, readme: https://github.com/AraneaDev/timestamps#readme }
   - id: kanon
     kind: plugin
+    brand:
+      name: Kanon
+      promise: "Where did Claude get that instruction?"
+      mark: docs/media/mark.svg
+      docs: https://kanon.aranea.dev
+      platforms: "Linux | macOS"
     install: kanon
     source: { type: github, repository: AraneaDev/kanon, commit: "c01a4bbbef9783e195327084abbb53bcc561eb0d", tag: "v1.2.0" }
     site: { page: kanon, readme: https://github.com/AraneaDev/kanon#readme }
   - id: minos
     kind: plugin
+    brand:
+      name: Minos
+      promise: "See the edits that disappeared from the diff."
+      mark: docs/media/mark.svg
+      docs: https://minos.aranea.dev
+      platforms: "Linux | macOS"
     install: minos
     source: { type: github, repository: AraneaDev/minos, commit: "ce9e9407bf8a0acff0b2d61465d7000564ba84d0", tag: "v1.1.0" }
     site: { page: minos, readme: https://github.com/AraneaDev/minos#readme }
   - id: argos
     kind: site
+    brand:
+      name: Argos
+      promise: "Manage database access for your agents."
+      mark: docs/media/mark.svg
+      docs: https://argos.aranea.dev
+      observatory: true
     source: { type: site-only, repository: AraneaDev/argos, commit: "7b34a1243c8cfc1f9ad787a8e86ddf8882c5f33f", tag: "v7.4.0" }
     site:
       page: argos
@@ -90,6 +149,11 @@ entries:
     installation: { type: non-installable }
   - id: chaos-mcp
     kind: site
+    brand:
+      name: Chaos-MCP
+      promise: "Would your tests catch a double booking?"
+      mark: assets/mark.svg
+      observatory: true
     source: { type: site-only, repository: AraneaDev/Chaos-MCP, commit: "6fc5e352fa1cd57aa47a4e3573380c12c4542034", tag: "v5.1.5" }
     site:
       page: chaos-mcp
@@ -98,6 +162,12 @@ entries:
     installation: { type: non-installable }
   - id: daedalus
     kind: site
+    brand:
+      name: Daedalus
+      promise: "A workspace for each Git branch."
+      mark: docs/public/mark.svg
+      docs: https://daedalus.aranea.dev
+      platforms: "Linux | macOS | Windows"
     source: { type: site-only, repository: AraneaDev/daedalus, commit: "a9c9a7977dfe2ff641896255467639b5410ce1a0", tag: "v0.0.54" }
     site:
       page: daedalus
@@ -106,6 +176,13 @@ entries:
     installation: { type: non-installable }
   - id: knossos
     kind: site
+    brand:
+      name: Knossos
+      promise: "Know what depends on your code."
+      mark: web/public/icon.svg
+      docs: https://knossos.aranea.dev
+      workflow: quality.yml
+      observatory: true
     source: { type: site-only, repository: AraneaDev/knossos, commit: "43b3cf9b943f3d7a6b44ae2250b8c6672649bbb0", tag: "v2.0.0" }
     site:
       page: knossos
@@ -122,11 +199,24 @@ entries:
     installation: { type: non-installable }
   - id: nekyia
     kind: plugin
+    brand:
+      name: Nekyia
+      promise: "Find the conversation you almost remember."
+      mark: docs/media/nekyia.svg
+      docs: https://nekyia.aranea.dev
+      platforms: "Linux | macOS"
+      npm: true
     install: nekyia
     source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "92825f0ee314b746acadad73df746e645421e2f4", tag: "v1.7.1" }
     site: { page: nekyia, readme: https://github.com/AraneaDev/Nekyia#readme }
   - id: phrourion
     kind: site
+    brand:
+      name: Phrourion
+      promise: "Which repository needs you first?"
+      mark: docs/media/mark.svg
+      docs: https://phrourion.aranea.dev
+      platforms: "Linux | macOS | Windows"
     source: { type: site-only, repository: AraneaDev/phrourion, commit: "d663a5bc0f6b626069a82b644af372296195d825", tag: "v1.1.0" }
     site:
       page: phrourion
@@ -135,6 +225,13 @@ entries:
     installation: { type: non-installable }
   - id: theseus
     kind: site
+    brand:
+      name: Theseus
+      promise: "What survives a failed upgrade?"
+      mark: docs/media/mark.svg
+      docs: https://theseus.aranea.dev
+      platforms: "Linux | macOS | Windows"
+      observatory: true
     source: { type: site-only, repository: AraneaDev/theseus, commit: "74332e5fd8cb1faaff930e7beb4d6009b0473dd5", tag: "v2.2.1" }
     site:
       page: theseus

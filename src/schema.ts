@@ -15,7 +15,33 @@ export type InstallationVariants = {
   fallback?: string;
 };
 export type NonInstallableInstallation = { type: 'non-installable' };
+/** What a tool's banner, README and documentation site say about it. */
+export type Brand = {
+  name: string;
+  /** One line under the name: what it does for you. */
+  promise: string;
+  /** Where the repository keeps its mark. The banner is written beside it. */
+  mark: string;
+  /** Its page on aranea.dev. */
+  page: string;
+  /** Its documentation site. */
+  docs?: string;
+  /** What the site and its share card are called, when that is not the name of the repository. */
+  site?: { name: string; promise: string };
+  /** Where the pages of that site are, when that is not `docs`. */
+  folder?: string;
+  platforms?: string;
+  /** The workflow of the CI badge, when that is not `ci.yml`. */
+  workflow?: string;
+  /** False for a repository without releases. */
+  released?: boolean;
+  /** Whether MCP Observatory follows it. */
+  observatory?: boolean;
+  /** Whether npm shows the README too, which needs full addresses. */
+  npm?: boolean;
+};
 export type CatalogEntry = {
+  brand?: Brand;
   id: string;
   kind: 'skill' | 'plugin' | 'site';
   install?: string;
@@ -24,7 +50,7 @@ export type CatalogEntry = {
   installation?: InstallationVariants | NonInstallableInstallation;
 };
 
-export type Catalog = { marketplace: string; entries: CatalogEntry[] };
+export type Catalog = { marketplace: string; brands?: Array<Brand & { repository: string }>; entries: CatalogEntry[] };
 export type ValidationProblem = string;
 
 // GitHub plugins are emitted as `url` sources rather than the `github` shorthand:
