@@ -238,8 +238,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "a9c9a7977dfe2ff641896255467639b5410ce1a0",
-        "tag": "v0.0.54"
+        "pin": "9f2bd78d9e32df62bd2ef6a31122fab4c909777e",
+        "tag": "v0.0.56"
       },
       "locales": {
         "nl": "/nl/tools/daedalus",
@@ -507,8 +507,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "8a7d3dc0b0cbad227d1bb67f415d559cced86558",
-        "tag": "v2.2.2"
+        "pin": "f1250f52860ec83f1d8802e0f34d407be4094aaa",
+        "tag": "v2.2.3"
       },
       "locales": {
         "nl": "/nl/tools/theseus",

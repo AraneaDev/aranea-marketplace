@@ -162,7 +162,7 @@ entries:
       docs: https://daedalus.aranea.dev
       branch: master
       platforms: "Linux | macOS | Windows"
-    source: { type: site-only, repository: AraneaDev/daedalus, commit: "a9c9a7977dfe2ff641896255467639b5410ce1a0", tag: "v0.0.54" }
+    source: { type: site-only, repository: AraneaDev/daedalus, commit: "9f2bd78d9e32df62bd2ef6a31122fab4c909777e", tag: "v0.0.56" }
     site:
       page: daedalus
       readme: https://github.com/AraneaDev/daedalus#readme
@@ -227,7 +227,7 @@ entries:
       docs: https://theseus.aranea.dev
       platforms: "Linux | macOS | Windows"
       observatory: true
-    source: { type: site-only, repository: AraneaDev/theseus, commit: "8a7d3dc0b0cbad227d1bb67f415d559cced86558", tag: "v2.2.2" }
+    source: { type: site-only, repository: AraneaDev/theseus, commit: "f1250f52860ec83f1d8802e0f34d407be4094aaa", tag: "v2.2.3" }
     site:
       page: theseus
       readme: https://github.com/AraneaDev/theseus#readme
