@@ -10,6 +10,7 @@
 [![Validate](https://img.shields.io/github/actions/workflow/status/AraneaDev/aranea-marketplace/validate.yml?label=validate)](https://github.com/AraneaDev/aranea-marketplace/actions/workflows/validate.yml)
 [![Pin bump](https://img.shields.io/github/actions/workflow/status/AraneaDev/aranea-marketplace/bump-pins.yml?label=pin%20bump)](https://github.com/AraneaDev/aranea-marketplace/actions/workflows/bump-pins.yml)
 [![Site](https://img.shields.io/badge/site-aranea.dev-0b7285)](https://aranea.dev/tools)
+[![UI kit](https://img.shields.io/badge/manual-UI%20kit-3bff9e)](https://ui-kit.aranea.dev)
 [![License](https://img.shields.io/github/license/AraneaDev/aranea-marketplace?label=license&color=yellow)](./LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/AraneaDev/aranea-marketplace?label=last%20commit)](https://github.com/AraneaDev/aranea-marketplace/commits/main)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
@@ -26,7 +27,8 @@ somebody how to install an Aranea plugin is drawn from it.
 **TL;DR:** `catalog.yml` lists every plugin, skill and site-only tool. From it come the Claude
 Code marketplace manifest, the feed the Aranea site builds its install blocks from, and the
 install block in each plugin's README. A scheduled workflow moves each plugin's pin to its
-latest release and merges the change once validation passes.
+latest release and merges the change once validation passes. The [UI kit](#ui-kit) that gives
+the tools one look lives here too.
 
 For tools with a GitHub release, `catalog.yml` stores the stable release tag and the
 full Git commit SHA together. The same scheduled update tracks site-only tools with
@@ -63,10 +65,27 @@ Three kinds of entry, each with its own place:
   They appear in the site feed, with installation instructions on their tool pages,
   and are excluded from the Claude Code plugin manifest and README install blocks.
 
+## UI kit
+
+![A sample screen drawn with the kit: a header, tabs, four tiles, a table and the keys on the last row](ui-kit/docs/images/screen-dark.svg)
+
+Every Aranea tool with a pane or a terminal app takes its look from [`ui-kit/`](ui-kit): the
+colours, the marks, and the parts that draw tiles, tables and keys. It works in dark and light,
+and falls back to Claude Code's own colours when the background isn't known.
+
+Ten tools use it. Each holds its own copy with checksums, so a tool never waits for the kit, and
+its CI notices when somebody edits the copy.
+
+The manual is at [ui-kit.aranea.dev](https://ui-kit.aranea.dev). To put the kit in a tool:
+
+```sh
+npm run sync:ui-kit -- ../my-tool src/kit pane
+```
+
 ## What is generated
 
-`catalog.yml` is the only file edited by hand. `npm run generate` writes the rest, and CI
-fails if the checked-in copies differ from what the catalog produces:
+For the marketplace, `catalog.yml` is the only file edited by hand. `npm run generate` writes
+the rest, and CI fails if the checked-in copies differ from what the catalog produces:
 
 | File | Read by |
 |---|---|
@@ -157,12 +176,13 @@ npm ci
 npm test                   # vitest
 npm run typecheck
 npm run validate           # the catalog and every local plugin layout
-npm run generate           # rewrite generated/ from catalog.yml
+npm run generate           # rewrite generated/ from catalog.yml, and the UI kit's files and pictures
 npm run validate:manifest  # the manifest against Claude Code's marketplace contract
+npm run sample:ui-kit      # the UI kit in your own terminal
 ```
 
-Generated files are never edited by hand. Change `catalog.yml` or the plugin sources and
-regenerate.
+Generated files are never edited by hand. Change `catalog.yml`, the plugin sources or the UI
+kit's `tokens.json` and regenerate.
 
 ## License
 

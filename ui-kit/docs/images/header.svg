@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="66" viewBox="0 0 880 66" role="img">
+<title>A header: mark, name, context and the state at the right</title>
+<rect width="880" height="66" rx="8" fill="#08090b"/>
+<g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
+<text x="20" y="38" textLength="20" fill="#3bff9e">憶</text>
+<text x="60" y="38" textLength="60" fill="#edf3f6" font-weight="700">sample</text>
+<text x="140" y="38" textLength="170" fill="#8b96a6">a made-up project</text>
+<text x="700" y="38" textLength="160" fill="#e5c07b">▲ 1 needs a look</text>
+</g>
+</svg>
