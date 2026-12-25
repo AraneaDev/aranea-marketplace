@@ -14,13 +14,6 @@ brands:
       promise: "One look for every AraneaDev tool."
     workflow: validate.yml
     released: false
-  - name: Alpheus
-    promise: "Catch debug leftovers before you commit."
-    mark: docs/media/mark.svg
-    repository: AraneaDev/alpheus
-    page: https://aranea.dev/tools/alpheus
-    docs: https://alpheus.aranea.dev
-    platforms: "Linux | macOS"
 entries:
   - id: documentation-verification
     kind: skill
