@@ -22,6 +22,8 @@ export type Brand = {
   promise: string;
   /** Where the repository keeps its mark. The banner is written beside it. */
   mark: string;
+  /** The folder for the banner, when the mark lives with files that ship. */
+  banner?: string;
   /** Its page on aranea.dev. */
   page: string;
   /** Its documentation site. */

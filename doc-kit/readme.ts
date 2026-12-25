@@ -9,7 +9,7 @@ export const END = ['<!-- aranea-end:start -->', '<!-- aranea-end:end -->'] as c
 export type RepositoryBrand = Brand & { repository: string }
 
 /** Where the banner of a tool is: beside its mark. */
-export const bannerOf = (brand: Brand, mode: 'dark' | 'light'): string => `${dirname(brand.mark)}/banner${mode === 'light' ? '-light' : ''}.svg`
+export const bannerOf = (brand: Brand, mode: 'dark' | 'light'): string => `${brand.banner ?? dirname(brand.mark)}/banner${mode === 'light' ? '-light' : ''}.svg`
 
 const badge = (text: string, image: string, link: string): string => `[![${text}](${image})](${link})`
 const attribute = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
