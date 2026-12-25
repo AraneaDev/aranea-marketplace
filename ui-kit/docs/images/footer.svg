@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="66" viewBox="0 0 330 66" role="img">
+<title>A footer with three keys and what they do</title>
+<rect width="330" height="66" rx="8" fill="#08090b"/>
+<g font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="16.6" xml:space="preserve" shape-rendering="crispEdges">
+<text x="20" y="38" textLength="20" fill="#3bff9e">↑↓</text>
+<text x="50" y="38" textLength="40" fill="#8b96a6">move</text>
+<text x="120" y="38" textLength="50" fill="#3bff9e">enter</text>
+<text x="180" y="38" textLength="40" fill="#8b96a6">open</text>
+<text x="250" y="38" textLength="10" fill="#3bff9e">q</text>
+<text x="270" y="38" textLength="40" fill="#8b96a6">quit</text>
+</g>
+</svg>
