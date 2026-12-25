@@ -58,8 +58,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "7b34a1243c8cfc1f9ad787a8e86ddf8882c5f33f",
-        "tag": "v7.4.0"
+        "pin": "5c830143f927566033d681f8ab786fc465c4d39b",
+        "tag": "v7.4.1"
       },
       "locales": {
         "nl": "/nl/tools/argos",
@@ -79,13 +79,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.2.0",
+        "tag": "v1.2.1",
         "repository": "AraneaDev/ariadne",
-        "commit": "28381ab564e3749ac585bfbc655d646b67aaf76e"
+        "commit": "aa77d16d91ad452a3be69c714957e2b1907a88fa"
       },
       "version": {
-        "pin": "28381ab564e3749ac585bfbc655d646b67aaf76e",
-        "tag": "v1.2.0"
+        "pin": "aa77d16d91ad452a3be69c714957e2b1907a88fa",
+        "tag": "v1.2.1"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",
@@ -105,13 +105,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.2.0",
+        "tag": "v1.2.1",
         "repository": "AraneaDev/cassandra",
-        "commit": "88d9ec80438ed8b0e039bb416384a5e1054fab3c"
+        "commit": "30d9120bc29a6d3c27377c3dc8295ae59ec71f0f"
       },
       "version": {
-        "pin": "88d9ec80438ed8b0e039bb416384a5e1054fab3c",
-        "tag": "v1.2.0"
+        "pin": "30d9120bc29a6d3c27377c3dc8295ae59ec71f0f",
+        "tag": "v1.2.1"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
@@ -301,13 +301,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.2.0",
+        "tag": "v1.2.1",
         "repository": "AraneaDev/kanon",
-        "commit": "c01a4bbbef9783e195327084abbb53bcc561eb0d"
+        "commit": "4aaa6e4726760d7adb741b0fa0f1b49271b64b75"
       },
       "version": {
-        "pin": "c01a4bbbef9783e195327084abbb53bcc561eb0d",
-        "tag": "v1.2.0"
+        "pin": "4aaa6e4726760d7adb741b0fa0f1b49271b64b75",
+        "tag": "v1.2.1"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
@@ -368,13 +368,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.1.0",
+        "tag": "v1.1.1",
         "repository": "AraneaDev/minos",
-        "commit": "ce9e9407bf8a0acff0b2d61465d7000564ba84d0"
+        "commit": "b63cf86fb4bc3fa5e818deeff1971c857c3dd503"
       },
       "version": {
-        "pin": "ce9e9407bf8a0acff0b2d61465d7000564ba84d0",
-        "tag": "v1.1.0"
+        "pin": "b63cf86fb4bc3fa5e818deeff1971c857c3dd503",
+        "tag": "v1.1.1"
       },
       "locales": {
         "nl": "/nl/tools/minos",
@@ -416,13 +416,13 @@
       "source": {
         "type": "github",
         "path": "skills/nekyia",
-        "tag": "v1.7.1",
+        "tag": "v1.7.3",
         "repository": "AraneaDev/Nekyia",
-        "commit": "92825f0ee314b746acadad73df746e645421e2f4"
+        "commit": "60caf9a7c1fce714d78a47db154ed8739901d4fe"
       },
       "version": {
-        "pin": "92825f0ee314b746acadad73df746e645421e2f4",
-        "tag": "v1.7.1"
+        "pin": "60caf9a7c1fce714d78a47db154ed8739901d4fe",
+        "tag": "v1.7.3"
       },
       "locales": {
         "nl": "/nl/tools/nekyia",
@@ -443,8 +443,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "d663a5bc0f6b626069a82b644af372296195d825",
-        "tag": "v1.1.0"
+        "pin": "58c4e02cd878d4deaba1dab20d5adff51577b1de",
+        "tag": "v1.1.2"
       },
       "locales": {
         "nl": "/nl/tools/phrourion",
@@ -507,8 +507,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "74332e5fd8cb1faaff930e7beb4d6009b0473dd5",
-        "tag": "v2.2.1"
+        "pin": "8a7d3dc0b0cbad227d1bb67f415d559cced86558",
+        "tag": "v2.2.2"
       },
       "locales": {
         "nl": "/nl/tools/theseus",
@@ -528,13 +528,13 @@
       },
       "source": {
         "type": "github",
-        "tag": "v1.2.0",
+        "tag": "v1.2.1",
         "repository": "AraneaDev/timestamps",
-        "commit": "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e"
+        "commit": "6336ce41a41ee4580b9baff35bb2fc0c6743cc2f"
       },
       "version": {
-        "pin": "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e",
-        "tag": "v1.2.0"
+        "pin": "6336ce41a41ee4580b9baff35bb2fc0c6743cc2f",
+        "tag": "v1.2.1"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",

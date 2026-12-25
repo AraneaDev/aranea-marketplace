@@ -21,7 +21,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/ariadne.git",
-        "sha": "28381ab564e3749ac585bfbc655d646b67aaf76e"
+        "sha": "aa77d16d91ad452a3be69c714957e2b1907a88fa"
       }
     },
     {
@@ -29,7 +29,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/cassandra.git",
-        "sha": "88d9ec80438ed8b0e039bb416384a5e1054fab3c"
+        "sha": "30d9120bc29a6d3c27377c3dc8295ae59ec71f0f"
       }
     },
     {
@@ -61,7 +61,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/kanon.git",
-        "sha": "c01a4bbbef9783e195327084abbb53bcc561eb0d"
+        "sha": "4aaa6e4726760d7adb741b0fa0f1b49271b64b75"
       }
     },
     {
@@ -69,7 +69,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/minos.git",
-        "sha": "ce9e9407bf8a0acff0b2d61465d7000564ba84d0"
+        "sha": "b63cf86fb4bc3fa5e818deeff1971c857c3dd503"
       }
     },
     {
@@ -82,7 +82,7 @@
         "source": "git-subdir",
         "url": "https://github.com/AraneaDev/Nekyia.git",
         "path": "skills/nekyia",
-        "sha": "92825f0ee314b746acadad73df746e645421e2f4"
+        "sha": "60caf9a7c1fce714d78a47db154ed8739901d4fe"
       }
     },
     {
@@ -98,7 +98,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/AraneaDev/timestamps.git",
-        "sha": "b1257d992fb2f2b5b45cfbc45d7805085c4e1d6e"
+        "sha": "6336ce41a41ee4580b9baff35bb2fc0c6743cc2f"
       }
     }
   ]
