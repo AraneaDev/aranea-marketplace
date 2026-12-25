@@ -178,7 +178,7 @@ entries:
       docs: https://knossos.aranea.dev
       workflow: quality.yml
       observatory: true
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "43b3cf9b943f3d7a6b44ae2250b8c6672649bbb0", tag: "v2.0.0" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "0e694438b4f3cbd380f5425590e92d55d5ac1a54", tag: "v2.1.1" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
@@ -212,7 +212,7 @@ entries:
       mark: docs/media/mark.svg
       docs: https://phrourion.aranea.dev
       platforms: "Linux | macOS | Windows"
-    source: { type: site-only, repository: AraneaDev/phrourion, commit: "58c4e02cd878d4deaba1dab20d5adff51577b1de", tag: "v1.1.2" }
+    source: { type: site-only, repository: AraneaDev/phrourion, commit: "32f017d7ff7698092df38da89a2608f4e17dbd59", tag: "v1.2.0" }
     site:
       page: phrourion
       readme: https://github.com/AraneaDev/phrourion#readme
