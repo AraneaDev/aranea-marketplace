@@ -60,6 +60,10 @@ describe('the writing check', () => {
     ['a throat-clearer', "It's worth noting that this is slow.", /worth noting/u],
     ['a drumroll', "Here's the thing: it is slow.", /Here's the thing/u],
     ['hype', 'A seamless way to leverage your logs.', /seamless[\s\S]*leverage/u],
+    ['a phrase that wraps', 'This is worth\nnoting for setup.', /worth noting/u],
+    ['a pivot that wraps', 'That is not a preference,\nit is what readers need.', /preference, it is/u],
+    ['a dash at the end of a line', 'It is slow —\nbut it works.', /slow — but/u],
+    ['prose after an inch mark', 'A 12" screen. We use a "wide" one.', /"We"/u],
     ['an em dash', 'It is slow — but it works.', /It is slow — but it works/u],
   ])('refuses %s', (_, text, message) => {
     const result = says(text)
@@ -72,6 +76,8 @@ describe('the writing check', () => {
   it.each([
     ['code', 'Run `we — our` or:\n\n```sh\necho "we leverage — our"\n```'],
     ['a quotation', 'Ask "what did we decide?" in the session.\n\n> We decided — together.'],
+    ['a quotation that goes on without a mark', '> The user said:\nwe use our data'],
+    ['a list after a dash cell', '| `a` | — |\n| — | `b` |'],
     ['a table cell without a value', '| Name | Default |\n| --- | --- |\n| `a` | — |'],
     ['the country', 'Orders from the US are counted.'],
     ['a plain negation', 'Failed runs do not stop the scan; they are counted. It is not a server. Check the lines and not only the branches.'],
@@ -79,6 +85,22 @@ describe('the writing check', () => {
     ['an address', 'See [the page](https://example.com/our-seamless-page).'],
   ])('accepts %s', (_, text) => {
     expect(says(text)).toMatchObject({ status: 0, stderr: '' })
+  })
+
+  it('reads on after a comment with half a code block in it', () => {
+    expect(says('Text.\n\n<!--\n```sh\n-->\n\nWe use this.\n\n```sh\necho ok\n```').stderr).toContain('docs/guide.md:9: "We"')
+  })
+
+  it('reads the pages of a folder that is written another way', () => {
+    const site = JSON.parse(readFileSync(at('website/kit/site.json'), 'utf8'))
+    for (const folder of ['docs/', './docs']) {
+      writeFileSync(at('website/kit/site.json'), JSON.stringify({ ...site, folder }))
+      expect(says('We use this.').stderr).toContain('docs/guide.md:3: "We"')
+    }
+  })
+
+  it('names the line where a wrapped phrase starts', () => {
+    expect(says('First line.\nThis is worth\n  noting.').stderr).toContain('docs/guide.md:4: "worth noting"')
   })
 
   it('reads the README, and leaves out a page that is not in the index', () => {
