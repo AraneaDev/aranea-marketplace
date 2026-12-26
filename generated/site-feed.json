@@ -443,8 +443,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "32f017d7ff7698092df38da89a2608f4e17dbd59",
-        "tag": "v1.2.0"
+        "pin": "273e365a18b3d1fe8a9cde01f522e3b76d53463c",
+        "tag": "v1.2.1"
       },
       "locales": {
         "nl": "/nl/tools/phrourion",
