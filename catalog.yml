@@ -134,7 +134,7 @@ entries:
       mark: docs/media/mark.svg
       docs: https://argos.aranea.dev
       observatory: true
-    source: { type: site-only, repository: AraneaDev/argos, commit: "5c830143f927566033d681f8ab786fc465c4d39b", tag: "v7.4.1" }
+    source: { type: site-only, repository: AraneaDev/argos, commit: "4de6280e849a3ab5cb170ffe3b75fccbf91a1e3a", tag: "v7.4.3" }
     site:
       page: argos
       readme: https://github.com/AraneaDev/argos#readme
@@ -178,7 +178,7 @@ entries:
       docs: https://knossos.aranea.dev
       workflow: quality.yml
       observatory: true
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "ab2b4e55f11180a319c38c776f899538b6eb6fd0", tag: "v2.5.0" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "27417bf7151040e93218fc0ba7dd9a58448e0e9b", tag: "v2.5.1" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
@@ -202,7 +202,7 @@ entries:
       platforms: "Linux | macOS"
       npm: true
     install: nekyia
-    source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "60caf9a7c1fce714d78a47db154ed8739901d4fe", tag: "v1.7.3" }
+    source: { type: github, path: skills/nekyia, repository: AraneaDev/Nekyia, commit: "06bf52b8b4bb63f91fc83cd450ee68a729ec45af", tag: "v1.7.4" }
     site: { page: nekyia, readme: https://github.com/AraneaDev/Nekyia#readme }
   - id: phrourion
     kind: site
