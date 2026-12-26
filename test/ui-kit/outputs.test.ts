@@ -43,6 +43,10 @@ describe('ansi', () => {
     expect(ansi([{ text: ' ' }], 'dark')).toBe(' ')
   })
 
+  it('stripes a row in grey where there are 256 colours, not in the blue nearest to the dark fill', () => {
+    expect(ansi([{ text: 'x', fill: 'stripe' }], 'dark256')).toMatch(/;48;5;234mx/u)
+  })
+
   it('is plain without colour, and never passes on what the text brought', () => {
     expect(ansi([{ text: 'x', tone: 'accent', bold: true }], 'dark', { noColor: true })).toBe('x')
     expect(ansi([{ text: 'a\u001b[2Jb' }], 'dark')).toBe('\u001b[38;2;237;243;246ma[2Jb\u001b[0m')
