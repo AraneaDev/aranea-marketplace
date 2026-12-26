@@ -11,11 +11,12 @@ const NAMED: Readonly<Record<string, string>> = {
 /**
  * The dark set in numbers of the 256-colour palette. Ratatui sends a colour as
  * it is given, so a hex value would reach a terminal that cannot show it. Picked
- * by hand: the nearest match of a dark blue-grey is a bright teal.
+ * by hand: the nearest match of a dark blue-grey is a bright teal. The grounds
+ * are greys, as the palette has no dark tints.
  */
 const INDEXED: Readonly<Record<string, number>> = {
   text: 255, quiet: 245, quietSelected: 250, accent: 85, second: 147, good: 85, look: 180, wrong: 204,
-  panel: 235, selected: 23, raised: 236, sunken: 233, stripe: 234, line: 238, added: 22, removed: 52,
+  panel: 235, selected: 237, raised: 236, sunken: 233, stripe: 234, line: 238, added: 236, removed: 236, addedText: 85, removedText: 204,
 }
 
 function indexed(role: string): string {

@@ -47,6 +47,23 @@ describe('ansi', () => {
     expect(ansi([{ text: 'x', fill: 'stripe' }], 'dark256')).toMatch(/;48;5;234mx/u)
   })
 
+  it.each([['added', 'good'], ['removed', 'wrong']] as const)('marks an %s line by its text on a grey ground where there are 256 colours', (fill, tone) => {
+    expect(ansi([{ text: 'x', fill }], 'dark256')).toBe(ansi([{ text: 'x', fill: 'raised', tone }], 'dark256'))
+    expect(ansi([{ text: 'x', fill }], 'dark')).toBe(ansi([{ text: 'x', fill, tone: 'text' }], 'dark'))
+    expect(ansi([{ text: 'x', fill, tone: 'quiet' }], 'dark256')).toBe(ansi([{ text: 'x', fill: 'raised', tone: 'quiet' }], 'dark256'))
+  })
+
+  it('has only grey grounds where there are 256 colours: the palette has no dark tints', () => {
+    for (const fill of ['panel', 'selected', 'raised', 'sunken', 'stripe', 'added', 'removed'] as const) {
+      const number = Number(/;48;5;(\d+)m/u.exec(ansi([{ text: 'x', fill }], 'dark256'))?.[1])
+      expect(number, fill).toBeGreaterThanOrEqual(232)
+      expect(number, fill).toBeLessThanOrEqual(237)
+      const inRust = Number(new RegExp(`DARK256[^}]* ${fill}: Color::Indexed\\((\\d+)\\)`, 'u').exec(rust(tokens))?.[1])
+      expect(inRust, `${fill} in Rust`).toBeGreaterThanOrEqual(232)
+      expect(inRust, `${fill} in Rust`).toBeLessThanOrEqual(237)
+    }
+  })
+
   it('is plain without colour, and never passes on what the text brought', () => {
     expect(ansi([{ text: 'x', tone: 'accent', bold: true }], 'dark', { noColor: true })).toBe('x')
     expect(ansi([{ text: 'a\u001b[2Jb' }], 'dark')).toBe('\u001b[38;2;237;243;246ma[2Jb\u001b[0m')
