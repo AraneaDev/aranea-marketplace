@@ -212,7 +212,7 @@ entries:
       mark: docs/media/mark.svg
       docs: https://phrourion.aranea.dev
       platforms: "Linux | macOS | Windows"
-    source: { type: site-only, repository: AraneaDev/phrourion, commit: "32f017d7ff7698092df38da89a2608f4e17dbd59", tag: "v1.2.0" }
+    source: { type: site-only, repository: AraneaDev/phrourion, commit: "273e365a18b3d1fe8a9cde01f522e3b76d53463c", tag: "v1.2.1" }
     site:
       page: phrourion
       readme: https://github.com/AraneaDev/phrourion#readme
