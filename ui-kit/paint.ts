@@ -17,7 +17,8 @@ export interface Paint {
 export function paint(segment: Segment<unknown>, set: ColourSet): Paint {
   const colours = COLOURS[set]
   const fill = segment.fill === undefined ? null : colours[segment.fill]
-  const tone = segment.tone ?? (fill === null && segment.text.trim() === '' ? undefined : 'text')
+  const own = segment.fill === 'added' ? 'addedText' : segment.fill === 'removed' ? 'removedText' : 'text'
+  const tone = segment.tone ?? (fill === null && segment.text.trim() === '' ? undefined : own)
   const color = tone === undefined ? null : colours[tone]
   return {
     ...(color === null ? {} : { color }),

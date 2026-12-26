@@ -1,6 +1,6 @@
 // Made from tokens.json by `npm run generate:ui-kit`. Change that file instead.
 export const TOKENS = {
-  "version": "0.4.2",
+  "version": "0.5.0",
   "colours": {
     "dark": {
       "text": "#edf3f6",
@@ -18,7 +18,9 @@ export const TOKENS = {
       "stripe": "#15181d",
       "line": "#333b43",
       "added": "#12301f",
-      "removed": "#3a1a20"
+      "removed": "#3a1a20",
+      "addedText": "#edf3f6",
+      "removedText": "#edf3f6"
     },
     "light": {
       "text": "#08090b",
@@ -36,7 +38,9 @@ export const TOKENS = {
       "stripe": "#f8fafb",
       "line": "#c5cfd5",
       "added": "#dff5e8",
-      "removed": "#fbe3e6"
+      "removed": "#fbe3e6",
+      "addedText": "#08090b",
+      "removedText": "#08090b"
     },
     "dark256": {
       "text": "#edf3f6",
@@ -48,13 +52,15 @@ export const TOKENS = {
       "look": "#e5c07b",
       "wrong": "#ff6b80",
       "panel": "#1c1c1c",
-      "selected": "#16352d",
+      "selected": "#3a3a3a",
       "raised": "#262626",
       "sunken": "#121212",
       "stripe": "#1c1c1c",
       "line": "#333b43",
-      "added": "#004b00",
-      "removed": "#4b0000"
+      "added": "#262626",
+      "removed": "#262626",
+      "addedText": "#3bff9e",
+      "removedText": "#ff6b80"
     },
     "basic": {
       "text": null,
@@ -72,7 +78,9 @@ export const TOKENS = {
       "stripe": null,
       "line": "gray",
       "added": null,
-      "removed": null
+      "removed": null,
+      "addedText": null,
+      "removedText": null
     },
     "claude": {
       "text": "text",
@@ -90,7 +98,9 @@ export const TOKENS = {
       "stripe": null,
       "line": "subtle",
       "added": "diffAdded",
-      "removed": "diffRemoved"
+      "removed": "diffRemoved",
+      "addedText": "text",
+      "removedText": "text"
     }
   },
   "marks": {

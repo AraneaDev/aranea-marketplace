@@ -44,6 +44,7 @@ const ROLES: Readonly<Record<string, string>> = {
   text: 'text', quiet: 'text that may be missed', quietSelected: 'the same, on the selected row', accent: 'the open tab, keys, the selected edge', second: 'titles and names of columns',
   good: 'fine', look: 'needs a look', wrong: 'wrong', panel: 'the ground of tiles and panels', selected: 'the selected row, the open tab', raised: 'a layer above a panel',
   sunken: 'a field or code inside a panel', stripe: 'every other row of a table', line: 'edges and what is left of a bar', added: 'a line that came in', removed: 'a line that went out',
+  addedText: 'the text of a line that came in', removedText: 'the text of a line that went out',
 }
 
 /** Every role with its colour, as text or as the ground it is meant for. */
