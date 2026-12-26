@@ -47,6 +47,11 @@ describe('ansi', () => {
     expect(ansi([{ text: 'x', fill: 'stripe' }], 'dark256')).toMatch(/;48;5;234mx/u)
   })
 
+  it.each([['added', 22], ['removed', 52]] as const)('gives an %s line the green or red of the Rust colours where there are 256', (fill, number) => {
+    expect(ansi([{ text: 'x', fill }], 'dark256')).toContain(`;48;5;${number}mx`)
+    expect(rust(tokens)).toContain(` ${fill}: Color::Indexed(${number}),`)
+  })
+
   it('is plain without colour, and never passes on what the text brought', () => {
     expect(ansi([{ text: 'x', tone: 'accent', bold: true }], 'dark', { noColor: true })).toBe('x')
     expect(ansi([{ text: 'a\u001b[2Jb' }], 'dark')).toBe('\u001b[38;2;237;243;246ma[2Jb\u001b[0m')
