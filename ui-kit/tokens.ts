@@ -1,6 +1,6 @@
 // Made from tokens.json by `npm run generate:ui-kit`. Change that file instead.
 export const TOKENS = {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "colours": {
     "dark": {
       "text": "#edf3f6",
@@ -51,7 +51,7 @@ export const TOKENS = {
       "selected": "#16352d",
       "raised": "#262626",
       "sunken": "#121212",
-      "stripe": "#15181d",
+      "stripe": "#1c1c1c",
       "line": "#333b43",
       "added": "#12301f",
       "removed": "#3a1a20"
