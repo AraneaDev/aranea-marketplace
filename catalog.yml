@@ -178,7 +178,7 @@ entries:
       docs: https://knossos.aranea.dev
       workflow: quality.yml
       observatory: true
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "affc43f08fab3a1d4c7783a41a3bbb39cfe56ed3", tag: "v2.5.2" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "4bc4d0ceda80c8c662dd01ac5116359bef65c3a2", tag: "v2.5.3" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
