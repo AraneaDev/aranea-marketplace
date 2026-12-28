@@ -57,6 +57,11 @@
       "page": "https://aranea.dev/tools/phrourion"
     },
     {
+      "name": "Theoros",
+      "promise": "See what visitors do, without following them.",
+      "page": "https://aranea.dev/tools/theoros"
+    },
+    {
       "name": "Theseus",
       "promise": "What survives a failed upgrade?",
       "page": "https://aranea.dev/tools/theseus"
