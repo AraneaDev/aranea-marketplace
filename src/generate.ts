@@ -61,7 +61,10 @@ function locales(entry: CatalogEntry): Record<'en' | 'nl', string> {
 
 function feedEntry(catalog: Catalog, entry: CatalogEntry): SiteFeedEntry {
   const version = 'commit' in entry.source
-    ? { pin: entry.source.commit, ...(entry.source.tag ? { tag: entry.source.tag } : {}) }
+    ? { pin: entry.source.commit, ...(entry.source.tag ? { tag: entry.source.tag } : {}), ...(entry.source.released ? { released: entry.source.released } : {}) }
+    : {};
+  const links = 'repository' in entry.source
+    ? { links: { repository: `https://github.com/${entry.source.repository}`, ...(entry.brand?.docs ? { docs: entry.brand.docs } : {}) } }
     : {};
   if (entry.kind === 'site') {
     return {
@@ -70,6 +73,7 @@ function feedEntry(catalog: Catalog, entry: CatalogEntry): SiteFeedEntry {
       display: { page: entry.site.page!, readme: entry.site.readme! },
       source: { type: 'site-only' },
       version,
+      ...links,
       locales: locales(entry),
       installation: { type: 'non-installable' },
     };
@@ -81,6 +85,7 @@ function feedEntry(catalog: Catalog, entry: CatalogEntry): SiteFeedEntry {
     display: { page: entry.site.page!, readme: entry.site.readme! },
     source: entry.source,
     version,
+    ...links,
     locales: locales(entry),
     installation: {
       marketplace: `claude plugin install ${entry.install!}@${catalog.marketplace}`,

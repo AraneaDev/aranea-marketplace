@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import type { Brand, Catalog, CatalogEntry, LocalSource, Source, ValidationProblem } from './schema.js';
-import { isRecord, RELEASE_TAG } from './schema.js';
+import { isRecord, RELEASE_DATE, RELEASE_TAG } from './schema.js';
 
 const SHA = /^[0-9a-f]{40}$/;
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -53,21 +53,23 @@ export function loadCatalog(text: string): Catalog {
       rejectUnknownKeys(sourceValue, ['type', 'path'], `${at}.source`);
       source = { type: 'local', path: requiredString(sourceValue.path, `${at}.source.path`) };
     } else if (sourceType === 'github') {
-      rejectUnknownKeys(sourceValue, ['type', 'repository', 'path', 'commit', 'tag'], `${at}.source`);
+      rejectUnknownKeys(sourceValue, ['type', 'repository', 'path', 'commit', 'tag', 'released'], `${at}.source`);
       source = {
         type: 'github',
         ...(sourceValue.path === undefined ? {} : { path: requiredString(sourceValue.path, `${at}.source.path`) }),
         ...(sourceValue.tag === undefined ? {} : { tag: requiredString(sourceValue.tag, `${at}.source.tag`) }),
+        ...(sourceValue.released === undefined ? {} : { released: requiredString(sourceValue.released, `${at}.source.released`) }),
         repository: requiredString(sourceValue.repository, `${at}.source.repository`).replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''),
         commit: requiredString(sourceValue.commit, `${at}.source.commit`),
       };
     } else if (sourceType === 'site-only') {
-      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit', 'tag'], `${at}.source`);
+      rejectUnknownKeys(sourceValue, ['type', 'repository', 'commit', 'tag', 'released'], `${at}.source`);
       source = Object.keys(sourceValue).length === 1 ? { type: 'site-only' } : {
         type: 'site-only',
         repository: requiredString(sourceValue.repository, `${at}.source.repository`),
         commit: requiredString(sourceValue.commit, `${at}.source.commit`),
         tag: requiredString(sourceValue.tag, `${at}.source.tag`),
+        ...(sourceValue.released === undefined ? {} : { released: requiredString(sourceValue.released, `${at}.source.released`) }),
       };
     } else throw new Error(`${at}.source.type unknown source type: ${sourceType}`);
     const site = isRecord(value.site) ? {
@@ -152,6 +154,9 @@ function validateLocal(entry: CatalogEntry, root: string, problems: string[]) {
 function validateGithub(entry: CatalogEntry, problems: string[]) {
   const source = entry.source;
   if (!('repository' in source)) return;
+  if (source.released !== undefined && !RELEASE_DATE.test(source.released)) {
+    problems.push(`${entry.id}.source.released must be a date such as 2026-12-28`);
+  }
   if (source.tag !== undefined && !RELEASE_TAG.test(source.tag)) {
     problems.push(`${entry.id}.source.tag must be a stable release tag`);
   }

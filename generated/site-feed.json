@@ -59,7 +59,12 @@
       },
       "version": {
         "pin": "7a650ff613d8de559603238c05acfa486428c0ab",
-        "tag": "v6.7.1"
+        "tag": "v6.7.1",
+        "released": "2026-12-24"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/aranea-desktop",
+        "docs": "https://aranea-desktop.aranea.dev"
       },
       "locales": {
         "nl": "/nl/desktop",
@@ -81,7 +86,12 @@
       },
       "version": {
         "pin": "4de6280e849a3ab5cb170ffe3b75fccbf91a1e3a",
-        "tag": "v7.4.3"
+        "tag": "v7.4.3",
+        "released": "2026-12-26"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/argos",
+        "docs": "https://argos.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/argos",
@@ -102,12 +112,18 @@
       "source": {
         "type": "github",
         "tag": "v1.2.1",
+        "released": "2026-12-25",
         "repository": "AraneaDev/ariadne",
         "commit": "aa77d16d91ad452a3be69c714957e2b1907a88fa"
       },
       "version": {
         "pin": "aa77d16d91ad452a3be69c714957e2b1907a88fa",
-        "tag": "v1.2.1"
+        "tag": "v1.2.1",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/ariadne",
+        "docs": "https://ariadne.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/ariadne",
@@ -128,12 +144,18 @@
       "source": {
         "type": "github",
         "tag": "v1.2.1",
+        "released": "2026-12-25",
         "repository": "AraneaDev/cassandra",
         "commit": "30d9120bc29a6d3c27377c3dc8295ae59ec71f0f"
       },
       "version": {
         "pin": "30d9120bc29a6d3c27377c3dc8295ae59ec71f0f",
-        "tag": "v1.2.1"
+        "tag": "v1.2.1",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/cassandra",
+        "docs": "https://cassandra.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/cassandra",
@@ -155,7 +177,11 @@
       },
       "version": {
         "pin": "6fc5e352fa1cd57aa47a4e3573380c12c4542034",
-        "tag": "v5.1.5"
+        "tag": "v5.1.5",
+        "released": "2026-10-29"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/Chaos-MCP"
       },
       "locales": {
         "nl": "/nl/tools/chaos-mcp",
@@ -261,7 +287,12 @@
       },
       "version": {
         "pin": "758304982ffb26bb2e4c4a281493c18605ab0e0d",
-        "tag": "v0.0.56"
+        "tag": "v0.0.56",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/daedalus",
+        "docs": "https://daedalus.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/daedalus",
@@ -324,12 +355,18 @@
       "source": {
         "type": "github",
         "tag": "v1.2.1",
+        "released": "2026-12-25",
         "repository": "AraneaDev/kanon",
         "commit": "4aaa6e4726760d7adb741b0fa0f1b49271b64b75"
       },
       "version": {
         "pin": "4aaa6e4726760d7adb741b0fa0f1b49271b64b75",
-        "tag": "v1.2.1"
+        "tag": "v1.2.1",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/kanon",
+        "docs": "https://kanon.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/kanon",
@@ -351,7 +388,12 @@
       },
       "version": {
         "pin": "b6fa3953f0fc5ea302b49eba15364967afb2459b",
-        "tag": "v2.7.0"
+        "tag": "v2.7.0",
+        "released": "2026-12-28"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/knossos",
+        "docs": "https://knossos.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/knossos",
@@ -391,12 +433,18 @@
       "source": {
         "type": "github",
         "tag": "v1.1.1",
+        "released": "2026-12-25",
         "repository": "AraneaDev/minos",
         "commit": "b63cf86fb4bc3fa5e818deeff1971c857c3dd503"
       },
       "version": {
         "pin": "b63cf86fb4bc3fa5e818deeff1971c857c3dd503",
-        "tag": "v1.1.1"
+        "tag": "v1.1.1",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/minos",
+        "docs": "https://minos.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/minos",
@@ -439,12 +487,18 @@
         "type": "github",
         "path": "skills/nekyia",
         "tag": "v1.7.4",
+        "released": "2026-12-26",
         "repository": "AraneaDev/Nekyia",
         "commit": "06bf52b8b4bb63f91fc83cd450ee68a729ec45af"
       },
       "version": {
         "pin": "06bf52b8b4bb63f91fc83cd450ee68a729ec45af",
-        "tag": "v1.7.4"
+        "tag": "v1.7.4",
+        "released": "2026-12-26"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/Nekyia",
+        "docs": "https://nekyia.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/nekyia",
@@ -466,7 +520,12 @@
       },
       "version": {
         "pin": "273e365a18b3d1fe8a9cde01f522e3b76d53463c",
-        "tag": "v1.2.1"
+        "tag": "v1.2.1",
+        "released": "2026-12-26"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/phrourion",
+        "docs": "https://phrourion.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/phrourion",
@@ -530,7 +589,12 @@
       },
       "version": {
         "pin": "a68d4e061379661ef467474cf4e65b7ed486e5cd",
-        "tag": "v1.1.1"
+        "tag": "v1.1.1",
+        "released": "2026-12-28"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/theoros",
+        "docs": "https://theoros.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/theoros",
@@ -552,7 +616,12 @@
       },
       "version": {
         "pin": "f1250f52860ec83f1d8802e0f34d407be4094aaa",
-        "tag": "v2.2.3"
+        "tag": "v2.2.3",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/theseus",
+        "docs": "https://theseus.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/theseus",
@@ -573,12 +642,18 @@
       "source": {
         "type": "github",
         "tag": "v1.2.1",
+        "released": "2026-12-25",
         "repository": "AraneaDev/timestamps",
         "commit": "6336ce41a41ee4580b9baff35bb2fc0c6743cc2f"
       },
       "version": {
         "pin": "6336ce41a41ee4580b9baff35bb2fc0c6743cc2f",
-        "tag": "v1.2.1"
+        "tag": "v1.2.1",
+        "released": "2026-12-25"
+      },
+      "links": {
+        "repository": "https://github.com/AraneaDev/timestamps",
+        "docs": "https://timestamps.aranea.dev"
       },
       "locales": {
         "nl": "/nl/tools/timestamps",

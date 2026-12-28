@@ -112,7 +112,7 @@ a stale copy.
 
 ## Pins follow releases
 
-Every six hours, `Bump plugin pins` checks the latest published release of each tracked
+Every hour, `Bump plugin pins` checks the latest published release of each tracked
 GitHub tool. It accepts stable tags such as `v1.2.3` or `1.2.3` and only moves a pin
 to a commit ahead of the current one. Plugins must also have a versioned
 `.claude-plugin/plugin.json` at that commit.

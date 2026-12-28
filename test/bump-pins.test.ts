@@ -60,6 +60,14 @@ describe('replacePin', () => {
     }
   });
 
+  it('replaces the release date with the tag, and drops a date that is no longer known', () => {
+    const before = `source: { type: github, repository: AraneaDev/alpheus, commit: "${OLD}", tag: "v0.2.0", released: "2026-01-01" }`;
+    expect(replacePin(before, 'AraneaDev/alpheus', OLD, NEW, 'v0.3.0', '2026-02-02'))
+      .toBe(`source: { type: github, repository: AraneaDev/alpheus, commit: "${NEW}", tag: "v0.3.0", released: "2026-02-02" }`);
+    expect(replacePin(before, 'AraneaDev/alpheus', OLD, NEW, 'v0.3.0'))
+      .toBe(`source: { type: github, repository: AraneaDev/alpheus, commit: "${NEW}", tag: "v0.3.0" }`);
+  });
+
   it('refuses when the pin it was told to replace is not there', () => {
     expect(() => replacePin(catalog, 'AraneaDev/alpheus', NEW, OLD)).toThrow(/exactly one/);
     expect(() => replacePin(catalog, 'AraneaDev/missing', OLD, NEW)).toThrow(/exactly one/);
@@ -155,12 +163,12 @@ describe('site release tracking', () => {
 
   it('updates both fields without a plugin manifest', async () => {
     route({
-      '/repos/AraneaDev/example/releases/latest': () => json({ tag_name: 'v1.0.0' }),
+      '/repos/AraneaDev/example/releases/latest': () => json({ tag_name: 'v1.0.0', published_at: '2026-12-28T20:27:43Z' }),
       '/repos/AraneaDev/example/commits/v1.0.0': () => json({ sha: NEW }),
       [`/repos/AraneaDev/example/compare/${OLD}...${NEW}`]: () => json({ status: 'ahead' }),
     });
     const result = await findBump(site, 'token');
-    expect(result).toMatchObject({ status: 'bump', tag: 'v1.0.0', to: NEW });
+    expect(result).toMatchObject({ status: 'bump', tag: 'v1.0.0', to: NEW, released: '2026-12-28' });
     const before = `source: { type: site-only, repository: ${repository}, commit: "${OLD}", tag: "v0.9.0" }`;
     expect(replacePin(before, repository, OLD, NEW, result.tag))
       .toBe(before.replace(OLD, NEW).replace('v0.9.0', 'v1.0.0'));
