@@ -387,8 +387,8 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "b6fa3953f0fc5ea302b49eba15364967afb2459b",
-        "tag": "v2.7.0",
+        "pin": "69f4585e4f0d63bd8b2dd5ada0a5ae51371b627e",
+        "tag": "v2.8.0",
         "released": "2026-12-28"
       },
       "links": {
