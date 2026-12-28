@@ -87,15 +87,16 @@ describe('catalog generation', () => {
   it('publishes all current site-only tool routes without marketplace installation commands', () => {
     const published = readCatalog(projectRoot);
     const feed = generateSiteFeed(published);
-    const ids = ['argos', 'chaos-mcp', 'daedalus', 'knossos', 'mcp-observatory', 'phrourion', 'theseus'];
+    const ids = ['aranea-desktop', 'argos', 'chaos-mcp', 'daedalus', 'knossos', 'mcp-observatory', 'phrourion', 'theseus'];
     const siteEntries = feed.entries.filter((entry) => entry.kind === 'site');
 
     expect(siteEntries.map((entry) => entry.id)).toEqual(ids);
     for (const id of ids) {
+      const route = id === 'aranea-desktop' ? '/desktop' : `/tools/${id}`;
       expect(siteEntries).toContainEqual(expect.objectContaining({
         id,
         source: { type: 'site-only' },
-        locales: { nl: `/nl/tools/${id}`, en: `/tools/${id}` },
+        locales: { nl: `/nl${route}`, en: route },
         installation: { type: 'non-installable' },
       }));
     }
