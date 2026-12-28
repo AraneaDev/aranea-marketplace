@@ -234,6 +234,19 @@ entries:
       readme: https://github.com/AraneaDev/phrourion#readme
       locales: { nl: /nl/tools/phrourion, en: /tools/phrourion }
     installation: { type: non-installable }
+  - id: theoros
+    kind: site
+    brand:
+      name: Theoros
+      promise: "See what visitors do, without following them."
+      mark: docs/images/mark.svg
+      docs: https://theoros.aranea.dev
+    source: { type: site-only, repository: AraneaDev/theoros, commit: "118c6ffd0b4b958706cbbf1ab4b749d32761cee6", tag: "v1.1.1" }
+    site:
+      page: theoros
+      readme: https://github.com/AraneaDev/theoros#readme
+      locales: { nl: /nl/tools/theoros, en: /tools/theoros }
+    installation: { type: non-installable }
   - id: theseus
     kind: site
     brand:
