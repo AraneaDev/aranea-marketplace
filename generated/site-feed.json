@@ -519,6 +519,28 @@
       }
     },
     {
+      "id": "theoros",
+      "kind": "site",
+      "display": {
+        "page": "theoros",
+        "readme": "https://github.com/AraneaDev/theoros#readme"
+      },
+      "source": {
+        "type": "site-only"
+      },
+      "version": {
+        "pin": "a68d4e061379661ef467474cf4e65b7ed486e5cd",
+        "tag": "v1.1.1"
+      },
+      "locales": {
+        "nl": "/nl/tools/theoros",
+        "en": "/tools/theoros"
+      },
+      "installation": {
+        "type": "non-installable"
+      }
+    },
+    {
       "id": "theseus",
       "kind": "site",
       "display": {
