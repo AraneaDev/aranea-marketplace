@@ -80,7 +80,7 @@ entries:
       page: https://aranea.dev/desktop
       docs: https://aranea-desktop.aranea.dev
       branch: master
-    source: { type: site-only, repository: AraneaDev/aranea-desktop, commit: "e062126cbd53619aa166427b957569960859da45", tag: "v6.7.1" }
+    source: { type: site-only, repository: AraneaDev/aranea-desktop, commit: "7a650ff613d8de559603238c05acfa486428c0ab", tag: "v6.7.1" }
     site:
       page: desktop
       readme: https://github.com/AraneaDev/aranea-desktop#readme
@@ -178,7 +178,7 @@ entries:
       docs: https://daedalus.aranea.dev
       branch: master
       platforms: "Linux | macOS | Windows"
-    source: { type: site-only, repository: AraneaDev/daedalus, commit: "9f2bd78d9e32df62bd2ef6a31122fab4c909777e", tag: "v0.0.56" }
+    source: { type: site-only, repository: AraneaDev/daedalus, commit: "758304982ffb26bb2e4c4a281493c18605ab0e0d", tag: "v0.0.56" }
     site:
       page: daedalus
       readme: https://github.com/AraneaDev/daedalus#readme
@@ -194,7 +194,7 @@ entries:
       docs: https://knossos.aranea.dev
       workflow: quality.yml
       observatory: true
-    source: { type: site-only, repository: AraneaDev/knossos, commit: "59e18d2d5a50cc648a5142ea613db1ce5a256633", tag: "v2.7.0" }
+    source: { type: site-only, repository: AraneaDev/knossos, commit: "b6fa3953f0fc5ea302b49eba15364967afb2459b", tag: "v2.7.0" }
     site:
       page: knossos
       readme: https://github.com/AraneaDev/knossos#readme
