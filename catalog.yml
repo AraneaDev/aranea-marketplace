@@ -14,14 +14,6 @@ brands:
       promise: "One look for every AraneaDev tool."
     workflow: validate.yml
     released: false
-  - name: Aranea Desktop
-    promise: "A cyberpunk desktop for Omarchy."
-    mark: branding/marks/aranea-primary.svg
-    banner: docs/images
-    repository: AraneaDev/aranea-desktop
-    page: https://aranea.dev/desktop
-    docs: https://aranea-desktop.aranea.dev
-    branch: master
 entries:
   - id: documentation-verification
     kind: skill
@@ -78,6 +70,22 @@ entries:
     install: accessibility-review
     source: { type: local, path: plugins/accessibility-review }
     site: { page: accessibility-review, readme: plugins/accessibility-review/skills/accessibility-review/SKILL.md }
+  - id: aranea-desktop
+    kind: site
+    brand:
+      name: Aranea Desktop
+      promise: "A cyberpunk desktop for Omarchy."
+      mark: branding/marks/aranea-primary.svg
+      banner: docs/images
+      page: https://aranea.dev/desktop
+      docs: https://aranea-desktop.aranea.dev
+      branch: master
+    source: { type: site-only, repository: AraneaDev/aranea-desktop, commit: "e062126cbd53619aa166427b957569960859da45", tag: "v6.7.1" }
+    site:
+      page: desktop
+      readme: https://github.com/AraneaDev/aranea-desktop#readme
+      locales: { nl: /nl/desktop, en: /desktop }
+    installation: { type: non-installable }
   - id: ariadne
     kind: plugin
     brand:

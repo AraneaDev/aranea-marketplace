@@ -112,8 +112,10 @@ export function validateCatalog(catalog: Catalog, root: string): ValidationProbl
       if (!entry.installation || !('type' in entry.installation) || entry.installation.type !== 'non-installable') problems.push(`${entry.id}.installation must be non-installable`);
       if (!entry.site.locales?.nl || !entry.site.locales.en) problems.push(`${entry.id}.site.locales must include Dutch and English routes`);
       else {
-        if (entry.site.locales.nl !== `/nl/tools/${entry.site.page}`) problems.push(`${entry.id}.site.locales.nl must be /nl/tools/${entry.site.page}`);
-        if (entry.site.locales.en !== `/tools/${entry.site.page}`) problems.push(`${entry.id}.site.locales.en must be /tools/${entry.site.page}`);
+        // Aranea Desktop is no tool and has its own address on aranea.dev.
+        const route = entry.site.page === 'desktop' ? '/desktop' : `/tools/${entry.site.page}`;
+        if (entry.site.locales.nl !== `/nl${route}`) problems.push(`${entry.id}.site.locales.nl must be /nl${route}`);
+        if (entry.site.locales.en !== route) problems.push(`${entry.id}.site.locales.en must be ${route}`);
       }
     } else {
       if (!entry.install) problems.push(`${entry.id}.install is missing`);

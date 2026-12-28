@@ -48,6 +48,28 @@
       }
     },
     {
+      "id": "aranea-desktop",
+      "kind": "site",
+      "display": {
+        "page": "desktop",
+        "readme": "https://github.com/AraneaDev/aranea-desktop#readme"
+      },
+      "source": {
+        "type": "site-only"
+      },
+      "version": {
+        "pin": "e062126cbd53619aa166427b957569960859da45",
+        "tag": "v6.7.1"
+      },
+      "locales": {
+        "nl": "/nl/desktop",
+        "en": "/desktop"
+      },
+      "installation": {
+        "type": "non-installable"
+      }
+    },
+    {
       "id": "argos",
       "kind": "site",
       "display": {
