@@ -14,6 +14,14 @@ brands:
       promise: "One look for every AraneaDev tool."
     workflow: validate.yml
     released: false
+  - name: Aranea Desktop
+    promise: "A cyberpunk desktop for Omarchy."
+    mark: branding/marks/aranea-primary.svg
+    banner: docs/images
+    repository: AraneaDev/aranea-desktop
+    page: https://aranea.dev/desktop
+    docs: https://aranea-desktop.aranea.dev
+    branch: master
 entries:
   - id: documentation-verification
     kind: skill
