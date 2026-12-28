@@ -58,7 +58,7 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "e062126cbd53619aa166427b957569960859da45",
+        "pin": "7a650ff613d8de559603238c05acfa486428c0ab",
         "tag": "v6.7.1"
       },
       "locales": {
@@ -260,7 +260,7 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "9f2bd78d9e32df62bd2ef6a31122fab4c909777e",
+        "pin": "758304982ffb26bb2e4c4a281493c18605ab0e0d",
         "tag": "v0.0.56"
       },
       "locales": {
@@ -350,7 +350,7 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "59e18d2d5a50cc648a5142ea613db1ce5a256633",
+        "pin": "b6fa3953f0fc5ea302b49eba15364967afb2459b",
         "tag": "v2.7.0"
       },
       "locales": {
