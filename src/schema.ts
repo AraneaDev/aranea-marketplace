@@ -16,11 +16,27 @@ export type InstallationVariants = {
   fallback?: string;
 };
 export type NonInstallableInstallation = { type: 'non-installable' };
+/** The moments the tools menu is grouped by, in its order. The same ones as on aranea.dev/tools. */
+export const MOMENTS = {
+  install: 'Before you install',
+  start: 'Before the agent starts',
+  build: 'While it builds',
+  merge: 'Before you merge',
+  live: 'Once it is live',
+} as const;
+export type Moment = keyof typeof MOMENTS;
+/** One tool in the menu of every documentation site. */
+export type MenuTool = { name: string; promise: string; href: string; mark: string };
+export type MenuGroup = { title: string; tools: MenuTool[] };
 /** What a tool's banner, README and documentation site say about it. */
 export type Brand = {
   name: string;
   /** One line under the name: what it does for you. */
   promise: string;
+  /** When you need it: its group in the tools menu. */
+  moment?: Moment;
+  /** False for a tool that stays out of the menu. */
+  menu?: boolean;
   /** Where the repository keeps its mark. The banner is written beside it. */
   mark: string;
   /** The folder for the banner, when the mark lives with files that ship. */
@@ -94,6 +110,8 @@ export type SiteFeed = {
   manifestUrl: string;
   feedUrl: string;
   entries: SiteFeedEntry[];
+  /** The tools menu of the documentation sites. */
+  menu: MenuGroup[];
 };
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>

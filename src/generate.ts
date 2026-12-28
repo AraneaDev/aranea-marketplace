@@ -5,6 +5,7 @@ import type {
   Catalog, CatalogEntry, MarketplaceManifest, MarketplaceSource, SiteFeed, SiteFeedEntry,
 } from './schema.js';
 import { renderInstallBlock } from './readme-snippets.js';
+import { generateToolsMenu } from './tools-menu.js';
 
 export const MARKETPLACE_URL = 'https://github.com/AraneaDev/aranea-marketplace';
 export const MANIFEST_URL = 'https://raw.githubusercontent.com/AraneaDev/aranea-marketplace/main/generated/marketplace.json';
@@ -102,6 +103,7 @@ export function generateSiteFeed(catalog: Catalog): SiteFeed {
     manifestUrl: MANIFEST_URL,
     feedUrl: FEED_URL,
     entries: ordered(catalog).map((entry) => feedEntry(catalog, entry)),
+    menu: generateToolsMenu(catalog),
   };
 }
 
