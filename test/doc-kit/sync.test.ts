@@ -116,7 +116,10 @@ describe('the brands in the catalog', () => {
     expect(() => brandOf(catalog, 'AraneaDev/unknown')).toThrow(/catalog\.yml/u)
   })
 
-  it('stay out of what Claude Code and the Aranea site read', () => {
-    for (const file of ['marketplace.json', 'site-feed.json']) expect(readFileSync(`generated/${file}`, 'utf8')).not.toContain('promise')
+  it('stay out of what Claude Code reads, and reach the feed only in its menu', () => {
+    expect(readFileSync('generated/marketplace.json', 'utf8')).not.toContain('promise')
+    const { menu, ...feed } = JSON.parse(readFileSync('generated/site-feed.json', 'utf8'))
+    expect(JSON.stringify(feed)).not.toContain('promise')
+    expect(JSON.stringify(menu)).toContain('promise')
   })
 })

@@ -91,6 +91,7 @@ entries:
     brand:
       name: Ariadne
       promise: "Which MCP servers do you actually use?"
+      moment: build
       mark: docs/media/mark.svg
       docs: https://ariadne.aranea.dev
       platforms: "Linux | macOS"
@@ -103,6 +104,7 @@ entries:
     brand:
       name: Cassandra
       promise: "See why a Claude Code tool call failed."
+      moment: build
       mark: docs/media/mark.svg
       docs: https://cassandra.aranea.dev
       platforms: "Linux | macOS"
@@ -114,6 +116,7 @@ entries:
     brand:
       name: Timestamps
       promise: "Find the command that kept you waiting."
+      moment: build
       mark: docs/public/mark.svg
       docs: https://timestamps.aranea.dev
       platforms: "Linux | macOS | Windows"
@@ -125,6 +128,7 @@ entries:
     brand:
       name: Kanon
       promise: "Where did Claude get that instruction?"
+      moment: start
       mark: docs/media/mark.svg
       docs: https://kanon.aranea.dev
       platforms: "Linux | macOS"
@@ -136,6 +140,7 @@ entries:
     brand:
       name: Minos
       promise: "See the edits that disappeared from the diff."
+      moment: merge
       mark: docs/media/mark.svg
       docs: https://minos.aranea.dev
       platforms: "Linux | macOS"
@@ -147,6 +152,7 @@ entries:
     brand:
       name: Argos
       promise: "Manage database access for your agents."
+      moment: build
       mark: docs/media/mark.svg
       docs: https://argos.aranea.dev
       observatory: true
@@ -161,6 +167,8 @@ entries:
     brand:
       name: Chaos-MCP
       promise: "Would your tests catch a double booking?"
+      # Back in the menu once it has its new name.
+      menu: false
       mark: assets/mark.svg
       observatory: true
     source: { type: site-only, repository: AraneaDev/Chaos-MCP, commit: "6fc5e352fa1cd57aa47a4e3573380c12c4542034", tag: "v5.1.5", released: "2026-10-29" }
@@ -174,6 +182,7 @@ entries:
     brand:
       name: Daedalus
       promise: "A workspace for each Git branch."
+      moment: build
       mark: docs/public/mark.svg
       docs: https://daedalus.aranea.dev
       branch: master
@@ -189,6 +198,7 @@ entries:
     brand:
       name: Knossos
       promise: "Know what depends on your code."
+      moment: build
       mark: web/public/icon.svg
       banner: docs/images
       docs: https://knossos.aranea.dev
@@ -202,6 +212,11 @@ entries:
     installation: { type: non-installable }
   - id: mcp-observatory
     kind: site
+    brand:
+      name: MCP Observatory
+      promise: "Check an MCP server before you install it."
+      moment: install
+      mark: doc-kit/marks/mcp-observatory.svg
     source: { type: site-only }
     site:
       page: mcp-observatory
@@ -213,6 +228,7 @@ entries:
     brand:
       name: Nekyia
       promise: "Find the conversation you almost remember."
+      moment: start
       mark: docs/media/nekyia.svg
       docs: https://nekyia.aranea.dev
       platforms: "Linux | macOS"
@@ -225,6 +241,7 @@ entries:
     brand:
       name: Phrourion
       promise: "Which repository needs you first?"
+      moment: start
       mark: docs/media/mark.svg
       docs: https://phrourion.aranea.dev
       platforms: "Linux | macOS | Windows"
@@ -239,6 +256,7 @@ entries:
     brand:
       name: Theoros
       promise: "See what visitors do, without following them."
+      moment: live
       mark: docs/images/mark.svg
       docs: https://theoros.aranea.dev
     source: { type: site-only, repository: AraneaDev/theoros, commit: "a68d4e061379661ef467474cf4e65b7ed486e5cd", tag: "v1.1.1", released: "2026-12-28" }
@@ -252,6 +270,7 @@ entries:
     brand:
       name: Theseus
       promise: "What survives a failed upgrade?"
+      moment: merge
       mark: docs/media/mark.svg
       docs: https://theseus.aranea.dev
       platforms: "Linux | macOS | Windows"

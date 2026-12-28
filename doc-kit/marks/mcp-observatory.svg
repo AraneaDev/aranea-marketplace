@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>MCP Observatory · 見</title>
+  <rect width="64" height="64" rx="8" fill="#08090b"/>
+  <g fill="none" stroke="#3bff9e" stroke-width="4" stroke-linejoin="miter">
+    <path d="M15 39V7H47V39ZM15 18H47M15 28H47"/>
+    <path d="M24 39Q24 54 5 58M37 39V52Q37 56 42 56H53Q58 56 58 51V46"/>
+  </g>
+  <circle cx="56" cy="8" r="3" fill="#957aff"/>
+</svg>

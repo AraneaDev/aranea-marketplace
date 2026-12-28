@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { Brand, Catalog, CatalogEntry, LocalSource, Source, ValidationProblem } from './schema.js';
-import { isRecord, RELEASE_DATE, RELEASE_TAG } from './schema.js';
+import type { Brand, Catalog, CatalogEntry, LocalSource, Moment, Source, ValidationProblem } from './schema.js';
+import { isRecord, MOMENTS, RELEASE_DATE, RELEASE_TAG } from './schema.js';
 
 const SHA = /^[0-9a-f]{40}$/;
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -19,8 +19,9 @@ function rejectUnknownKeys(value: Record<string, unknown>, allowed: string[], fi
 
 function loadBrand(value: unknown, page: string | undefined, field: string): Brand {
   if (!isRecord(value)) throw new Error(`${field} must be an object`);
-  rejectUnknownKeys(value, ['name', 'promise', 'mark', 'banner', 'page', 'docs', 'folder', 'platforms', 'workflow', 'branch', 'observatory', 'npm', 'released', 'repository', 'site'], field);
+  rejectUnknownKeys(value, ['name', 'promise', 'mark', 'banner', 'page', 'docs', 'folder', 'platforms', 'workflow', 'branch', 'observatory', 'npm', 'released', 'repository', 'site', 'moment', 'menu'], field);
   const optional = (key: 'banner' | 'docs' | 'folder' | 'platforms' | 'workflow' | 'branch'): Partial<Brand> => (value[key] === undefined ? {} : { [key]: requiredString(value[key], `${field}.${key}`) });
+  if (value.moment !== undefined && !(typeof value.moment === 'string' && Object.hasOwn(MOMENTS, value.moment))) throw new Error(`${field}.moment must be one of ${Object.keys(MOMENTS).join(', ')}`);
   return {
     name: requiredString(value.name, `${field}.name`),
     promise: requiredString(value.promise, `${field}.promise`),
@@ -31,6 +32,8 @@ function loadBrand(value: unknown, page: string | undefined, field: string): Bra
     ...(isRecord(value.site) ? { site: { name: requiredString(value.site.name, `${field}.site.name`), promise: requiredString(value.site.promise, `${field}.site.promise`) } } : {}),
     ...(value.npm === true ? { npm: true } : {}),
     ...(value.released === false ? { released: false } : {}),
+    ...(value.moment === undefined ? {} : { moment: value.moment as Moment }),
+    ...(value.menu === false ? { menu: false } : {}),
   };
 }
 

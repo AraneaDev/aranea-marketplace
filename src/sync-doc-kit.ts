@@ -11,10 +11,11 @@ import { readMark } from '../doc-kit/mark.js';
 import { bannerOf, bottom, place, top } from '../doc-kit/readme.js';
 import type { RepositoryBrand } from '../doc-kit/readme.js';
 import { loadCatalog } from './catalog.js';
+import { generateToolsMenu } from './tools-menu.js';
 import type { Catalog } from './schema.js';
 
 const KIT = new URL('../doc-kit/', import.meta.url);
-const SITE_FILES = ['define-docs.mjs', 'pages.mjs', 'style.css', 'theme.mjs'];
+const SITE_FILES = ['define-docs.mjs', 'pages.mjs', 'style.css', 'theme.mjs', 'title.mjs'];
 const MANIFEST = '.github/doc-kit.json';
 
 const slash = (text: string): string => text.replaceAll('\r\n', '\n');
@@ -77,9 +78,7 @@ export function syncDocKit(repo: string, brand: RepositoryBrand, catalog: Catalo
     image('website/kit/hero-light.svg', 'hero', hero(named, 'light'));
     image('website/kit/lost.svg', 'lost', lost('dark'));
     image('website/kit/lost-light.svg', 'lost', lost('light'));
-    const others = brandsIn(catalog).filter((one) => one.repository !== brand.repository && one.page.includes('/tools/'))
-      .map(({ name, promise, page }) => ({ name, promise, page })).sort((a, b) => a.name.localeCompare(b.name));
-    write('website/kit/site.json', `${JSON.stringify({ name: named.name, promise: named.promise, docs: brand.docs, page: brand.page, repository: `https://github.com/${brand.repository}`, ...(brand.branch === undefined ? {} : { branch: brand.branch }), folder, others }, null, 2)}\n`);
+    write('website/kit/site.json', `${JSON.stringify({ name: named.name, promise: named.promise, docs: brand.docs, page: brand.page, repository: `https://github.com/${brand.repository}`, ...(brand.branch === undefined ? {} : { branch: brand.branch }), folder, menu: generateToolsMenu(catalog) }, null, 2)}\n`);
   }
 
   mkdirSync(at('scripts'), { recursive: true });
