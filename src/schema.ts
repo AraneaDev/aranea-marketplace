@@ -1,8 +1,9 @@
 export const RELEASE_TAG = /^v?(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}$/;
+export const RELEASE_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export type LocalSource = { type: 'local'; path: string };
 // `path` is the directory that holds the plugin. Without it, the whole repository is the plugin.
-export type GithubSource = { type: 'github'; repository: string; path?: string; commit: string; tag?: string };
-export type SiteOnlySource = { type: 'site-only' } | { type: 'site-only'; repository: string; commit: string; tag: string };
+export type GithubSource = { type: 'github'; repository: string; path?: string; commit: string; tag?: string; released?: string };
+export type SiteOnlySource = { type: 'site-only' } | { type: 'site-only'; repository: string; commit: string; tag: string; released?: string };
 export type Source = LocalSource | GithubSource | SiteOnlySource;
 
 export type Locale = 'en' | 'nl';
@@ -80,7 +81,9 @@ export type SiteFeedEntry = {
   install?: string;
   display: { page: string; readme: string };
   source: Source;
-  version: { pin?: string; tag?: string };
+  version: { pin?: string; tag?: string; released?: string };
+  /** Where a site can send a reader. Absent for an entry without its own repository. */
+  links?: { repository: string; docs?: string };
   locales: Record<Locale, string>;
   installation: { marketplace: string; fallback?: string } | NonInstallableInstallation;
 };

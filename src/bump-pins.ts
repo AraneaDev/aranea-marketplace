@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCatalog } from './catalog.js';
-import { RELEASE_TAG, type CatalogEntry } from './schema.js';
+import { RELEASE_DATE, RELEASE_TAG, type CatalogEntry } from './schema.js';
 
 // Moves each tracked tool's pin to the commit of its latest published release.
 // Only forward, and only to a commit Claude Code can install, so a scheduled run
@@ -17,6 +17,8 @@ export type BumpResult = {
   to?: string;
   tag?: string;
   version?: string;
+  /** The day the release was published, in UTC. */
+  released?: string;
 };
 
 const apiRoot = () => (process.env.GITHUB_API_URL ?? 'https://api.github.com').replace(/\/$/, '');
@@ -32,14 +34,16 @@ async function get(path: string, token: string): Promise<{ ok: boolean; status: 
 }
 
 /** Swaps one entry's pin in the catalog text, leaving every other byte as it was. */
-export function replacePin(catalogText: string, repository: string, from: string, to: string, tag?: string): string {
+export function replacePin(catalogText: string, repository: string, from: string, to: string, tag?: string, released?: string): string {
   const needle = `repository: ${repository}, commit: "${from}"`;
   if (catalogText.split(needle).length !== 2) throw new Error(`expected exactly one "${needle}" in catalog.yml`);
   const suffix = catalogText.slice(catalogText.indexOf(needle) + needle.length);
   const oldTag = suffix.match(/^, tag: "[^"]+"/)?.[0] ?? '';
+  const oldDate = suffix.slice(oldTag.length).match(/^, released: "[^"]+"/)?.[0] ?? '';
   if (oldTag && !tag) throw new Error('a tagged pin requires a replacement tag');
   const next = `repository: ${repository}, commit: "${to}"`;
-  return catalogText.replace(needle + oldTag, tag ? `${next}, tag: "${tag}"` : next);
+  const date = released ? `, released: "${released}"` : '';
+  return catalogText.replace(needle + oldTag + oldDate, tag ? `${next}, tag: "${tag}"${date}` : next);
 }
 
 export async function findBump(entry: CatalogEntry, token: string): Promise<BumpResult> {
@@ -52,6 +56,8 @@ export async function findBump(entry: CatalogEntry, token: string): Promise<Bump
   const release = await get(`/repos/${repository}/releases/latest`, token);
   if (!release.ok || typeof release.body?.tag_name !== 'string') return skipped(`no published release (HTTP ${release.status})`);
   const tag: string = release.body.tag_name;
+  const published = String(release.body.published_at ?? '').slice(0, 10);
+  const dated = RELEASE_DATE.test(published) ? { released: published } : {};
   if (!RELEASE_TAG.test(tag)) return skipped('expected a stable release tag');
 
   const tagged = await get(`/repos/${repository}/commits/${encodeURIComponent(tag)}`, token);
@@ -64,7 +70,7 @@ export async function findBump(entry: CatalogEntry, token: string): Promise<Bump
   if (compare.body?.status !== 'ahead') return skipped(`${tag} is ${compare.body?.status ?? 'unrelated to'} the pinned commit; not moving it`);
 
   if (entry.source.type === 'site-only') {
-    return { ...base, status: 'bump', from, to, tag, version: tag.replace(/^v/, ''), message: `${tag} (${to.slice(0, 7)})` };
+    return { ...base, status: 'bump', from, to, tag, ...dated, version: tag.replace(/^v/, ''), message: `${tag} (${to.slice(0, 7)})` };
   }
 
   const manifest = await get(`/repos/${repository}/contents/.claude-plugin/plugin.json?ref=${to}`, token);
@@ -73,7 +79,7 @@ export async function findBump(entry: CatalogEntry, token: string): Promise<Bump
   try { version = JSON.parse(Buffer.from(manifest.body.content, 'base64').toString('utf8')).version; } catch { version = undefined; }
   if (typeof version !== 'string' || version === '') return skipped(`${tag} has a plugin.json without a version`);
 
-  return { ...base, status: 'bump', from, to, tag, version, message: `${tag} (${to.slice(0, 7)}), version ${version}` };
+  return { ...base, status: 'bump', from, to, tag, ...dated, version, message: `${tag} (${to.slice(0, 7)}), version ${version}` };
 }
 
 /** The pull request body: one row per bump. */
@@ -105,7 +111,7 @@ async function main(): Promise<void> {
 
   const bumps = results.filter((result) => result.status === 'bump');
   if (process.argv.includes('--write') && bumps.length > 0) {
-    for (const bump of bumps) text = replacePin(text, bump.repository, bump.from!, bump.to!, bump.tag!);
+    for (const bump of bumps) text = replacePin(text, bump.repository, bump.from!, bump.to!, bump.tag!, bump.released);
     writeFileSync(path, text);
   }
   const summaryPath = process.env.BUMP_SUMMARY;

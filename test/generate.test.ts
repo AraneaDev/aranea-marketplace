@@ -215,14 +215,19 @@ describe('catalog generation', () => {
   });
 });
 
-it('publishes the matching tag and commit for every tracked tool', () => {
+it('publishes the matching release and repository for every tracked tool', () => {
   const catalog = readCatalog(projectRoot);
   const feed = generateSiteFeed(catalog);
   for (const { id, source } of catalog.entries) {
-    const version = feed.entries.find(entry => entry.id === id)?.version;
+    const { version, links } = feed.entries.find(entry => entry.id === id) ?? {};
     if ('commit' in source) {
-      expect(version).toEqual({ tag: source.tag, pin: source.commit });
+      expect(version).toEqual({ tag: source.tag, pin: source.commit, released: source.released });
+      expect(version?.released).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(links?.repository).toBe(`https://github.com/${source.repository}`);
       expect(version?.tag).toMatch(/^v?\d+\.\d+\.\d+$/);
-    } else expect(version).toEqual({});
+    } else {
+      expect(version).toEqual({});
+      expect(links).toBeUndefined();
+    }
   }
 });
