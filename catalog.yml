@@ -14,6 +14,13 @@ brands:
       promise: "One look for every AraneaDev tool."
     workflow: validate.yml
     released: false
+  - name: Dashboard
+    promise: "Your home server on a small touch screen."
+    mark: docs/images/mark.svg
+    repository: AraneaDev/nuc-dashboard
+    page: https://aranea.dev/tools
+    docs: https://nuc-dashboard.aranea.dev
+    branch: master
 entries:
   - id: documentation-verification
     kind: skill
