@@ -110,7 +110,8 @@ The date below a page comes from Git, so the workflow that builds the site needs
 - a description from the index, or else from its first paragraph, a canonical address and an entry in the sitemap
 - a link to edit it on GitHub, and the date of its last change
 - a Markdown copy at the same address with `.md`, and a button that copies it
-- a menu with all Aranea tools
+- a button to the start page, in front of the search
+- a menu with all Aranea tools, behind the name in the bar
 
 The menu comes from the `menu` part of `generated/site-feed.json`. A page takes the newest one when it opens, so a new tool shows up without a sync. To add a tool, give its brand in `catalog.yml` a `moment` and put its mark in `doc-kit/marks`. `menu: false` keeps a tool out.
 
