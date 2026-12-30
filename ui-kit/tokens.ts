@@ -1,6 +1,6 @@
 // Made from tokens.json by `npm run generate:ui-kit`. Change that file instead.
 export const TOKENS = {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "colours": {
     "dark": {
       "text": "#edf3f6",
@@ -107,6 +107,7 @@ export const TOKENS = {
     "argos": "眼",
     "ariadne": "測",
     "cassandra": "警",
+    "chaos": "乱",
     "kanon": "規",
     "knossos": "宮",
     "minos": "記",

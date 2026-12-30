@@ -46,10 +46,10 @@ Each tool has a mark of one character, two cells wide.
 
 | Tool | Mark | Tool | Mark |
 |---|---|---|---|
-| Argos | 眼 | Minos | 記 |
-| Ariadne | 測 | Nekyia | 憶 |
-| Cassandra | 警 | Theseus | 試 |
+| Argos | 眼 | Knossos | 宮 |
+| Ariadne | 測 | Minos | 記 |
+| Cassandra | 警 | Nekyia | 憶 |
+| Chaos | 乱 | Theseus | 試 |
 | Kanon | 規 | Timestamps | 時 |
-| Knossos | 宮 | | |
 
 They are in `MARKS`, so `MARKS.argos` gives 眼.
