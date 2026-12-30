@@ -266,7 +266,7 @@ entries:
       moment: live
       mark: docs/images/mark.svg
       docs: https://theoros.aranea.dev
-    source: { type: site-only, repository: AraneaDev/theoros, commit: "a68d4e061379661ef467474cf4e65b7ed486e5cd", tag: "v1.1.1", released: "2026-12-28" }
+    source: { type: site-only, repository: AraneaDev/theoros, commit: "eacd5fa7b688f29584b30cdd7d76a561e4e47321", tag: "v1.1.2", released: "2026-12-29" }
     site:
       page: theoros
       readme: https://github.com/AraneaDev/theoros#readme

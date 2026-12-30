@@ -588,9 +588,9 @@
         "type": "site-only"
       },
       "version": {
-        "pin": "a68d4e061379661ef467474cf4e65b7ed486e5cd",
-        "tag": "v1.1.1",
-        "released": "2026-12-28"
+        "pin": "eacd5fa7b688f29584b30cdd7d76a561e4e47321",
+        "tag": "v1.1.2",
+        "released": "2026-12-29"
       },
       "links": {
         "repository": "https://github.com/AraneaDev/theoros",
