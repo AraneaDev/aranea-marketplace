@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Chaos · 乱</title>
+  <rect width="64" height="64" rx="8" fill="#08090b"/>
+  <path d="M29 7Q18 12 7 13M4 25H34M19 11V38M8 38H30V57H8ZM42 6V47Q42 56 50 56H53Q59 56 59 46" fill="none" stroke="#3bff9e" stroke-width="4" stroke-linejoin="miter"/>
+  <circle cx="56" cy="8" r="3" fill="#957aff"/>
+</svg>
