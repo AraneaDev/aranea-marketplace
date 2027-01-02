@@ -21,6 +21,13 @@ brands:
     page: https://aranea.dev/tools
     docs: https://nuc-dashboard.aranea.dev
     branch: master
+  - name: Axiom
+    promise: "Issues, sprints and a wiki that your agents can work in too."
+    mark: docs/images/mark.svg
+    repository: AraneaDev/axiom
+    page: https://aranea.dev/tools
+    docs: https://axiom.aranea.dev
+    branch: master
 entries:
   - id: documentation-verification
     kind: skill
