@@ -33,6 +33,14 @@
       }
     },
     {
+      "name": "chaos",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/AraneaDev/chaos.git",
+        "sha": "b9366413cdd427f6da1e57c5563af684456e3cf6"
+      }
+    },
+    {
       "name": "characterization-tests",
       "source": "./plugins/characterization-tests"
     },

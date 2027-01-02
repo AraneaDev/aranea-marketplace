@@ -85,6 +85,12 @@
       "title": "Before you merge",
       "tools": [
         {
+          "name": "Chaos",
+          "promise": "Which bugs would your tests miss?",
+          "href": "https://chaos.aranea.dev",
+          "mark": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Ctitle%3EChaos%20%C2%B7%20%E4%B9%B1%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%2308090b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M29%207Q18%2012%207%2013M4%2025H34M19%2011V38M8%2038H30V57H8ZM42%206V47Q42%2056%2050%2056H53Q59%2056%2059%2046%22%20fill%3D%22none%22%20stroke%3D%22%233bff9e%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22miter%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2256%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%23957aff%22%2F%3E%0A%3C%2Fsvg%3E"
+        },
+        {
           "name": "Minos",
           "promise": "See the edits that disappeared from the diff.",
           "href": "https://minos.aranea.dev",

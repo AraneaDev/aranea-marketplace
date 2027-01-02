@@ -115,6 +115,7 @@ pub mod marks {
     pub const ARGOS: &str = "眼";
     pub const ARIADNE: &str = "測";
     pub const CASSANDRA: &str = "警";
+    pub const CHAOS: &str = "乱";
     pub const KANON: &str = "規";
     pub const KNOSSOS: &str = "宮";
     pub const MINOS: &str = "記";
