@@ -179,9 +179,7 @@ entries:
       docs: https://chaos.aranea.dev
       platforms: "Linux | macOS"
     install: chaos
-    # Fill in the commit that the tag v0.0.1 points at, and the day it was published as
-    # `released: "YYYY-MM-DD"`. Validation refuses the entry until then.
-    source: { type: github, repository: AraneaDev/chaos, commit: "FILL-IN-COMMIT-OF-v0.0.1", tag: "v0.0.1" }
+    source: { type: github, repository: AraneaDev/chaos, commit: "b9366413cdd427f6da1e57c5563af684456e3cf6", tag: "v0.0.1", released: "2027-01-02" }
     site: { page: chaos, readme: https://github.com/AraneaDev/chaos#readme }
   - id: chaos-mcp
     kind: site
