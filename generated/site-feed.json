@@ -198,32 +198,6 @@
       }
     },
     {
-      "id": "chaos-mcp",
-      "kind": "site",
-      "display": {
-        "page": "chaos-mcp",
-        "readme": "https://github.com/AraneaDev/Chaos-MCP#readme"
-      },
-      "source": {
-        "type": "site-only"
-      },
-      "version": {
-        "pin": "6fc5e352fa1cd57aa47a4e3573380c12c4542034",
-        "tag": "v5.1.5",
-        "released": "2026-10-29"
-      },
-      "links": {
-        "repository": "https://github.com/AraneaDev/Chaos-MCP"
-      },
-      "locales": {
-        "nl": "/nl/tools/chaos-mcp",
-        "en": "/tools/chaos-mcp"
-      },
-      "installation": {
-        "type": "non-installable"
-      }
-    },
-    {
       "id": "characterization-tests",
       "kind": "skill",
       "install": "characterization-tests",

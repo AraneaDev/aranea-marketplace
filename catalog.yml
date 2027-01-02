@@ -181,21 +181,6 @@ entries:
     install: chaos
     source: { type: github, repository: AraneaDev/chaos, commit: "b9366413cdd427f6da1e57c5563af684456e3cf6", tag: "v0.0.1", released: "2027-01-02" }
     site: { page: chaos, readme: https://github.com/AraneaDev/chaos#readme }
-  - id: chaos-mcp
-    kind: site
-    brand:
-      name: Chaos-MCP
-      promise: "Would your tests catch a double booking?"
-      # Back in the menu once it has its new name.
-      menu: false
-      mark: assets/mark.svg
-      observatory: true
-    source: { type: site-only, repository: AraneaDev/Chaos-MCP, commit: "6fc5e352fa1cd57aa47a4e3573380c12c4542034", tag: "v5.1.5", released: "2026-10-29" }
-    site:
-      page: chaos-mcp
-      readme: https://github.com/AraneaDev/Chaos-MCP#readme
-      locales: { nl: /nl/tools/chaos-mcp, en: /tools/chaos-mcp }
-    installation: { type: non-installable }
   - id: daedalus
     kind: site
     brand:
